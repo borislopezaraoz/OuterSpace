@@ -53,29 +53,23 @@ public class HUD: NSObject, WKScriptMessageHandler {
         window.backgroundColor = .clear
         window.alphaValue = 0.85
         
-        // Create content view with rounded corners
-        let contentView = NSView(frame: windowFrame)
-        contentView.wantsLayer = true
-        contentView.layer?.cornerRadius = 32
-        contentView.layer?.masksToBounds = true
-        window.contentView = contentView
+        // Rounded borders
+        window.contentView?.wantsLayer = true
+        window.contentView?.layer?.cornerRadius = 32
         
         setupWebView()
     }
     
     private func setupWebView() {
-        guard let contentView = window?.contentView else { return }
-        
+        // WebView setup
         let config = WKWebViewConfiguration()
-        
-        // Add message handler for JS communication
         config.userContentController.add(self, name: "selection")
-        
-        let webView = WKWebView(frame: contentView.bounds, configuration: config)
-        
-        self.webView = webView
-        webView.autoresizingMask = [.width, .height]
-        contentView.addSubview(webView)
+
+        webView = WKWebView(frame: .zero, configuration: config)
+        webView?.autoresizingMask = [.width, .height]
+
+        window?.contentView?.addSubview(webView!)
+        webView?.frame = window?.contentView!.bounds ?? .zero
     }
     
     private func loadContent() {

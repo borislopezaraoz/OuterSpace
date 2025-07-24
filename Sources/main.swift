@@ -1,32 +1,37 @@
-import Foundation
+import Cocoa
 
-print("OuterSpace starting...")
+let app = NSApplication.shared
 
-Task { @MainActor in
+final class AppDelegate: NSObject, NSApplicationDelegate {
     var hud: HUD?
     
-    // Define callback function that will handle messages from JS
-    let messageCallback: (String) -> String = { message in
-        print("Received message from JS: \(message)")
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        print("OuterSpace starting...")
         
-        switch message {
-        case "list-windows":
-            let command = "aerospace list-windows --all --json --format \"%{monitor-id} %{workspace} %{workspace-is-focused} %{workspace-is-visible} %{app-bundle-id} %{app-name} %{app-pid} %{app-exec-path} %{app-bundle-path} %{window-id} %{window-title} %{window-is-fullscreen}\""
-            let result = CommandRunner.run(command) ?? "[]"
-            print("Command result: \(result)")
-            return result
-        case "show":
-            hud?.show()
-            print("HUD window displayed!")
-            return "window-shown"
-        default:
-            return "unknown-command"
+        // Define callback function that will handle messages from JS
+        let messageCallback: (String) -> String = { message in
+            print("Received message from JS: \(message)")
+            
+            switch message {
+            case "list-windows":
+                let command = "aerospace list-windows --all --json --format \"%{monitor-id} %{workspace} %{workspace-is-focused} %{workspace-is-visible} %{app-bundle-id} %{app-name} %{app-pid} %{app-exec-path} %{app-bundle-path} %{window-id} %{window-title} %{window-is-fullscreen}\""
+                let result = CommandRunner.run(command) ?? "[]"
+                print("Command result: \(result)")
+                return result
+            case "show":
+                self.hud?.show()
+                print("HUD window displayed!")
+                return "window-shown"
+            default:
+                return "unknown-command"
+            }
         }
+        
+        hud = HUD(messageCallback: messageCallback)
+        print("HUD created. Waiting for JS to request window display...")
     }
-    
-    hud = HUD(messageCallback: messageCallback)
-    print("HUD created. Waiting for JS to request window display...")
 }
 
-// Keep the application running
-RunLoop.main.run()
+let delegate = AppDelegate()
+app.delegate = delegate
+app.run()
