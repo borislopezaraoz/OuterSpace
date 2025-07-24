@@ -33,6 +33,7 @@ We want the code to be extremely easy to read and understand even for someone th
 
 - Always do the next small step, do not try to do too much or things we don't need yet.
 - We go step by step and always testing and validating each step.
+- When implementing new features (unit testing) always search what is the current best practice to avoid using old frameworks
 
 # Architecture
 
