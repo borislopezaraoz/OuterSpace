@@ -11,8 +11,11 @@ Task { @MainActor in
         
         switch message {
         case "list-windows":
-            return "hello world"
-        case "show-window":
+            let command = "aerospace list-windows --all --json --format \"%{monitor-id} %{workspace} %{workspace-is-focused} %{workspace-is-visible} %{app-bundle-id} %{app-name} %{app-pid} %{app-exec-path} %{app-bundle-path} %{window-id} %{window-title} %{window-is-fullscreen}\""
+            let result = CommandRunner.run(command) ?? "[]"
+            print("Command result: \(result)")
+            return result
+        case "show":
             hud?.show()
             print("HUD window displayed!")
             return "window-shown"
