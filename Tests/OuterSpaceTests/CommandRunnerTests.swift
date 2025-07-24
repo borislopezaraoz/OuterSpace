@@ -13,5 +13,5 @@ import Testing
 
 @Test func testRunInvalidCommand() {
     let result = CommandRunner.run("nonexistentcommand123")
-    #expect(result == "")
+    #expect(result == nil)
 }

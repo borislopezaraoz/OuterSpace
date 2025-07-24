@@ -19,7 +19,7 @@ version1 is a previous attempt at this idea, we can reuse a lot of code from ver
    - HUD contains web elements: HTML, CSS and JS. This is also reusable but we need to extend it quite a lot. Most of the development will be here, socket and swift only passes the JSON to JS
 - Unix socket server: we want to reuse this but simplified and improved. Our server does not need to respond anything only pass the incoming JSON to a callback function
 
-Not Makefile, instead we want to structure and manage this project using [Swift Package Manager](https://www.swift.org/documentation/package-manager/)
+We want to structure and manage this project using [Swift Package Manager](https://www.swift.org/documentation/package-manager/) and an efficient Makefile on top.
 
 # Philosophy
 
@@ -28,6 +28,8 @@ Define a domain language and use it consistently in code, comments, documents an
 Avoid duplication of code, refactor and extract very short functions, pure if possible.
 Always structure code in a top down logic: first high level logic and implementation details further down.
 We want the code to be extremely easy to read and understand even for someone that doesn't know Swift, use short comments when the code is not 100% clear or have any peculiarities.
+
+Prefer [Swift functional style](https://adabeat.com/fp/functional-programming-in-swift-a-comprehensive-guide/). For example use optionals instead of returning nill or empty strings. If needed add small helper types ot functions in Utils module so the rest of the code is more functional (for example a Result type).
 
 ## Development Approach
 
@@ -90,4 +92,3 @@ With this callback we know:
 - when a new window opens: if the `window-id` is new
 - when focused workspace changes: if `workspace` != current workspace
 - when focused monitor changes: if `monitor-id` != current monitor id
-```
