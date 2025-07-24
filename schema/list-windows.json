@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "items": [
+    {
+      "type": "object",
+      "properties": {
+        "app-bundle-id": {
+          "type": "string"
+        },
+        "app-bundle-path": {
+          "type": "string"
+        },
+        "app-exec-path": {
+          "type": "string"
+        },
+        "app-name": {
+          "type": "string"
+        },
+        "app-pid": {
+          "type": "integer"
+        },
+        "monitor-id": {
+          "type": "integer"
+        },
+        "window-id": {
+          "type": "integer"
+        },
+        "window-is-fullscreen": {
+          "type": "boolean"
+        },
+        "window-title": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "workspace-is-focused": {
+          "type": "boolean"
+        },
+        "workspace-is-visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "app-bundle-id",
+        "app-bundle-path",
+        "app-exec-path",
+        "app-name",
+        "app-pid",
+        "monitor-id",
+        "window-id",
+        "window-is-fullscreen",
+        "window-title",
+        "workspace",
+        "workspace-is-focused",
+        "workspace-is-visible"
+      ]
+    }
+  ]
+}
