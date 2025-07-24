@@ -61,10 +61,9 @@ public class HUD: NSObject {
         guard let contentView = window?.contentView else { return }
         
         let config = WKWebViewConfiguration()
-        webView = WKWebView(frame: contentView.bounds, configuration: config)
+        let webView = WKWebView(frame: contentView.bounds, configuration: config)
         
-        guard let webView = webView else { return }
-        
+        self.webView = webView
         webView.autoresizingMask = [.width, .height]
         contentView.addSubview(webView)
     }
