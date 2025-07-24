@@ -19,6 +19,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     /// Shows the HUD window
     public func show() {
         window?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
     
     /// Hides the HUD window
@@ -27,17 +28,15 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
     
     private func createWindow() {
-        // Golden ratio dimensions for aesthetically pleasing proportions
-        let screenFrame = NSScreen.main?.frame ?? NSRect(x: 0, y: 0, width: 1920, height: 1080)
-        let width: CGFloat = 600
-        let height = width / 1.618
-        
-        let windowFrame = NSRect(
-            x: (screenFrame.width - width) / 2,
-            y: (screenFrame.height - height) / 2,
-            width: width,
-            height: height
-        )
+        let screen = NSScreen.main!.frame
+
+        let goldenRatio: CGFloat = 1.618
+        let width = screen.width / goldenRatio
+        let height = width / goldenRatio  // Keeps HUD golden-proportioned
+        let x = (screen.width - width) / 2
+        let y = (screen.height / goldenRatio) - (height / 2)
+
+        let windowFrame = NSMakeRect(x, y, width, height)
         
         // Create borderless window with transparency
         window = KeyWindow(
@@ -80,13 +79,14 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
     
     private func loadContent() {
-        guard let htmlURL = Bundle.module.url(forResource: "index", withExtension: "html", subdirectory: "web") else {
-            print("Could not find web/index.html in bundle")
-            return
+        // Load local HTML file from app bundle
+        if let htmlURL = Bundle.main.url(forResource: "index", withExtension: "html") {
+            print("🌐 Loading HTML: \(htmlURL.path)")
+            webView?.loadFileURL(htmlURL, allowingReadAccessTo: htmlURL.deletingLastPathComponent())
+        } else {
+            print("❗ Failed to find HTML file in bundle")
+            webView?.loadHTMLString("<h1>Failed to load index.html</h1>", baseURL: nil)
         }
-        
-        let request = URLRequest(url: htmlURL)
-        webView?.load(request)
     }
     
     // MARK: - WKScriptMessageHandler
@@ -98,7 +98,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
         let response = messageCallback(messageBody)
         
         // Send response back to JavaScript
-        let jsCode = "window.handleSwiftResponse('\(response)')"
+        // Escape the response for safe JavaScript injection
+        let escapedResponse = response.replacingOccurrences(of: "\\", with: "\\\\")
+                                    .replacingOccurrences(of: "'", with: "\\'")
+                                    .replacingOccurrences(of: "\n", with: "\\n")
+                                    .replacingOccurrences(of: "\r", with: "\\r")
+        let jsCode = "window.handleSwiftResponse('\(escapedResponse)')"
         webView?.evaluateJavaScript(jsCode)
     }
 }
