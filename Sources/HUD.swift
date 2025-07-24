@@ -3,14 +3,21 @@ import WebKit
 
 /// HUD window that displays workspace information using WebKit
 @MainActor
-public class HUD: NSObject {
+public class HUD: NSObject, WKScriptMessageHandler {
     private var window: NSWindow?
     private var webView: WKWebView?
+    private let messageCallback: (String) -> String
     
-    /// Creates and shows the HUD window
-    public func show() {
+    /// Initialize HUD with a message callback function
+    public init(messageCallback: @escaping (String) -> String) {
+        self.messageCallback = messageCallback
+        super.init()
         createWindow()
         loadContent()
+    }
+    
+    /// Shows the HUD window
+    public func show() {
         window?.makeKeyAndOrderFront(nil)
     }
     
@@ -61,6 +68,10 @@ public class HUD: NSObject {
         guard let contentView = window?.contentView else { return }
         
         let config = WKWebViewConfiguration()
+        
+        // Add message handler for JS communication
+        config.userContentController.add(self, name: "selection")
+        
         let webView = WKWebView(frame: contentView.bounds, configuration: config)
         
         self.webView = webView
@@ -76,6 +87,19 @@ public class HUD: NSObject {
         
         let request = URLRequest(url: htmlURL)
         webView?.load(request)
+    }
+    
+    // MARK: - WKScriptMessageHandler
+    
+    /// Handle messages from JavaScript
+    public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let messageBody = message.body as? String else { return }
+        
+        let response = messageCallback(messageBody)
+        
+        // Send response back to JavaScript
+        let jsCode = "window.handleSwiftResponse('\(response)')"
+        webView?.evaluateJavaScript(jsCode)
     }
 }
 
