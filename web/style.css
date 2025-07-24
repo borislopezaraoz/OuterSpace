@@ -1,0 +1,21 @@
+body {
+    margin: 0;
+    padding: 40px;
+    background: rgba(0, 20, 0, 0.9);
+    color: #00ff00;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.content {
+    border: 2px solid #00ff00;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(0, 40, 0, 0.3);
+}

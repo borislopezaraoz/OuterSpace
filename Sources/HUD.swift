@@ -70,44 +70,13 @@ public class HUD: NSObject {
     }
     
     private func loadContent() {
-        let html = """
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="UTF-8">
-            <style>
-                body {
-                    margin: 0;
-                    padding: 40px;
-                    background: rgba(0, 20, 0, 0.9);
-                    color: #00ff00;
-                    font-family: 'Monaco', 'Menlo', monospace;
-                    font-size: 24px;
-                    text-align: center;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    height: 100vh;
-                    box-sizing: border-box;
-                }
-                .content {
-                    border: 2px solid #00ff00;
-                    padding: 20px;
-                    border-radius: 16px;
-                    background: rgba(0, 40, 0, 0.3);
-                }
-            </style>
-        </head>
-        <body>
-            <div class="content">
-                <h1>Hello OuterSpace! 🚀</h1>
-                <p>Minimal HUD is working</p>
-            </div>
-        </body>
-        </html>
-        """
+        guard let htmlURL = Bundle.module.url(forResource: "index", withExtension: "html", subdirectory: "web") else {
+            print("Could not find web/index.html in bundle")
+            return
+        }
         
-        webView?.loadHTMLString(html, baseURL: nil)
+        let request = URLRequest(url: htmlURL)
+        webView?.load(request)
     }
 }
 

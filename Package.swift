@@ -10,7 +10,8 @@ let package = Package(
     ],
     targets: [
         .executableTarget(
-            name: "OuterSpace"),
+            name: "OuterSpace",
+            resources: [.copy("../web")]),
         .testTarget(
             name: "OuterSpaceTests",
             dependencies: ["OuterSpace"]),
