@@ -29,6 +29,11 @@ Avoid duplication of code, refactor and extract very short functions, pure if po
 Always structure code in a top down logic: first high level logic and implementation details further down.
 We want the code to be extremely easy to read and understand even for someone that doesn't know Swift, use short comments when the code is not 100% clear or have any peculiarities.
 
+## Development Approach
+
+- Always do the next small step, do not try to do too much or things we don't need yet.
+- We go step by step and always testing and validating each step.
+
 # Architecture
 
 ## Modules
