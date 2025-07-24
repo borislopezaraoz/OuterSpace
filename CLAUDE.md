@@ -37,6 +37,7 @@ Prefer [Swift functional style](https://adabeat.com/fp/functional-programming-in
 - We go step by step and always testing and validating each step.
 - When implementing new features (unit testing) always search what is the current best practice to avoid using old frameworks
 - When working on a task always check first the project standards, style libraries used, etc. and be consistent. For example when creating a unit test check first how existing unit tests are written
+- Always use make commands to build and test
 
 # Architecture
 
