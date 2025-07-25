@@ -9,13 +9,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         print("OuterSpace starting...")
         
         // Define callback function that will handle messages from JS
-        let messageCallback: (String) -> String = { message in
+        let messageCallback: (String) -> Any = { message in
             print("Received message from JS: \(message)")
             
             switch message {
             case "list-windows":
-                let command = "aerospace list-windows --all --json --format \"%{monitor-id} %{workspace} %{workspace-is-focused} %{workspace-is-visible} %{app-bundle-id} %{app-name} %{app-pid} %{app-exec-path} %{app-bundle-path} %{window-id} %{window-title} %{window-is-fullscreen}\""
-                let result = CommandRunner.run(command) ?? "[]"
+                let result = Aerospace.listAllWindows()
                 print("Command result: \(result)")
                 return result
             case "show":

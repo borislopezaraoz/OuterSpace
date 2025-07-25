@@ -6,10 +6,10 @@ import WebKit
 public class HUD: NSObject, WKScriptMessageHandler {
     private var window: NSWindow?
     private var webView: WKWebView?
-    private let messageCallback: (String) -> String
+    private let messageCallback: (String) -> Any
     
     /// Initialize HUD with a message callback function
-    public init(messageCallback: @escaping (String) -> String) {
+    public init(messageCallback: @escaping (String) -> Any) {
         self.messageCallback = messageCallback
         super.init()
         createWindow()
@@ -18,8 +18,18 @@ public class HUD: NSObject, WKScriptMessageHandler {
     
     /// Shows the HUD window
     public func show() {
-        window?.makeKeyAndOrderFront(nil)
+        guard let window = window else {
+            print("❌ Window is nil, cannot show HUD")
+            return
+        }
+        
+        print("🖼️ Showing HUD window")
+        window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+        window.contentView?.layoutSubtreeIfNeeded()
+        
+        print("📏 WebView frame: \(webView?.frame ?? .zero)")
+        print("🧾 HUD frame: \(window.frame)")
     }
     
     /// Hides the HUD window
@@ -91,14 +101,35 @@ public class HUD: NSObject, WKScriptMessageHandler {
         
         let response = messageCallback(messageBody)
         
-        // Send response back to JavaScript
-        // Escape the response for safe JavaScript injection
-        let escapedResponse = response.replacingOccurrences(of: "\\", with: "\\\\")
-                                    .replacingOccurrences(of: "'", with: "\\'")
-                                    .replacingOccurrences(of: "\n", with: "\\n")
-                                    .replacingOccurrences(of: "\r", with: "\\r")
-        let jsCode = "window.handleSwiftResponse('\(escapedResponse)')"
-        webView?.evaluateJavaScript(jsCode)
+        // Send valid JSON response back to JavaScript
+        guard let jsCode = createUpdateJS(from: response) else {
+            print("❌ Failed to create valid JS from response")
+            return
+        }
+        
+        webView?.evaluateJavaScript(jsCode) { _, error in
+            if let error = error {
+                print("🛑 JS error: \(error)")
+            } else {
+                print("✅ JS injected successfully")
+            }
+        }
+    }
+    
+    // MARK: - Private helpers
+    
+    /// Convert JSON object to JavaScript call
+    private func createUpdateJS(from jsonObject: Any) -> String? {
+        guard JSONSerialization.isValidJSONObject(jsonObject),
+              let jsonData = try? JSONSerialization.data(withJSONObject: jsonObject),
+              let jsonString = String(data: jsonData, encoding: .utf8) else {
+            return nil
+        }
+
+        // Pass JSON as a string to JavaScript so it can JSON.parse() it
+        let escapedJsonString = jsonString.replacingOccurrences(of: "\\", with: "\\\\")
+                                         .replacingOccurrences(of: "\"", with: "\\\"")
+        return "window.handleSwiftResponse(\"\(escapedJsonString)\");"
     }
 }
 
