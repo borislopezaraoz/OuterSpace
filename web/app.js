@@ -14,20 +14,9 @@ const sendMessage = (msg) => window.webkit?.messageHandlers?.selection?.postMess
 window.handleSwiftResponse = (response) => {
     console.log('Received response from Swift:', response);
     
-    if (response === 'window-shown') {
-        console.log('Window is now visible');
-        return;
-    }
-    
-    // Try to parse JSON response for list-windows
-    try {
-        const windowData = JSON.parse(response);
-        if (Array.isArray(windowData)) {
-            updateWindowList(windowData);
-            sendMessage('show');
-        }
-    } catch (e) {
-        console.error('Failed to parse JSON response:', e);
+    if (Array.isArray(response)) {
+        updateWindowList(response);
+        sendMessage('show');
     }
 };
 

@@ -70,18 +70,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
     
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let body = message.body as? String,
-              let response = messageCallback(body),
-              let js = createJS(from: response) else { return }
+              let response = messageCallback(body) else { return }
         
-        webView?.evaluateJavaScript(js)
-    }
-    
-    private func createJS(from json: Any) -> String? {
-        guard JSONSerialization.isValidJSONObject(json),
-              let data = try? JSONSerialization.data(withJSONObject: json),
-              let jsonString = String(data: data, encoding: .utf8) else { return nil }
-        
-        return "window.handleSwiftResponse(\(jsonString));"
+        webView?.callAsyncJavaScript("window.handleSwiftResponse(arguments[0])", 
+                                    arguments: ["response": response], 
+                                    in: nil, 
+                                    in: .page) { _ in }
     }
 }
 
