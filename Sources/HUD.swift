@@ -6,10 +6,10 @@ import WebKit
 public class HUD: NSObject, WKScriptMessageHandler {
     private var window: NSWindow?
     private var webView: WKWebView?
-    private let messageCallback: (String) -> Any
+    private let messageCallback: (String) -> Any?
     
     /// Initialize HUD with a message callback function
-    public init(messageCallback: @escaping (String) -> Any) {
+    public init(messageCallback: @escaping (String) -> Any?) {
         self.messageCallback = messageCallback
         super.init()
         createWindow()
@@ -99,7 +99,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let messageBody = message.body as? String else { return }
         
-        let response = messageCallback(messageBody)
+        guard let response = messageCallback(messageBody) else {
+            // No response needed for commands like "show", "hide"
+            return
+        }
         
         // Send valid JSON response back to JavaScript
         guard let jsCode = createUpdateJS(from: response) else {

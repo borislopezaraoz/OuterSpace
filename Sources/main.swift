@@ -9,7 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         print("OuterSpace starting...")
         
         // Define callback function that will handle messages from JS
-        let messageCallback: (String) -> Any = { message in
+        let messageCallback: (String) -> Any? = { message in
             print("Received message from JS: \(message)")
             
             switch message {
@@ -20,9 +20,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case "show":
                 self.hud?.show()
                 print("HUD window displayed!")
-                return "window-shown"
+                return nil
             default:
-                return "unknown-command"
+                print("Unknown command: \(message)")
+                return nil
             }
         }
         
