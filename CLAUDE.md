@@ -30,6 +30,35 @@ We want the code to be extremely easy to read and understand even for someone th
 
 Prefer [Swift functional style](https://adabeat.com/fp/functional-programming-in-swift-a-comprehensive-guide/). For example use optionals instead of returning nill or empty strings. If needed add small helper types ot functions in Utils module so the rest of the code is more functional (for example a Result type).
 
+## Code Style Examples
+
+### Concise but Readable - The Aerospace Module Pattern
+
+The `Aerospace.swift` module demonstrates our preferred coding style:
+
+**Before (90 lines, verbose):**
+- Long descriptive function names with detailed documentation
+- Separate functions for building commands, formats, validation
+- Extensive comments explaining every step
+- Multiple intermediate variables
+
+**After (45 lines, concise):**
+- Short, clear function names that express intent
+- Single-responsibility functions that are self-documenting
+- Raw string literals (`#"..."#`) for complex strings with interpolation
+- Enum with raw values for command flags
+- Guard statements for clean error handling
+- Functional transformations (`map`, `joined`)
+
+**Key principles demonstrated:**
+- **Top-down reading**: Public API first, private implementation below
+- **Domain language**: `list(.all)` reads like natural language
+- **No redundancy**: Each concept expressed once
+- **Self-documenting**: Code structure reveals intent without verbose comments
+- **Functional style**: Pure functions, immutable data, transformations
+
+This style reduces cognitive load while maintaining complete clarity. Every line serves a purpose, nothing is verbose for the sake of being explicit.
+
 ## Development Approach
 
 - Always do the next small step, do not try to do too much or things we don't need yet.
