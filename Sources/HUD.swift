@@ -6,9 +6,9 @@ import WebKit
 public class HUD: NSObject, WKScriptMessageHandler {
     private var window: NSWindow?
     private var webView: WKWebView?
-    private let messageCallback: (String) -> Any?
+    private let messageCallback: ([String: Any]) -> Any?
     
-    public init(messageCallback: @escaping (String) -> Any?) {
+    public init(messageCallback: @escaping ([String: Any]) -> Any?) {
         self.messageCallback = messageCallback
         super.init()
         createWindow()
@@ -69,8 +69,9 @@ public class HUD: NSObject, WKScriptMessageHandler {
     // MARK: - WKScriptMessageHandler
     
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard let body = message.body as? String,
-              let response = messageCallback(body) else { return }
+        guard let messageObject = message.body as? [String: Any] else { return }
+        
+        guard let response = messageCallback(messageObject) else { return }
         
         webView?.callAsyncJavaScript("window.handleSwiftResponse(arguments[0])", 
                                     arguments: ["response": response], 

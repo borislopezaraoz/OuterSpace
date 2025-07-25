@@ -9,10 +9,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         print("OuterSpace starting...")
         
         // Define callback function that will handle messages from JS
-        let messageCallback: (String) -> Any? = { message in
+        let messageCallback: ([String: Any]) -> Any? = { message in
             print("Received message from JS: \(message)")
             
-            switch message {
+            guard let action = message["action"] as? String else {
+                print("Missing action in message")
+                return nil
+            }
+            
+            switch action {
             case "list-windows":
                 let result = Aerospace.listAllWindows()
                 print("Command result: \(result)")
@@ -21,8 +26,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.hud?.show()
                 print("HUD window displayed!")
                 return nil
+            case "hide":
+                self.hud?.hide()
+                print("HUD window hidden!")
+                return nil
+            case "log":
+                if let msg = message["msg"] as? String {
+                    print("JS: \(msg)")
+                }
+                return nil
+            case "focus-window":
+                if let windowId = message["window-id"] {
+                    print("Focus window: \(windowId)")
+                    // TODO: Implement window focusing
+                }
+                return nil
             default:
-                print("Unknown command: \(message)")
+                print("Unknown action: \(action)")
                 return nil
             }
         }

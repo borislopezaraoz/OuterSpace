@@ -8,7 +8,10 @@ const table = document.getElementById("window-table");
 let windowList = [], selectedIndex = 0;
 
 // Send message to Swift
-const sendMessage = (msg) => window.webkit?.messageHandlers?.selection?.postMessage(msg);
+const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMessage(obj);
+const show = () => sendMessage({action: "show"});
+const hide = () => sendMessage({action: "hide"});
+const log = (msg) => sendMessage({action: "log", msg});
 
 // Handle response from Swift
 window.handleSwiftResponse = (response) => {
@@ -16,7 +19,7 @@ window.handleSwiftResponse = (response) => {
     
     if (Array.isArray(response)) {
         updateWindowList(response);
-        sendMessage('show');
+        show();
     }
 };
 
@@ -39,7 +42,7 @@ const keyBindings = {
     j: () => move(1),
     k: () => move(-1),
     h: () => confirm(),
-    Escape: () => cancel(),
+    Escape: () => hide(),
 };
 
 const render = () => {
@@ -58,12 +61,9 @@ const move = (delta) => {
 };
 
 const confirm = () => {
-    sendMessage(windowList[selectedIndex]?.["window-id"]);
-    return true;
-};
-
-const cancel = () => {
-    sendMessage(null);
+    const windowId = windowList[selectedIndex]?.["window-id"];
+    log(`Confirming selection: selectedIndex=${selectedIndex}, windowId=${windowId}`);
+    sendMessage({action: "focus-window", "window-id": windowId});
     return true;
 };
 
@@ -86,6 +86,6 @@ const scrollSelectedRowIntoView = () => table.children[selectedIndex]?.scrollInt
 
 // Send initial message when page loads
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Page loaded, sending list-windows message');
-    sendMessage('list-windows');
+    log('Page loaded, sending list-windows message');
+    sendMessage({action: "list-windows"});
 });
