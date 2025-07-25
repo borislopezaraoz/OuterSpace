@@ -34,6 +34,7 @@ const updateWindowList = (data) => {
     // Filter for current workspace (focused workspace)
     const currentWorkspaceWindows = data.filter(win => win["workspace-is-focused"]);
     windowList = currentWorkspaceWindows;
+    // select window that is selected (from data)
     selectedIndex = 0;
     render();
 };
@@ -49,8 +50,8 @@ document.addEventListener("keydown", e => {
 const keyBindings = {
     j: () => moveAndFocus(1),
     k: () => moveAndFocus(-1),
-    h: () => hide(),
-    Escape: () => hide(),
+    h: () => hide(), // select window: hide HUD, select current window -> re-focus
+    Escape: () => hide(), // cancel: hide HUD focus window that was focused before showing HUD
 };
 
 const render = () => {

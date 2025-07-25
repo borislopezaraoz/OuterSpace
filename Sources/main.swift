@@ -33,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if let windowId = message["window-id"] {
                     Aerospace.focus(windowId: windowId)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        self.hud?.focusWindow()
+                        self.hud?.show()
                     }
                 }
                 return nil

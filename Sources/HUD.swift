@@ -25,20 +25,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
         window?.orderOut(nil)
     }
     
-    public func focusWindow() {
-        guard let window = window else { return }
-        
-        // Aggressive focus mechanism
-        window.orderFront(nil)
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        window.makeKey()
-        window.makeMain()
-        
-        // Also focus the webview
-        webView?.becomeFirstResponder()
-    }
-    
     private func createWindow() {
         let screen = NSScreen.main!.frame
         let ratio: CGFloat = 1.618
