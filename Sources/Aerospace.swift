@@ -13,6 +13,11 @@ public struct Aerospace {
         list(.focused)
     }
 
+    public static func focus(windowId: Any) {
+        let cmd = "aerospace focus --window-id \(windowId)"
+        _ = CommandRunner.run(cmd)
+    }
+
     // MARK: - Private
 
     private enum Scope: String {

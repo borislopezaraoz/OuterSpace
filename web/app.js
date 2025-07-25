@@ -47,9 +47,9 @@ document.addEventListener("keydown", e => {
 });
 
 const keyBindings = {
-    j: () => move(1),
-    k: () => move(-1),
-    h: () => confirm(),
+    j: () => moveAndFocus(1),
+    k: () => moveAndFocus(-1),
+    h: () => hide(),
     Escape: () => hide(),
 };
 
@@ -65,6 +65,12 @@ const move = (delta) => {
     selectedIndex = (selectedIndex + delta + windowList.length) % windowList.length;
     toggleSelected(selectedIndex, true);
     scrollSelectedRowIntoView();
+};
+
+// Move and immediately focus window
+const moveAndFocus = (delta) => {
+    move(delta);
+    focusWindow(windowList[selectedIndex]?.["window-id"]);
 };
 
 const confirm = () => focusWindow(windowList[selectedIndex]?.["window-id"]);

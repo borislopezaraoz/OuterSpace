@@ -31,8 +31,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return nil
             case "focus-window":
                 if let windowId = message["window-id"] {
-                    print("TODO focus window: \(windowId)")
-                    // TODO: Implement window focusing
+                    Aerospace.focus(windowId: windowId)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                        self.hud?.focusWindow()
+                    }
                 }
                 return nil
             default:
