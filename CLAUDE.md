@@ -19,7 +19,6 @@ version1 is a previous attempt at this idea, we can reuse a lot of code from ver
    - HUD contains web elements: HTML, CSS and JS. This is also reusable but we need to extend it quite a lot. Most of the development will be here, socket and swift only passes the JSON to JS
 - Unix socket server: we want to reuse this but simplified and improved. Our server does not need to respond anything only pass the incoming JSON to a callback function
 
-We want to structure and manage this project using [Swift Package Manager](https://www.swift.org/documentation/package-manager/) and an efficient Makefile on top.
 
 # Philosophy
 
@@ -37,7 +36,7 @@ Prefer [Swift functional style](https://adabeat.com/fp/functional-programming-in
 - We go step by step and always testing and validating each step.
 - When implementing new features (unit testing) always search what is the current best practice to avoid using old frameworks
 - When working on a task always check first the project standards, style libraries used, etc. and be consistent. For example when creating a unit test check first how existing unit tests are written
-- Always use make commands to build and test
+- Always use make commands to build and test to verify applied changes
 
 # Architecture
 
@@ -46,7 +45,7 @@ Prefer [Swift functional style](https://adabeat.com/fp/functional-programming-in
 ### Main
 
 This is the main program and orchestrator of the other modules.
-The code here must be high level and very readable, implementation details are hidden in the other modules, here we are free to talk our own domain language.
+The code here must be high level and extremely readable, implementation details are hidden in the other modules, here we are free to talk our own domain language.
 
 ### HUD
 
