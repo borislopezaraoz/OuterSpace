@@ -10,7 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         
         // Define callback function that will handle messages from JS
         let messageCallback: ([String: Any]) -> Any? = { message in
-            print("Received message from JS: \(message)")
+            print("JS: \(message)")
             
             guard let action = message["action"] as? String else {
                 print("Missing action in message")
@@ -18,18 +18,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             
             switch action {
-            case "list-windows":
-                let result = Aerospace.listAllWindows()
-                print("Command result: \(result)")
-                return result
+            case "list-all-windows":
+                return Aerospace.listAllWindows()
             case "show":
-                self.hud?.show()
-                print("HUD window displayed!")
-                return nil
+                return self.hud?.show()
             case "hide":
-                self.hud?.hide()
-                print("HUD window hidden!")
-                return nil
+                return self.hud?.hide()
             case "log":
                 if let msg = message["msg"] as? String {
                     print("JS: \(msg)")
@@ -37,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return nil
             case "focus-window":
                 if let windowId = message["window-id"] {
-                    print("Focus window: \(windowId)")
+                    print("TODO focus window: \(windowId)")
                     // TODO: Implement window focusing
                 }
                 return nil

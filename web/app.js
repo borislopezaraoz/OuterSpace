@@ -1,6 +1,9 @@
 // OuterSpace HUD JavaScript
 console.log('OuterSpace HUD loaded');
 
+// Send initial message when page loads
+document.addEventListener('DOMContentLoaded', () => listAllWindows());
+
 // DOM references
 const table = document.getElementById("window-table");
 
@@ -9,14 +12,17 @@ let windowList = [], selectedIndex = 0;
 
 // Send message to Swift
 const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMessage(obj);
+
+// all actions
+const listAllWindows = () => sendMessage({action: "list-all-windows"});
 const show = () => sendMessage({action: "show"});
+const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-id": windowId});
 const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
 
 // Handle response from Swift
 window.handleSwiftResponse = (response) => {
-    console.log('Received response from Swift:', response);
-    
+    log('Received response from Swift:' + response.length);
     if (Array.isArray(response)) {
         updateWindowList(response);
         show();
@@ -33,9 +39,11 @@ const updateWindowList = (data) => {
 };
 
 // Keyboard navigation
-document.addEventListener("keydown", (e) => {
-    const handled = keyBindings[e.key]?.();
-    if (handled) e.preventDefault();
+document.addEventListener("keydown", e => {
+  if (e.key in keyBindings) {
+    keyBindings[e.key]();
+    e.preventDefault();
+  }
 });
 
 const keyBindings = {
@@ -57,15 +65,9 @@ const move = (delta) => {
     selectedIndex = (selectedIndex + delta + windowList.length) % windowList.length;
     toggleSelected(selectedIndex, true);
     scrollSelectedRowIntoView();
-    return true;
 };
 
-const confirm = () => {
-    const windowId = windowList[selectedIndex]?.["window-id"];
-    log(`Confirming selection: selectedIndex=${selectedIndex}, windowId=${windowId}`);
-    sendMessage({action: "focus-window", "window-id": windowId});
-    return true;
-};
+const confirm = () => focusWindow(windowList[selectedIndex]?.["window-id"]);
 
 const createRow = (win, isSelected) => {
     const row = document.createElement("tr");
@@ -83,9 +85,3 @@ const createCell = (text) => {
 
 const toggleSelected = (index, isSelected) => table.children[index]?.classList.toggle("selected", isSelected);
 const scrollSelectedRowIntoView = () => table.children[selectedIndex]?.scrollIntoView({ block: "nearest" });
-
-// Send initial message when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    log('Page loaded, sending list-windows message');
-    sendMessage({action: "list-windows"});
-});
