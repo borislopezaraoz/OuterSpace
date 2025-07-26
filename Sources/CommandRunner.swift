@@ -20,14 +20,24 @@ public struct CommandRunner {
             try task.run()
             task.waitUntilExit()
             
+            let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+            let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
+            let output = String(data: outputData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let error = String(data: errorData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            
+            print("CommandRunner: '\(command)' -> exit code: \(task.terminationStatus)")
+            if !error.isEmpty {
+                print("CommandRunner: stderr: \(error)")
+            }
+            
             // Return output only if command succeeded
             if task.terminationStatus == 0 {
-                let data = outputPipe.fileHandleForReading.readDataToEndOfFile()
-                return String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
+                return output
             } else {
                 return nil
             }
         } catch {
+            print("CommandRunner: Failed to execute '\(command)': \(error)")
             return nil
         }
     }
