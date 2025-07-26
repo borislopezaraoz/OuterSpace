@@ -17,7 +17,7 @@ const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMess
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
 const show = () => sendMessage({action: "show"});
 const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-id": windowId});
-const hide = () => sendMessage({action: "hide", "window-id": windowList[selectedIndex]?.["window-id"]});
+const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
 
 // Handle response from Swift
