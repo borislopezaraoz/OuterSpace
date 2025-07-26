@@ -23,7 +23,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case "show":
                 return self.hud?.show()
             case "hide":
-                return self.hud?.hide()
+                self.hud?.hide()
+                if let windowId = message["window-id"] {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                        Aerospace.focus(windowId: windowId)
+                    }
+                }
+                return nil
             case "log":
                 if let msg = message["msg"] as? String {
                     print("JS: \(msg)")
