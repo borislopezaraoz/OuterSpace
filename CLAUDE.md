@@ -121,3 +121,7 @@ With this callback we know:
 - when a new window opens: if the `window-id` is new
 - when focused workspace changes: if `workspace` != current workspace
 - when focused monitor changes: if `monitor-id` != current monitor id
+
+## Development Steps
+
+- build the project with command `make`

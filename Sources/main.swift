@@ -45,7 +45,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         
         hud = HUD(messageCallback: messageCallback)
-        print("HUD created. Waiting for JS to request window display...")
+
+        // Start socket server to receive messages from Aerospace
+        runUnixSocketServer { msg in
+            print("Received message: \(msg)")
+        }
     }
 }
 
