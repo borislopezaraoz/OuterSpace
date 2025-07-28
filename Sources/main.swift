@@ -31,8 +31,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
                 return nil
             case "focus-window":
+            // we want to focus the select window so it is visible in the background (preview)
+            // but then focus HUD again so user can keep iterating windows
                 if let windowId = message["window-id"] {
                     Aerospace.focus(windowId: windowId)
+                    // a small delay is necessary for the system to register the focus change
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                         self.hud?.show()
                     }
@@ -48,13 +51,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         print("HUD created. Waiting for JS to request window display...")
 
         // Start socket server to receive messages from Aerospace
-        // runUnixSocketServer { msg in
-        //     print("Received message: \(msg)")
-        // }
-
-        startSocketServer { json in
-            print("Socket: \(json)")
+        runUnixSocketServer { msg in
+            print("Received message: \(msg)")
         }
+
     }
 }
 
