@@ -6,19 +6,10 @@ AeroSpace is an i3-like tiling window manager for macOS
 
 OuterSpace is an HUD for Aerospace written in Swift
 
-version1 is a previous attempt at this idea, we can reuse a lot of code from version1
-
 # References
 
 [Aerospace guide](https://nikitabobko.github.io/AeroSpace/guide)
 [Aerospace commands](https://nikitabobko.github.io/AeroSpace/commands)
-[Swift functional programming](https://adabeat.com/fp/functional-programming-in-swift-a-comprehensive-guide/)
-
-[version1](version1) contains code we can reuse:
-- HUD window: uses Cocoa and WebKit to render and HTML page with transparency and round borders, very nice we want to use reuse most of this
-   - HUD contains web elements: HTML, CSS and JS. This is also reusable but we need to extend it quite a lot. Most of the development will be here, socket and swift only passes the JSON to JS
-- Unix socket server: we want to reuse this but simplified and improved. Our server does not need to respond anything only pass the incoming JSON to a callback function
-
 
 # Philosophy
 
@@ -74,35 +65,34 @@ This style reduces cognitive load while maintaining complete clarity. Every line
 ### Main
 
 This is the main program and orchestrator of the other modules.
-The code here must be high level and extremely readable, implementation details are hidden in the other modules, here we are free to talk our own domain language.
 
 ### HUD
 
-This should probably be a class because eventually we want to create 2 HUDs: one for the list of windows and one that only shows the workspace name in big letters for 0.5 seconds with transparency.
-First version should focus in the window list HUD (similar to version1)
+Contains the WebKit "webpage", it passes messages back and forth between the "webpage" and the Main module.
 
-### Server
+### SocketServer
 
-This module should provide a function that starts a Unix socket server and receives a callback function, every time a JSON message arrives to the socket it parses it and calls the callback function
+This module provides a function that starts a Unix socket server and receives a callback function, every time a message arrives to the socket it calls the callback function with it
 
 ### Command runner
 
-This module should provide a function to run a command and return the output as a JSON object that can be directly passed to the HUD and the webpage as JSON object
+This module provides a function to run a command and returns the output.
 
 ### Utils
 
-Utility reusable functions. For example both server and command runner needs to convert string to JSON object.
 Extract here anything that is used in more than one place, prefer pure functions.
 
 
-## AeroSpace <-> OuterSpace interface
+### AeroSpace
+
+This modules in an adapter that handles the communication between AeroStar and OuterSpace.
 
 OuterSpace talks with Aerospace using JSON messages in 2 ways.
-The response is JSON with [list-windows schema](schema/list-windows.json).
+The format is JSON with [list-windows schema](schema/list-windows.json).
 
 ### PULL: OuterSpace runs Aerospace commands
 
-On startup and then every 1 minute it runs this command to refresh all data:
+On startup OuterSpace runs this command to refresh all windows data:
 
 ```
 aerospace list-windows --all --json --format "%{monitor-id} %{workspace} %{workspace-is-focused} %{workspace-is-visible} %{app-bundle-id} %{app-name} %{app-pid} %{app-exec-path} %{app-bundle-path} %{window-id} %{window-title} %{window-is-fullscreen}"
