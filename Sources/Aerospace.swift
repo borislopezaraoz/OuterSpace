@@ -18,6 +18,12 @@ public struct Aerospace {
         _ = CommandRunner.run(cmd)
     }
 
+    public static func startListening() {
+        SocketServer.start { msg in
+            print("Received message: \(msg)")
+        }
+    }
+
     // MARK: - Private
 
     private enum Scope: String {
