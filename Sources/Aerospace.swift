@@ -5,11 +5,11 @@ public struct Aerospace {
     
     // MARK: - Public API
 
-    public static func listAllWindows() -> Any {
+    public static func listAllWindows() -> String? {
         list(.all)
     }
 
-    public static func listFocusedWindow() -> Any {
+    public static func listFocusedWindow() -> String? {
         list(.focused)
     }
 
@@ -18,10 +18,8 @@ public struct Aerospace {
         _ = CommandRunner.run(cmd)
     }
 
-    public static func startListening() {
-        SocketServer.start { msg in
-            print("Received message: \(msg)")
-        }
+    public static func startListening(callback: @escaping (String) -> Void = { _ in }) {
+        SocketServer.start(handler: callback)
     }
 
     // MARK: - Private
@@ -37,20 +35,13 @@ public struct Aerospace {
         "window-id", "window-title", "window-is-fullscreen"
     ]
 
-    private static func list(_ scope: Scope) -> Any {
+    private static func list(_ scope: Scope) -> String? {
         let format = attributes.map { "%{\($0)}" }.joined(separator: " ")
         let cmd = #"aerospace list-windows \#(scope.rawValue) --json --format "\#(format)""#
         return run(cmd)
     }
 
-    private static func run(_ command: String) -> Any {
-        guard
-            let output = CommandRunner.run(command),
-            let data = output.data(using: .utf8),
-            let json = try? JSONSerialization.jsonObject(with: data)
-        else {
-            return []
-        }
-        return json
+    private static func run(_ command: String) -> String? {
+        CommandRunner.run(command)
     }
 }

@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hud = HUD(messageCallback: messageCallback)
         print("HUD created. Waiting for JS to request window display...")
 
-        Aerospace.startListening()
+        Aerospace.startListening { self.hud?.sendToJavaScript($0) }
     }
 }
 

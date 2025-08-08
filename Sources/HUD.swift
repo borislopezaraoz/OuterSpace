@@ -25,6 +25,27 @@ public class HUD: NSObject, WKScriptMessageHandler {
         window?.orderOut(nil)
     }
     
+    public func sendToJavaScript(_ message: String?) {
+        guard
+            let message,
+            let data = message.data(using: .utf8),
+            let json = try? JSONSerialization.jsonObject(with: data)
+        else {
+            print("Invalid JSON passed to sendToJavaScript")
+            return
+        }
+        
+        print("JSON is valid")
+        print("Current thread name: \(Thread.current.name ?? "unnamed")")
+
+        webView?.callAsyncJavaScript(
+            "window.handleSwiftResponse(arguments[0])",
+            arguments: ["message": json],
+            in: nil,
+            in: .page
+        ) { _ in }
+    }
+
     private func createWindow() {
         let screen = NSScreen.main!.frame
         let ratio: CGFloat = 1.618
@@ -73,10 +94,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         
         guard let response = messageCallback(messageObject) else { return }
         
-        webView?.callAsyncJavaScript("window.handleSwiftResponse(arguments[0])", 
-                                    arguments: ["response": response], 
-                                    in: nil, 
-                                    in: .page) { _ in }
+        sendToJavaScript(String(describing: response))
     }
 }
 
