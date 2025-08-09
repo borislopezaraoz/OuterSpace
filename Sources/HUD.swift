@@ -14,22 +14,22 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 
     public func show() {
-        Task { @MainActor in
-            panel?.makeKeyAndOrderFront(nil)
-            panel?.contentView?.layoutSubtreeIfNeeded()
+        DispatchQueue.main.async {
+            self.panel?.makeKeyAndOrderFront(nil)
+            self.panel?.contentView?.layoutSubtreeIfNeeded()
         }
     }
 
     public func hide() {
-        Task { @MainActor in
-            panel?.orderOut(nil)
+        DispatchQueue.main.async {
+            self.panel?.orderOut(nil)
         }
     }
 
     public func sendToJavaScript(_ message: String?) {
         guard let message else { return }
-        Task { @MainActor in
-            webView?.callAsyncJavaScript(
+        DispatchQueue.main.async {
+            self.webView?.callAsyncJavaScript(
                 "window.handleSwiftResponse(message)",
                 arguments: ["message": message],
                 in: nil,
@@ -72,7 +72,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     private func loadContent() {
         guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else {
-            webView?.loadHTMLString("<h1>Failed to load index.html</h1>", baseURL: nil)
+            print("Failed to load index.html")
             return
         }
         webView?.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
@@ -88,5 +88,4 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
 private class KeyPanel: NSPanel {
     override var canBecomeKey: Bool { true }
-    override var canBecomeMain: Bool { true }
 }
