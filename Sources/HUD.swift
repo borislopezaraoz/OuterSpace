@@ -2,28 +2,27 @@ import Cocoa
 import WebKit
 
 public class HUD: NSObject, WKScriptMessageHandler {
-    private var window: NSWindow?
+    private var panel: NSPanel?
     private var webView: WKWebView?
     private let messageCallback: ([String: Any]) -> Any?
 
     public init(messageCallback: @escaping ([String: Any]) -> Any?) {
         self.messageCallback = messageCallback
         super.init()
-        createWindow()
+        createPanel()
         loadContent()
     }
 
     public func show() {
         Task { @MainActor in
-            window?.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
-            window?.contentView?.layoutSubtreeIfNeeded()
+            panel?.makeKeyAndOrderFront(nil)
+            panel?.contentView?.layoutSubtreeIfNeeded()
         }
     }
 
     public func hide() {
         Task { @MainActor in
-            window?.orderOut(nil)
+            panel?.orderOut(nil)
         }
     }
 
@@ -39,7 +38,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         }
     }
 
-    private func createWindow() {
+    private func createPanel() {
         let screen = NSScreen.main!.frame
         let ratio: CGFloat = 1.618
         let size = screen.width / ratio
@@ -50,15 +49,15 @@ public class HUD: NSObject, WKScriptMessageHandler {
             height: size / ratio
         )
 
-        window = KeyWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        panel = KeyPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false)
+        panel?.level = .popUpMenu
 
-        guard let window = window else { return }
-        window.level = .floating
-        window.isOpaque = false
-        window.backgroundColor = .clear
-        window.alphaValue = 0.85
-        window.contentView?.wantsLayer = true
-        window.contentView?.layer?.cornerRadius = 32
+        guard let panel = panel else { return }
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.alphaValue = 0.85
+        panel.contentView?.wantsLayer = true
+        panel.contentView?.layer?.cornerRadius = 32
 
         setupWebView()
     }
@@ -66,9 +65,9 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private func setupWebView() {
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "selection")
-        webView = WKWebView(frame: window?.contentView?.bounds ?? .zero, configuration: config)
+        webView = WKWebView(frame: panel?.contentView?.bounds ?? .zero, configuration: config)
         webView?.autoresizingMask = [.width, .height]
-        window?.contentView?.addSubview(webView!)
+        panel?.contentView?.addSubview(webView!)
     }
 
     private func loadContent() {
@@ -87,7 +86,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 }
 
-private class KeyWindow: NSWindow {
+private class KeyPanel: NSPanel {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
 }
