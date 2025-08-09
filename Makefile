@@ -12,7 +12,7 @@
 APP_NAME       = OuterSpace
 
 SRC            := $(shell find Sources -name '*.swift')
-WEB_DIR        = web
+WEB_DIR        = Sources/web
 WEB            := $(shell find $(WEB_DIR) -type f)
 BUILD_DIR      = build
 APP            = $(BUILD_DIR)/$(APP_NAME).app
