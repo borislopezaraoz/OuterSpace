@@ -14,28 +14,22 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 
     public func show() {
-        DispatchQueue.main.async {
-            self.panel?.makeKeyAndOrderFront(nil)
-            self.panel?.contentView?.layoutSubtreeIfNeeded()
-        }
+        self.panel?.makeKeyAndOrderFront(nil)
+        self.panel?.contentView?.layoutSubtreeIfNeeded()
     }
 
     public func hide() {
-        DispatchQueue.main.async {
-            self.panel?.orderOut(nil)
-        }
+        self.panel?.orderOut(nil)
     }
 
     public func sendToJavaScript(_ message: String?) {
         guard let message else { return }
-        DispatchQueue.main.async {
-            self.webView?.callAsyncJavaScript(
-                "window.handleSwiftResponse(message)",
-                arguments: ["message": message],
-                in: nil,
-                in: .page
-            )
-        }
+        self.webView?.callAsyncJavaScript(
+            "window.handleSwiftResponse(message)",
+            arguments: ["message": message],
+            in: nil,
+            in: .page
+        )
     }
 
     private func createPanel() {
