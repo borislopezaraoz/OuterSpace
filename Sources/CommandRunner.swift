@@ -25,7 +25,7 @@ public struct CommandRunner {
             let output = String(data: outputData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let error = String(data: errorData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             
-            print("CommandRunner: '\(command)' -> exit code: \(task.terminationStatus)")
+            // print("CommandRunner: '\(command)' -> exit code: \(task.terminationStatus)")
             if !error.isEmpty {
                 print("CommandRunner: stderr: \(error)")
             }

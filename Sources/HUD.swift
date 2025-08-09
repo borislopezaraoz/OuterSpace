@@ -26,24 +26,11 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
     
     public func sendToJavaScript(_ message: String?) {
-        guard
-            let message,
-            let data = message.data(using: .utf8),
-            let json = try? JSONSerialization.jsonObject(with: data)
-        else {
-            print("Invalid JSON passed to sendToJavaScript")
-            return
-        }
-        
-        print("JSON is valid")
-        print("Current thread name: \(Thread.current.name ?? "unnamed")")
-
+        guard let message else { return }
         webView?.callAsyncJavaScript(
-            "window.handleSwiftResponse(arguments[0])",
-            arguments: ["message": json],
-            in: nil,
-            in: .page
-        ) { _ in }
+            "window.handleSwiftResponse(message)",
+            arguments: ["message": message], in: nil, in: .page
+        )
     }
 
     private func createWindow() {
@@ -69,16 +56,15 @@ public class HUD: NSObject, WKScriptMessageHandler {
         
         setupWebView()
     }
-    
+
     private func setupWebView() {
         let config = WKWebViewConfiguration()
-        config.userContentController.add(self, name: "selection")
-        
+        config.userContentController.add(self, name: "selection")        
         webView = WKWebView(frame: window?.contentView?.bounds ?? .zero, configuration: config)
         webView?.autoresizingMask = [.width, .height]
         window?.contentView?.addSubview(webView!)
     }
-    
+
     private func loadContent() {
         guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else {
             webView?.loadHTMLString("<h1>Failed to load index.html</h1>", baseURL: nil)
@@ -86,14 +72,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
         }
         webView?.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
     }
-    
+
     // MARK: - WKScriptMessageHandler
     
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let messageObject = message.body as? [String: Any] else { return }
-        
         guard let response = messageCallback(messageObject) else { return }
-        
         sendToJavaScript(String(describing: response))
     }
 }

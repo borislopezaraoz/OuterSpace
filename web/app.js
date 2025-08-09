@@ -20,11 +20,22 @@ const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-i
 const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
 
+function safeParseJSON(message) {
+    try {
+        return JSON.parse(message);
+    } catch (err) {
+        log(`Invalid JSON message from Swift: message=${message}, error=${err}`);
+        return null;
+    }
+}
+
 // Handle response from Swift
-window.handleSwiftResponse = (response) => {
-    log('Received response from Swift:' + response.length);
-    if (Array.isArray(response)) {
-        updateWindowList(response);
+window.handleSwiftResponse = (message) => {
+    const data = safeParseJSON(message);
+    if (!data) return;
+    log('Received response from Swift: ' + data.length);
+    if (Array.isArray(data)) {
+        updateWindowList(data);
         show();
     }
 };

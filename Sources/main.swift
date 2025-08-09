@@ -10,7 +10,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         
         // Define callback function that will handle messages from JS
         let messageCallback: ([String: Any]) -> Any? = { message in
-            print("JS: \(message)")
             
             guard let action = message["action"] as? String else {
                 print("Missing action in message")
@@ -21,7 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case "list-all-windows":
                 return Aerospace.listAllWindows()
             case "show":
-                return self.hud?.show()
+                self.hud?.show()
+                return nil
             case "hide":
                 self.hud?.hide()
                 return nil
