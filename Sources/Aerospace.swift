@@ -14,19 +14,18 @@ public struct Aerospace {
     }
 
     public static func focus(windowId: Any) {
-        let cmd = "aerospace focus --window-id \(windowId)"
-        _ = CommandRunner.run(cmd)
+        _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }
 
-    public static func startListening(callback: @escaping (String) -> Void = { _ in }) {
+    public static func startListening(callback: @escaping (String) -> Void) {
         SocketServer.start(handler: callback)
     }
 
     // MARK: - Private
 
     private enum Scope: String {
-        case all = "--all"
-        case focused = "--focused"
+        case all
+        case focused
     }
 
     private static let attributes = [
@@ -37,7 +36,7 @@ public struct Aerospace {
 
     private static func list(_ scope: Scope) -> String? {
         let format = attributes.map { "%{\($0)}" }.joined(separator: " ")
-        let cmd = #"aerospace list-windows \#(scope.rawValue) --json --format "\#(format)""#
+        let cmd = #"aerospace list-windows --\#(scope.rawValue) --json --format "\#(format)""#
         return run(cmd)
     }
 
