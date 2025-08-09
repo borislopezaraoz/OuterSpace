@@ -5,10 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
-
         hud = HUD(messageCallback: makeMessageCallback())
-        print("HUD created. Waiting for JS to request window display...")
-
         Aerospace.startListening { [weak self] message in
             self?.hud?.sendToJavaScript(message)
         }

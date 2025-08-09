@@ -2,7 +2,7 @@ import Foundation
 
 public struct SocketServer {
 
-    public static func start(path: String = "/tmp/outerspace.sock", handler: @escaping (String) -> Void) {
+    public static func start(path: String = "/tmp/OuterSpace.sock", handler: @escaping (String) -> Void) {
         unlink(path) // Remove existing socket file if any
 
         let serverFD = socket(AF_UNIX, SOCK_STREAM, 0)

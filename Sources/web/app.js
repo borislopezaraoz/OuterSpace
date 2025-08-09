@@ -2,7 +2,7 @@
 console.log('OuterSpace HUD loaded');
 
 // Send initial message when page loads
-document.addEventListener('DOMContentLoaded', () => listAllWindows());
+// document.addEventListener('DOMContentLoaded', () => listAllWindows());
 
 // DOM references
 const table = document.getElementById("window-table");
@@ -43,8 +43,9 @@ window.handleSwiftResponse = (message) => {
 // Update window list and render
 const updateWindowList = (data) => {
     // Filter for current workspace (focused workspace)
-    const currentWorkspaceWindows = data.filter(win => win["workspace-is-focused"]);
-    windowList = currentWorkspaceWindows;
+    // const currentWorkspaceWindows = data.filter(win => win["workspace-is-focused"]);
+    // windowList = currentWorkspaceWindows;
+    windowList = data;
     // select window that is selected (from data)
     selectedIndex = 0;
     render();
