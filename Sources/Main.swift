@@ -13,9 +13,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
-
         hud = HUD(messageCallback: makeMessageCallback())
-
         Aerospace.startListening { [unowned self] message in
             hud.sendToJavaScript(message)
         }
@@ -27,49 +25,45 @@ final class MainApp: NSObject, NSApplicationDelegate {
                 print("Missing action in message")
                 return nil
             }
-            return handleAction(action, message: message)
-        }
-    }
 
-    private func handleAction(_ action: String, message: [String: Any]) -> Any? {
-        actions[action]?(message)
-    }
+            switch action {
+            case "list-all-windows":
+                return Aerospace.listAllWindows()
 
-    private var actions: [String: ([String: Any]) -> Any?] {
-        [
-            "list-all-windows": { _ in Aerospace.listAllWindows() },
-
-            "show": { [unowned self] msg in
-                self.hud.show(msg["height"] as? Int)
+            case "show":
+                let height = message["height"] as? Int
+                self.hud.show(height)
                 return nil
-            },
 
-            "hide": { [unowned self] _ in
+            case "hide":
                 self.hud.hide()
                 return nil
-            },
 
-            "log": { msg in
-                print("JS:", msg["msg"] ?? "")
+            case "log":
+                if let msg = message["msg"] as? String {
+                    print("JS:", msg)
+                }
                 return nil
-            },
 
-            "focus-window": { [unowned self] msg in
-                guard let id = msg["window-id"] else { return nil }
+            case "focus-window":
+                guard let id = message["window-id"] else { return nil }
                 self.hud.preventHide()
                 Aerospace.focus(windowId: id)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                     self.hud.show(nil)
                 }
                 return nil
-            },
 
-            "focus-and-hide": { [unowned self] msg in
-                guard let id = msg["window-id"] else { return nil }
+            case "focus-and-hide":
+                guard let id = message["window-id"] else { return nil }
                 Aerospace.focus(windowId: id)
                 self.hud.hide()
                 return nil
+
+            default:
+                print("Unknown action:", action)
+                return nil
             }
-        ]
+        }
     }
 }
