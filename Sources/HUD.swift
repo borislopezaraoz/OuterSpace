@@ -42,7 +42,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         let size = screen.width / ratio
         let frame = NSRect(
             x: (screen.width - size) / 2,
-            y: (screen.height / ratio) - (size / ratio) / 2,
+            y: (screen.height - (size / ratio)) / 2,
             width: size,
             height: size / ratio
         )
