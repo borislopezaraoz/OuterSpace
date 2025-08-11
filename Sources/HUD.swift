@@ -4,6 +4,7 @@ import WebKit
 public class HUD: NSObject, WKScriptMessageHandler {
     private var panel: NSPanel?
     private var webView: WKWebView?
+    private var hideOnFocusLost = true
     private let messageCallback: ([String: Any]) -> Any?
 
     public init(messageCallback: @escaping ([String: Any]) -> Any?) {
@@ -20,10 +21,15 @@ public class HUD: NSObject, WKScriptMessageHandler {
         }
         panel?.makeKeyAndOrderFront(nil)
         panel?.contentView?.layoutSubtreeIfNeeded()
+        self.hideOnFocusLost = true
+    }
+
+    public func preventHide() {
+        self.hideOnFocusLost = false
     }
 
     public func hide() {
-        self.panel?.orderOut(nil)
+        if (self.hideOnFocusLost) { self.panel?.orderOut(nil) }
     }
 
     public func sendToJavaScript(_ message: String?) {
@@ -56,6 +62,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         panel.alphaValue = 0.85
         panel.contentView?.wantsLayer = true
         panel.contentView?.layer?.cornerRadius = 32
+        panel.delegate = self
 
         setupWebView()
     }
@@ -95,4 +102,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
 private class KeyPanel: NSPanel {
     override var canBecomeKey: Bool { true }
+}
+
+extension HUD: NSWindowDelegate {
+    public func windowDidResignKey(_ notification: Notification) {
+        hide()
+    }
 }
