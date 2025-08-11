@@ -13,13 +13,13 @@ final class MainApp: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
-        hud = HUD(messageCallback: makeMessageCallback())
+        hud = HUD(receiveMessageFromJavaScript())
         Aerospace.startListening { [unowned self] message in
-            hud.sendToJavaScript(message)
+            hud.sendMessageToJavaScript(message)
         }
     }
 
-    private func makeMessageCallback() -> ([String: Any]) -> Any? {
+    private func receiveMessageFromJavaScript() -> ([String: Any]) -> Any? {
         { [unowned self] message in
             guard let action = message["action"] as? String else {
                 print("Missing action in message")

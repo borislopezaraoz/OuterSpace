@@ -7,7 +7,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private var hideOnFocusLost = true
     private let messageCallback: ([String: Any]) -> Any?
 
-    public init(messageCallback: @escaping ([String: Any]) -> Any?) {
+    public init(_ messageCallback: @escaping ([String: Any]) -> Any?) {
         self.messageCallback = messageCallback
         super.init()
         createPanel()
@@ -32,7 +32,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         if (self.hideOnFocusLost) { self.panel?.orderOut(nil) }
     }
 
-    public func sendToJavaScript(_ message: String?) {
+    public func sendMessageToJavaScript(_ message: String?) {
         guard let message else { return }
         self.webView?.callAsyncJavaScript(
             "window.handleSwiftResponse(message)",
@@ -96,7 +96,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let messageObject = message.body as? [String: Any] else { return }
         guard let response = messageCallback(messageObject) else { return }
-        sendToJavaScript(String(describing: response))
+        sendMessageToJavaScript(String(describing: response))
     }
 }
 
