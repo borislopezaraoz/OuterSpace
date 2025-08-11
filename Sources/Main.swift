@@ -1,71 +1,75 @@
 import Cocoa
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var hud: HUD?
+@main
+final class MainApp: NSObject, NSApplicationDelegate {
+    private var hud: HUD!
+
+    static func main() {
+        let app = NSApplication.shared
+        let delegate = MainApp()
+        app.delegate = delegate
+        app.run()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
+
         hud = HUD(messageCallback: makeMessageCallback())
-        Aerospace.startListening { [weak self] message in
-            self?.hud?.sendToJavaScript(message)
+
+        Aerospace.startListening { [unowned self] message in
+            hud.sendToJavaScript(message)
         }
     }
 
     private func makeMessageCallback() -> ([String: Any]) -> Any? {
-        return { [weak self] message -> Any? in
+        { [unowned self] message in
             guard let action = message["action"] as? String else {
                 print("Missing action in message")
                 return nil
             }
-
-            switch action {
-            case "list-all-windows":
-                return Aerospace.listAllWindows()
-
-            case "show":
-                let height = message["height"] as? Int
-                self?.hud?.show(height)
-                return nil
-
-            case "hide":
-                self?.hud?.hide()
-                return nil
-
-            case "log":
-                if let msg = message["msg"] as? String {
-                    print("JS: \(msg)")
-                }
-                return nil
-
-            case "focus-window":
-                guard let windowId = message["window-id"] else { return }
-                self?.hud?.preventHide()
-                Aerospace.focus(windowId: windowId)
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                    self?.hud?.show(nil)
-                }
-                return nil
-
-            case "focus-and-hide":
-                guard let windowId = message["window-id"] else { return }
-                Aerospace.focus(windowId: windowId)
-                self?.hud?.hide()
-                return nil
-
-            default:
-                print("Unknown action: \(action)")
-                return nil
-            }
+            return handleAction(action, message: message)
         }
     }
-}
 
-@main
-struct MainApp {
-    static func main() {
-        let app = NSApplication.shared
-        let delegate = AppDelegate()
-        app.delegate = delegate
-        app.run()
+    private func handleAction(_ action: String, message: [String: Any]) -> Any? {
+        actions[action]?(message)
+    }
+
+    private var actions: [String: ([String: Any]) -> Any?] {
+        [
+            "list-all-windows": { _ in Aerospace.listAllWindows() },
+
+            "show": { [unowned self] msg in
+                self.hud.show(msg["height"] as? Int)
+                return nil
+            },
+
+            "hide": { [unowned self] _ in
+                self.hud.hide()
+                return nil
+            },
+
+            "log": { msg in
+                print("JS:", msg["msg"] ?? "")
+                return nil
+            },
+
+            "focus-window": { [unowned self] msg in
+                guard let id = msg["window-id"] else { return nil }
+                self.hud.preventHide()
+                Aerospace.focus(windowId: id)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                    self.hud.show(nil)
+                }
+                return nil
+            },
+
+            "focus-and-hide": { [unowned self] msg in
+                guard let id = msg["window-id"] else { return nil }
+                Aerospace.focus(windowId: id)
+                self.hud.hide()
+                return nil
+            }
+        ]
     }
 }
