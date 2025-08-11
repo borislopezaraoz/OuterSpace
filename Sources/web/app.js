@@ -69,7 +69,7 @@ document.addEventListener("keydown", e => {
 const keyBindings = {
     j: () => moveAndFocus(1),
     k: () => moveAndFocus(-1),
-    h: () => hide(), // select window: hide HUD, select current window -> re-focus
+    " ": () => hide(), // select window: hide HUD, select current window -> re-focus
     Escape: () => hide(), // cancel: hide HUD focus window that was focused before showing HUD
 };
 
