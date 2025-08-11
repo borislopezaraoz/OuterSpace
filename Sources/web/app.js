@@ -45,6 +45,7 @@ window.handleSwiftResponse = (message) => {
     if (Array.isArray(data)) {
         updateWindowList(data);
         show();
+        focusSelectedWindow();
     }
 };
 
@@ -70,7 +71,7 @@ document.addEventListener("keydown", e => {
 const keyBindings = {
     j: () => moveAndFocus(1),
     k: () => moveAndFocus(-1),
-    " ": () => focusAndHide(windowList[selectedIndex]?.["window-id"]),
+    " ": () => focusAndHide(selectedWindowId()),
     Escape: () => hide(),
 };
 
@@ -91,10 +92,11 @@ const move = (delta) => {
 // Move and immediately focus window
 const moveAndFocus = (delta) => {
     move(delta);
-    focusWindow(windowList[selectedIndex]?.["window-id"]);
+    focusSelectedWindow();
 };
 
-const confirm = () => focusWindow(windowList[selectedIndex]?.["window-id"]);
+const selectedWindowId = () => windowList[selectedIndex]?.["window-id"];
+const focusSelectedWindow = () => focusWindow(selectedWindowId());
 
 const createRow = (win, isSelected) => {
     const row = document.createElement("tr");
