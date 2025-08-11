@@ -17,6 +17,7 @@ const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMess
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
 const show = () => sendMessage({action: "show", height: getTableHeight(table)});
 const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-id": windowId});
+const focusAndHide = (windowId) => sendMessage({action: "focus-and-hide", "window-id": windowId});
 const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
 
@@ -69,8 +70,8 @@ document.addEventListener("keydown", e => {
 const keyBindings = {
     j: () => moveAndFocus(1),
     k: () => moveAndFocus(-1),
-    " ": () => hide(), // select window: hide HUD, select current window -> re-focus
-    Escape: () => hide(), // cancel: hide HUD focus window that was focused before showing HUD
+    " ": () => focusAndHide(windowList[selectedIndex]?.["window-id"]),
+    Escape: () => hide(),
 };
 
 const render = () => {
