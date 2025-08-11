@@ -1,7 +1,7 @@
 import Foundation
 
 /// Interface to AeroSpace window manager commands with valid JSON responses
-public struct Aerospace {
+public enum Aerospace {
     
     // MARK: - Public API
 
