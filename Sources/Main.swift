@@ -31,8 +31,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
                 return Aerospace.listAllWindows()
 
             case "show":
-                let height = message["height"] as? Int
-                self.hud.show(height)
+                self.hud.show(message["height"] as? Int)
                 return nil
 
             case "hide":
@@ -40,9 +39,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
                 return nil
 
             case "log":
-                if let msg = message["msg"] as? String {
-                    print("JS:", msg)
-                }
+                print("JS:", (message["msg"] as? String) ?? "<no message>")
                 return nil
 
             case "focus-window":
