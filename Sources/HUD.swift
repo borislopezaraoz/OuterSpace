@@ -13,9 +13,13 @@ public class HUD: NSObject, WKScriptMessageHandler {
         loadContent()
     }
 
-    public func show() {
-        self.panel?.makeKeyAndOrderFront(nil)
-        self.panel?.contentView?.layoutSubtreeIfNeeded()
+    public func show(_ height: Int?) {
+        // TODO min and max height?
+        if let height = height {
+            changeHeight(to: CGFloat(height))
+        }
+        panel?.makeKeyAndOrderFront(nil)
+        panel?.contentView?.layoutSubtreeIfNeeded()
     }
 
     public func hide() {
@@ -70,6 +74,15 @@ public class HUD: NSObject, WKScriptMessageHandler {
             return
         }
         webView?.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+    }
+
+    private func changeHeight(to newHeight: CGFloat) {
+        guard let panel = panel else { return }
+        var frame = panel.frame
+        let heightDiff = newHeight - frame.size.height
+        frame.origin.y -= heightDiff  // keep top fixed
+        frame.size.height = newHeight
+        panel.setFrame(frame, display: true, animate: false)
     }
 
     // MARK: - WKScriptMessageHandler

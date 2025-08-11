@@ -15,10 +15,17 @@ const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMess
 
 // all actions
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
-const show = () => sendMessage({action: "show"});
+const show = () => sendMessage({action: "show", height: getTableHeight(table)});
 const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-id": windowId});
 const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
+
+const getTableHeight = (table, margin = 50) => {
+  if (!table) return 0;
+  const rect = table.getBoundingClientRect();
+  // TODO margin is a workaround, calculate exact height
+  return Math.round(rect.height + margin);
+};
 
 function safeParseJSON(message) {
     try {

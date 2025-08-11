@@ -12,7 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func makeMessageCallback() -> ([String: Any]) -> Any? {
-        return { [weak self] message in
+        return { [weak self] message -> Any? in
             guard let action = message["action"] as? String else {
                 print("Missing action in message")
                 return nil
@@ -23,7 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return Aerospace.listAllWindows()
 
             case "show":
-                self?.hud?.show()
+                let height = message["height"] as? Int
+                self?.hud?.show(height)
                 return nil
 
             case "hide":
@@ -40,7 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if let windowId = message["window-id"] {
                     Aerospace.focus(windowId: windowId)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                        self?.hud?.show()
+                        self?.hud?.show(nil)
                     }
                 }
                 return nil
