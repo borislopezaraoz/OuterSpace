@@ -79,31 +79,33 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
         let panel = KeyPanel(
             contentRect: frame,
-            styleMask: [.borderless, .nonactivatingPanel, .hudWindow],
+            styleMask: [.nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
         panel.level = .popUpMenu
-        panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.alphaValue = 0.85
         panel.contentView?.wantsLayer = true
+        // sync with border-radius in style.css
         panel.contentView?.layer?.cornerRadius = 32
         return panel
     }
 
     private static func createWebView(html: String, attachedTo panel: NSPanel) -> WKWebView {
-        let config = WKWebViewConfiguration()
-        let webView = WKWebView(frame: panel.contentView?.bounds ?? .zero, configuration: config)
+        let webView = WKWebView(frame: panel.contentView?.bounds ?? .zero, configuration: WKWebViewConfiguration())
         webView.autoresizingMask = [.width, .height]
         panel.contentView?.addSubview(webView)
-
-        if let url = Bundle.main.resourceURL?.appendingPathComponent(html) {
-            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-        } else {
-            print("Failed to load \(html)")
-        }
+        loadPage(html: html, in: webView)
         return webView
+    }
+
+    private static func loadPage(html: String, in webView: WKWebView) {
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent(html) else {
+            print("Failed to load \(html)")
+            return
+        }
+        webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
     }
 }
 
