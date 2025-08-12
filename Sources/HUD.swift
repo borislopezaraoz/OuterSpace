@@ -6,9 +6,11 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private var webView: WKWebView?
     private var hideOnFocusLost = true
     private let processMessageFromJS: ([String: Any]) -> Any?
+    private let html: String
 
-    public init(_ processMessageFromJS: @escaping ([String: Any]) -> Any?) {
-        self.processMessageFromJS = processMessageFromJS
+    public init(html: String, callback: @escaping ([String: Any]) -> Any?) {
+        self.html = html
+        self.processMessageFromJS = callback
         super.init()
         createPanel()
         loadContent()
@@ -76,8 +78,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 
     private func loadContent() {
-        guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else {
-            print("Failed to load index.html")
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent(self.html) else {
+            print("Failed to load \(self.html)")
             return
         }
         webView?.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())

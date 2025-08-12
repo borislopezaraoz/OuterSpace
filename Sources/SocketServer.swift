@@ -2,7 +2,7 @@ import Foundation
 
 public enum SocketServer {
 
-    public static func start(path: String = "/tmp/OuterSpace.sock", handler: @escaping (String) -> Void) {
+    public static func start(path: String, callback: @escaping (String) -> Void) {
         unlink(path) // Remove existing socket file if any
 
         let serverFD = socket(AF_UNIX, SOCK_STREAM, 0)
@@ -49,7 +49,7 @@ public enum SocketServer {
                 let bytesRead = read(clientFD, &buffer, buffer.count)
                 if bytesRead > 0 {
                     let message = String(decoding: buffer.prefix(bytesRead), as: UTF8.self)
-                    handler(message)
+                    callback(message)
                 }
 
                 close(clientFD)
