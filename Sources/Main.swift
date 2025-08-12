@@ -13,13 +13,13 @@ final class MainApp: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
-        hud = HUD(receiveMessageFromJavaScript())
+        hud = HUD(processMessageFromJS())
         Aerospace.startListening { [unowned self] message in
-            hud.sendMessageToJavaScript(message)
+            hud.sendMessageToJS(message)
         }
     }
 
-    private func receiveMessageFromJavaScript() -> ([String: Any]) -> Any? {
+    private func processMessageFromJS() -> ([String: Any]) -> Any? {
         { [unowned self] message in
             guard let action = message["action"] as? String else {
                 print("Missing action in message")
@@ -43,7 +43,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
                 return nil
 
             case "focus-window":
-                guard let id = message["window-id"] else { return nil }
+                guard let id = message["windowId"] else { return nil }
                 self.hud.preventHide()
                 Aerospace.focus(windowId: id)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
@@ -52,7 +52,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
                 return nil
 
             case "focus-and-hide":
-                guard let id = message["window-id"] else { return nil }
+                guard let id = message["windowId"] else { return nil }
                 Aerospace.focus(windowId: id)
                 self.hud.hide()
                 return nil

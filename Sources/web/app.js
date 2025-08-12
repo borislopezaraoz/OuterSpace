@@ -1,23 +1,14 @@
-// OuterSpace HUD JavaScript
-console.log('OuterSpace HUD loaded');
-
-// Send initial message when page loads
-// document.addEventListener('DOMContentLoaded', () => listAllWindows());
-
-// DOM references
-const table = document.getElementById("window-table");
-
-// Internal state
+const table = document.getElementById("window-list");
 let windowList = [], selectedIndex = 0;
 
 // Send message to Swift
-const sendMessage = (obj) => window.webkit?.messageHandlers?.selection?.postMessage(obj);
+const sendMessage = (obj) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(obj);
 
 // all actions
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
 const show = () => sendMessage({action: "show", height: getTableHeight(table)});
-const focusWindow = (windowId) => sendMessage({action: "focus-window", "window-id": windowId});
-const focusAndHide = (windowId) => sendMessage({action: "focus-and-hide", "window-id": windowId});
+const focusWindow = (windowId) => sendMessage({action: "focus-window", windowId});
+const focusAndHide = (windowId) => sendMessage({action: "focus-and-hide", windowId});
 const hide = () => sendMessage({action: "hide"});
 const log = (msg) => sendMessage({action: "log", msg});
 
@@ -28,7 +19,7 @@ const getTableHeight = (table, margin = 50) => {
   return Math.round(rect.height + margin);
 };
 
-function safeParseJSON(message) {
+const safeParseJSON = (message) => {
     try {
         return JSON.parse(message);
     } catch (err) {
@@ -37,27 +28,23 @@ function safeParseJSON(message) {
     }
 }
 
-// Handle response from Swift
-window.handleSwiftResponse = (message) => {
+window.processMessageFromSwift = (message) => {
     const data = safeParseJSON(message);
     if (!data) return;
     log('Received response from Swift: ' + data.length);
     if (Array.isArray(data)) {
-        updateWindowList(data);
+        renderWindowList(data);
         show();
         focusSelectedWindow();
     }
 };
 
-// Update window list and render
-const updateWindowList = (data) => {
-    // Filter for current workspace (focused workspace)
-    // const currentWorkspaceWindows = data.filter(win => win["workspace-is-focused"]);
-    // windowList = currentWorkspaceWindows;
+const renderWindowList = (data) => {
     windowList = data;
-    // select window that is selected (from data)
+    // TODO get selected window-id from aerospace callback
     selectedIndex = 0;
-    render();
+    table.innerHTML = "";
+    windowList.forEach((win, i) => table.appendChild(createRow(win, i === selectedIndex)));
 };
 
 // Keyboard navigation
@@ -73,11 +60,6 @@ const keyBindings = {
     k: () => moveAndFocus(-1),
     " ": () => focusAndHide(selectedWindowId()),
     Escape: () => hide(),
-};
-
-const render = () => {
-    table.innerHTML = "";
-    windowList.forEach((win, i) => table.appendChild(createRow(win, i === selectedIndex)));
 };
 
 // Change selection by delta

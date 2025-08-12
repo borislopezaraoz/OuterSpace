@@ -5,10 +5,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private var panel: NSPanel?
     private var webView: WKWebView?
     private var hideOnFocusLost = true
-    private let messageCallback: ([String: Any]) -> Any?
+    private let processMessageFromJS: ([String: Any]) -> Any?
 
-    public init(_ messageCallback: @escaping ([String: Any]) -> Any?) {
-        self.messageCallback = messageCallback
+    public init(_ processMessageFromJS: @escaping ([String: Any]) -> Any?) {
+        self.processMessageFromJS = processMessageFromJS
         super.init()
         createPanel()
         loadContent()
@@ -32,10 +32,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
         if (self.hideOnFocusLost) { self.panel?.orderOut(nil) }
     }
 
-    public func sendMessageToJavaScript(_ message: String?) {
+    public func sendMessageToJS(_ message: String?) {
         guard let message else { return }
         self.webView?.callAsyncJavaScript(
-            "window.handleSwiftResponse(message)",
+            "window.processMessageFromSwift(message)",
             arguments: ["message": message],
             in: nil,
             in: .page
@@ -69,7 +69,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     private func setupWebView() {
         let config = WKWebViewConfiguration()
-        config.userContentController.add(self, name: "selection")
+        config.userContentController.add(self, name: "OuterSpace")
         webView = WKWebView(frame: panel?.contentView?.bounds ?? .zero, configuration: config)
         webView?.autoresizingMask = [.width, .height]
         panel?.contentView?.addSubview(webView!)
@@ -95,8 +95,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
     // MARK: - WKScriptMessageHandler
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let messageObject = message.body as? [String: Any] else { return }
-        guard let response = messageCallback(messageObject) else { return }
-        sendMessageToJavaScript(String(describing: response))
+        guard let response = processMessageFromJS(messageObject) else { return }
+        sendMessageToJS(String(describing: response))
     }
 }
 
