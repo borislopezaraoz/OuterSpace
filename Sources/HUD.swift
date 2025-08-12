@@ -2,49 +2,21 @@ import Cocoa
 import WebKit
 
 public class HUD: NSObject, WKScriptMessageHandler {
-    private var panel: NSPanel?
-    private var webView: WKWebView?
+    private let panel: NSPanel
+    private let webView: WKWebView
     private var hideOnFocusLost = true
     private let processMessageFromJS: ([String: Any]) -> Any?
-    private let html: String
 
     public init(html: String, callback: @escaping ([String: Any]) -> Any?) {
-        self.html = html
         self.processMessageFromJS = callback
+        self.panel = Self.createPanel()
+        self.webView = Self.createWebView(html: html, attachedTo: panel)
         super.init()
-        createPanel()
-        loadContent()
+        panel.delegate = self
+        webView.configuration.userContentController.add(self, name: "OuterSpace")
     }
 
-    public func show(_ height: Int?) {
-        // TODO min and max height?
-        if let height = height {
-            changeHeight(to: CGFloat(height))
-        }
-        panel?.makeKeyAndOrderFront(nil)
-        panel?.contentView?.layoutSubtreeIfNeeded()
-        self.hideOnFocusLost = true
-    }
-
-    public func preventHide() {
-        self.hideOnFocusLost = false
-    }
-
-    public func hide() {
-        if (self.hideOnFocusLost) { self.panel?.orderOut(nil) }
-    }
-
-    public func sendMessageToJS(_ message: String?) {
-        guard let message else { return }
-        self.webView?.callAsyncJavaScript(
-            "window.processMessageFromSwift(message)",
-            arguments: ["message": message],
-            in: nil,
-            in: .page
-        )
-    }
-
-    private func createPanel() {
+    private static func createPanel() -> NSPanel {
         let screen = NSScreen.main!.frame
         let ratio: CGFloat = 1.618
         let size = screen.width / ratio
@@ -55,38 +27,58 @@ public class HUD: NSObject, WKScriptMessageHandler {
             height: size / ratio
         )
 
-        panel = KeyPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false)
-        panel?.level = .popUpMenu
+        let panel = KeyPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel, .hudWindow], backing: .buffered, defer: false)
+        panel.level = .popUpMenu
 
-        guard let panel = panel else { return }
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.alphaValue = 0.85
         panel.contentView?.wantsLayer = true
         panel.contentView?.layer?.cornerRadius = 32
-        panel.delegate = self
 
-        setupWebView()
+        return panel
     }
 
-    private func setupWebView() {
+    private static func createWebView(html: String, attachedTo panel: NSPanel) -> WKWebView {
         let config = WKWebViewConfiguration()
-        config.userContentController.add(self, name: "OuterSpace")
-        webView = WKWebView(frame: panel?.contentView?.bounds ?? .zero, configuration: config)
-        webView?.autoresizingMask = [.width, .height]
-        panel?.contentView?.addSubview(webView!)
+        let webView = WKWebView(frame: panel.contentView?.bounds ?? .zero, configuration: config)
+        webView.autoresizingMask = [.width, .height]
+        panel.contentView?.addSubview(webView)
+
+        if let url = Bundle.main.resourceURL?.appendingPathComponent(html) {
+            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        } else {
+            print("Failed to load \(html)")
+        }
+
+        return webView
     }
 
-    private func loadContent() {
-        guard let url = Bundle.main.resourceURL?.appendingPathComponent(self.html) else {
-            print("Failed to load \(self.html)")
-            return
-        }
-        webView?.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+    public func show(_ height: Int?) {
+        if let h = height { changeHeight(to: CGFloat(h)) }
+        panel.makeKeyAndOrderFront(nil)
+        hideOnFocusLost = true
+    }
+
+    public func preventHide() {
+        hideOnFocusLost = false
+    }
+
+    public func hide() {
+        if hideOnFocusLost { panel.orderOut(nil) }
+    }
+
+    public func sendMessageToJS(_ message: String?) {
+        guard let message else { return }
+        webView.callAsyncJavaScript(
+            "window.processMessageFromSwift(message)",
+            arguments: ["message": message],
+            in: nil,
+            in: .page
+        )
     }
 
     private func changeHeight(to newHeight: CGFloat) {
-        guard let panel = panel else { return }
         var frame = panel.frame
         let heightDiff = newHeight - frame.size.height
         frame.origin.y -= heightDiff  // keep top fixed
