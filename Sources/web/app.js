@@ -31,7 +31,6 @@ const safeParseJSON = (message) => {
 window.processMessageFromSwift = (message) => {
     const data = safeParseJSON(message);
     if (!data) return;
-    log('Received response from Swift: ' + data.length);
     if (Array.isArray(data)) {
         renderWindowList(data);
         show();

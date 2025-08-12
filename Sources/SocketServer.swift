@@ -1,6 +1,6 @@
 import Foundation
 
-public struct SocketServer {
+public enum SocketServer {
 
     public static func start(path: String = "/tmp/OuterSpace.sock", handler: @escaping (String) -> Void) {
         unlink(path) // Remove existing socket file if any

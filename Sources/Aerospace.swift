@@ -17,10 +17,6 @@ public enum Aerospace {
         _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }
 
-    public static func startListening(callback: @escaping (String) -> Void) {
-        SocketServer.start(handler: callback)
-    }
-
     // MARK: - Private
 
     private enum Scope: String {
