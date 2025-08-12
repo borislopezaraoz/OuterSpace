@@ -27,7 +27,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     /// Hide the HUD panel if allowed
     public func hide() {
-        if hideOnFocusLost { panel.orderOut(nil) }
+        if hideOnFocusLost {
+            Aerospace.mainMode()
+            panel.orderOut(nil)
+        }
     }
 
     /// Send a message to the JavaScript context

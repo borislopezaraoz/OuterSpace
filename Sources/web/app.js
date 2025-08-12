@@ -2,7 +2,7 @@ const table = document.getElementById("window-list");
 let windowList = [], selectedIndex = 0;
 
 // Send message to Swift
-const sendMessage = (obj) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(obj);
+const sendMessage = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
 // all actions
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
@@ -22,8 +22,8 @@ const getTableHeight = (table, margin = 50) => {
 const safeParseJSON = (message) => {
     try {
         return JSON.parse(message);
-    } catch (err) {
-        log(`Invalid JSON message from Swift: message=${message}, error=${err}`);
+    } catch (error) {
+        log(`Invalid JSON message: message=${message}, error=${error}`);
         return null;
     }
 }
@@ -39,6 +39,7 @@ window.processMessageFromSwift = (message) => {
 };
 
 const renderWindowList = (data) => {
+    log("window list updated");
     windowList = data;
     // TODO get selected window-id from aerospace callback
     selectedIndex = 0;
@@ -48,17 +49,19 @@ const renderWindowList = (data) => {
 
 // Keyboard navigation
 document.addEventListener("keydown", e => {
-  if (e.key in keyBindings) {
-    keyBindings[e.key]();
+  if (e.code in keyBindings && e.altKey) {
+    keyBindings[e.code]?.();
     e.preventDefault();
   }
 });
 
+document.addEventListener("keyup", e => e.key === "Alt" && focusAndHide(selectedWindowId()));
+
 const keyBindings = {
-    j: () => moveAndFocus(1),
-    k: () => moveAndFocus(-1),
-    " ": () => focusAndHide(selectedWindowId()),
-    Escape: () => hide(),
+    "KeyJ": () => moveAndFocus(1),
+    "KeyK": () => moveAndFocus(-1),
+    // " ": () => focusAndHide(selectedWindowId()),
+    // Escape: () => hide(),
 };
 
 // Change selection by delta

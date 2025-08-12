@@ -17,6 +17,10 @@ public enum Aerospace {
         _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }
 
+    public static func mainMode() {
+        _ = CommandRunner.run("aerospace mode main")
+    }
+
     // MARK: - Private
 
     private enum Scope: String {
