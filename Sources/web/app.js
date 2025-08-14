@@ -31,20 +31,21 @@ const safeParseJSON = (message) => {
 window.processMessageFromSwift = (message) => {
     const data = safeParseJSON(message);
     if (!data) return;
-    if (Array.isArray(data)) {
-        renderWindowList(data);
-        show();
-        focusSelectedWindow();
+    if (data["action"] === "window-list") {
+        renderWindowList(data["list"], data["focus"]);
+        if (windowList.length > 0) show();
+        if (selectedIndex) focusSelectedWindow();
     }
 };
 
-const renderWindowList = (data) => {
+const renderWindowList = (list, focus) => {
     log("window list updated");
-    windowList = data;
-    // TODO get selected window-id from aerospace callback
-    selectedIndex = 0;
+    windowList = list;
+    selectedIndex = windowList.findIndex(win => win["window-id"] === focus);
     table.innerHTML = "";
-    windowList.forEach((win, i) => table.appendChild(createRow(win, i === selectedIndex)));
+    windowList.forEach((win, i) => {
+        table.appendChild(createRow(win, i === selectedIndex));
+    });
 };
 
 // Keyboard navigation
