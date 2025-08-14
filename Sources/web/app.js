@@ -6,7 +6,13 @@ const sendMessage = (message) => window.webkit?.messageHandlers?.OuterSpace?.pos
 
 // all actions
 const listAllWindows = () => sendMessage({action: "list-all-windows"});
-const show = () => sendMessage({action: "show", height: getTableHeight(table)});
+
+const show = () => {
+    if (windowList.length)
+        sendMessage({action: "show", height: getTableHeight(table)});
+    else hide()
+}
+
 const focusWindow = (windowId) => sendMessage({action: "focus-window", windowId});
 const focusAndHide = (windowId) => sendMessage({action: "focus-and-hide", windowId});
 const hide = () => sendMessage({action: "hide"});
@@ -29,22 +35,26 @@ const safeParseJSON = (message) => {
 }
 
 window.processMessageFromSwift = (message) => {
-    const data = safeParseJSON(message);
-    if (!data) return;
-    if (data["action"] === "window-list") {
-        renderWindowList(data["list"], data["focus"]);
-        if (windowList.length > 0) show();
-        if (selectedIndex) focusSelectedWindow();
+    const payload = safeParseJSON(message);
+    if (!payload) return;
+
+    if (payload.action === "window-list") {
+        updateWindowList(payload.list, payload.focus);
+        show();
+        focusSelectedWindow();
     }
 };
 
-const renderWindowList = (list, focus) => {
+const updateWindowList = (windows, focusedId) => {
     log("window list updated");
-    windowList = list;
-    selectedIndex = windowList.findIndex(win => win["window-id"] === focus);
+    windowList = windows;
+
+    selectedIndex = windowList.findIndex(w => w["window-id"] === focusedId);
+    if (selectedIndex === -1) selectedIndex = 0; // fallback
+
     table.innerHTML = "";
-    windowList.forEach((win, i) => {
-        table.appendChild(createRow(win, i === selectedIndex));
+    windowList.forEach((win, idx) => {
+        table.appendChild(createRow(win, idx === selectedIndex));
     });
 };
 
