@@ -34,25 +34,21 @@ const safeParseJSON = (message) => {
     }
 }
 
-window.processMessageFromSwift = (message) => {
-    const payload = safeParseJSON(message);
-    if (!payload) return;
-    if (payload.action === "window-list") {
-        log(payload.workspace);
-        updateWindowList(payload.list, payload.focus);
+window.processMessageFromSwift = (rawMessage) => {
+    const message = safeParseJSON(rawMessage);
+    if (!message) return;
+    if (message.action === "window-list") {
+        updateWindowList(message);
         show();
         focusSelectedWindow();
     }
 };
 
-const updateWindowList = (windows, focusedId) => {
-    log("window list updated");
-    windowList = windows;
-    selectedIndex = windowList.findIndex(w => w["window-id"] === focusedId);
+const updateWindowList = ({ workspace, list, focus }) => {
+    windowList = list;
+    selectedIndex = windowList.findIndex(w => w["window-id"] === focus);
     table.innerHTML = "";
-    windowList.forEach((win, idx) => {
-        table.appendChild(createRow(win, idx === selectedIndex));
-    });
+    windowList.forEach((win, idx) => table.appendChild(createRow(win, idx === selectedIndex)));
 };
 
 // Keyboard navigation
@@ -67,9 +63,7 @@ document.addEventListener("keyup", e => e.key === "Alt" && focusAndHide(selected
 
 const keyBindings = {
     "KeyJ": () => moveAndFocus(1),
-    "KeyK": () => moveAndFocus(-1),
-    // " ": () => focusAndHide(selectedWindowId()),
-    // Escape: () => hide(),
+    "KeyK": () => moveAndFocus(-1)
 };
 
 // Change selection by delta
