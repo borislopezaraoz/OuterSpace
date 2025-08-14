@@ -36,6 +36,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             return nil
 
         case "log":
+            // TODO print any object?
             print("JS:", (message["msg"] as? String) ?? "<no message>")
             return nil
 
