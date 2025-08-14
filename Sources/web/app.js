@@ -1,72 +1,59 @@
-const table = document.getElementById("window-list");
-let windowList = [], selectedIndex = 0;
+// State
+let windowList = [];
+let selectedIndex = 0;
 
-// Send message to Swift
+// Messaging to Swift
 const sendMessage = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
-
-// all actions
-const listAllWindows = () => sendMessage({action: "list-all-windows"});
-
+const listAllWindows = () => sendMessage({ action: "list-all-windows" });
 const show = () => {
-    if (windowList.length)
-        sendMessage({action: "show", height: getTableHeight(table)});
-    else hide()
-}
-
-const focusWindow = (windowId) => sendMessage({action: "focus-window", windowId});
-const focusAndHide = (windowId) => sendMessage({action: "focus-and-hide", windowId});
-const hide = () => sendMessage({action: "hide"});
-const log = (msg) => sendMessage({action: "log", msg});
-
-const getTableHeight = (table, margin = 50) => {
-  if (!table) return 0;
-  const rect = table.getBoundingClientRect();
-  // TODO margin is a workaround, calculate exact height
-  return Math.round(rect.height + margin);
+    if (windowList.length) sendMessage({ action: "show", height: getTableHeight() });
+    else hide();
 };
+const hide = () => sendMessage({ action: "hide" });
+const focusWindow = (windowId) => sendMessage({ action: "focus-window", windowId });
+const focusAndHide = (windowId) => sendMessage({ action: "focus-and-hide", windowId });
+const log = (text) => sendMessage({ action: "log", text: `${text}` });
 
-const safeParseJSON = (message) => {
-    try {
-        return JSON.parse(message);
-    } catch (error) {
-        log(`Invalid JSON message: message=${message}, error=${error}`);
-        return null;
-    }
-}
-
+// Update / Render
 window.processMessageFromSwift = (rawMessage) => {
-    const message = safeParseJSON(rawMessage);
-    if (!message) return;
-    if (message.action === "window-list") {
-        updateWindowList(message);
-        show();
-        focusSelectedWindow();
+    try {
+        const message = JSON.parse(rawMessage);
+        if (!message) return;
+        if (message.action === "window-list") {
+            updateWindowList(message);
+            show();
+            // focusSelectedWindow();
+        }
+    } catch (error) {
+        log(error);
     }
 };
 
 const updateWindowList = ({ workspace, list, focus }) => {
+    $("workspace").textContent = workspace || "";
     windowList = list;
-    selectedIndex = windowList.findIndex(w => w["window-id"] === focus);
-    table.innerHTML = "";
-    windowList.forEach((win, idx) => table.appendChild(createRow(win, idx === selectedIndex)));
+    selectedIndex = list.findIndex(w => w["window-id"] === focus);
+    const winContainer = $("windows");
+    winContainer.innerHTML = "";
+    list.forEach((w, i) => winContainer.appendChild(createRow(w, i === selectedIndex)));
 };
 
 // Keyboard navigation
-document.addEventListener("keydown", e => {
-  if (e.code in keyBindings && e.altKey) {
-    keyBindings[e.code]?.();
-    e.preventDefault();
-  }
-});
-
-document.addEventListener("keyup", e => e.key === "Alt" && focusAndHide(selectedWindowId()));
-
 const keyBindings = {
     "KeyJ": () => moveAndFocus(1),
     "KeyK": () => moveAndFocus(-1)
 };
 
-// Change selection by delta
+document.addEventListener("keydown", e => {
+    if (e.code in keyBindings && e.altKey) {
+        keyBindings[e.code]?.();
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("keyup", e => e.key === "Alt" && focusAndHide(selectedWindowId()));
+
+// Selection / Focus
 const move = (delta) => {
     if (!windowList.length) return;
     toggleSelected(selectedIndex, false);
@@ -75,7 +62,6 @@ const move = (delta) => {
     scrollSelectedRowIntoView();
 };
 
-// Move and immediately focus window
 const moveAndFocus = (delta) => {
     move(delta);
     focusSelectedWindow();
@@ -84,19 +70,30 @@ const moveAndFocus = (delta) => {
 const selectedWindowId = () => windowList[selectedIndex]?.["window-id"];
 const focusSelectedWindow = () => focusWindow(selectedWindowId());
 
-const createRow = (win, isSelected) => {
-    const row = document.createElement("tr");
-    if (isSelected) row.classList.add("selected");
-    row.appendChild(createCell(win["app-name"]));
-    row.appendChild(createCell(win["window-title"]));
+// Helpers / DOM
+const createRow = (win, selected) => {
+    const row = div("row" + (selected ? " selected" : ""));
+    row.appendChild(div("col app", win["app-name"]));
+    row.appendChild(div("col title", win["window-title"]));
     return row;
 };
 
-const createCell = (text) => {
-    const cell = document.createElement("td");
-    cell.textContent = text || "";
-    return cell;
+const div = (cls, text) => {
+    const d = document.createElement("div");
+    if (cls) d.className = cls;
+    if (text) d.textContent = text;
+    return d;
 };
 
-const toggleSelected = (index, isSelected) => table.children[index]?.classList.toggle("selected", isSelected);
-const scrollSelectedRowIntoView = () => table.children[selectedIndex]?.scrollIntoView({ block: "nearest" });
+const toggleSelected = (i, sel) => $("windows").children[i]?.classList.toggle("selected", sel);
+const scrollSelectedRowIntoView = () => $("windows").children[selectedIndex]?.scrollIntoView({ block: "nearest" });
+
+// Utilities
+
+const $ = id => document.getElementById(id);
+
+const getTableHeight = (container = $("windows"), margin = 120) => {
+    if (!container) return 0;
+    const rect = container.getBoundingClientRect();
+    return Math.round(rect.height + margin);
+};

@@ -1,52 +1,56 @@
+/* Body / HUD Panel */
 body {
-  background-color: black;
-  color: #00ff00;
+  background: black;
+  color: #0f0;
   font-family: monospace;
-  font-size: 16px;
+  font-size: 18px;
   margin: 0;
   padding: 20px;
   overflow-y: auto;
   outline: none;
-  border: 2px solid rgba(0, 255, 0, 0.5);
-  border-radius: 32px; /* sync with cornerRadius in HUD.swift */
+  border: 2px solid rgba(0,255,0,0.5);
+  border-radius: 32px;
   box-sizing: border-box;
   height: 100vh;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
+/* Workspace Title */
+#workspace {
+  text-align: center;
+  background: rgba(0,255,0,0.3);
+  color: black;
+  font-weight: bold;
+  font-size: 1em;            /* relative to body font-size */
+  padding: 0.25em 0.5em;
+  margin-bottom: 0.5em;
+  border-radius: 4px;
 }
 
-tr {
-  height: 30px;
-  border-bottom: 1px solid rgba(0, 255, 0, 0.3); /* horizontal line */
+/* Window List */
+#windows {
+  display: flex;
+  flex-direction: column;
 }
 
-td {
-  padding: 5px 10px;
+/* Row */
+.row {
+  display: flex;
+  padding: 0.25em 0;        /* vertical padding scales with font */
+  border-bottom: 1px solid rgba(0,255,0,0.3);
+  align-items: center;       /* center text vertically */
+}
+
+.row.selected {
+  background: rgba(0,255,0,0.3);
+}
+
+/* Columns */
+.col {
+  padding: 0 0.5em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-td:first-child {
-  width: 15%;
-}
-
-td:last-child {
-  width: 70%;
-}
-
-tr.selected {
-  background-color: rgba(0, 255, 0, 0.3);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #00ff00;
-}
+.col.app { flex: 0 0 15%; }
+.col.title { flex: 1; }

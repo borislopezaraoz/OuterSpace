@@ -36,7 +36,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             return nil
 
         case "log":
-            print("JS:", String(describing: message["msg"]))
+            print("JS:", message["text"] ?? "<empty>")
             return nil
 
         case "focus-window":
