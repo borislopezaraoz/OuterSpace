@@ -37,8 +37,8 @@ const safeParseJSON = (message) => {
 window.processMessageFromSwift = (message) => {
     const payload = safeParseJSON(message);
     if (!payload) return;
-
     if (payload.action === "window-list") {
+        log(payload.workspace);
         updateWindowList(payload.list, payload.focus);
         show();
         focusSelectedWindow();
@@ -48,10 +48,7 @@ window.processMessageFromSwift = (message) => {
 const updateWindowList = (windows, focusedId) => {
     log("window list updated");
     windowList = windows;
-
     selectedIndex = windowList.findIndex(w => w["window-id"] === focusedId);
-    if (selectedIndex === -1) selectedIndex = 0; // fallback
-
     table.innerHTML = "";
     windowList.forEach((win, idx) => {
         table.appendChild(createRow(win, idx === selectedIndex));
