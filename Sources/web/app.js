@@ -3,16 +3,17 @@ let windowList = [];
 let selectedIndex = 0;
 
 // Messaging to Swift
-const sendMessage = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
-const listAllWindows = () => sendMessage({ action: "list-all-windows" });
+const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
+
+const listAllWindows = () => send({ action: "list-all-windows" });
 const show = () => {
-    if (windowList.length) sendMessage({ action: "show", height: getTableHeight() });
+    if (windowList.length) send({ action: "show", height: getTableHeight() });
     else hide();
 };
-const hide = () => sendMessage({ action: "hide" });
-const focusWindow = (windowId) => sendMessage({ action: "focus-window", windowId });
-const focusAndHide = (windowId) => sendMessage({ action: "focus-and-hide", windowId });
-const log = (text) => sendMessage({ action: "log", text: `${text}` });
+const hide = () => send({ action: "hide" });
+const focus = (id) => send({ action: "focus", id });
+const focusAndHide = (id) => send({ action: "focus-and-hide", id });
+const log = (object) => send({ action: "log", object: `${object}` });
 
 // Update / Render
 window.processMessageFromSwift = (rawMessage) => {
@@ -68,7 +69,7 @@ const moveAndFocus = (delta) => {
 };
 
 const selectedWindowId = () => windowList[selectedIndex]?.["window-id"];
-const focusSelectedWindow = () => focusWindow(selectedWindowId());
+const focusSelectedWindow = () => focus(selectedWindowId());
 
 // Helpers / DOM
 const createRow = (win, selected) => {
@@ -89,7 +90,6 @@ const toggleSelected = (i, sel) => $("windows").children[i]?.classList.toggle("s
 const scrollSelectedRowIntoView = () => $("windows").children[selectedIndex]?.scrollIntoView({ block: "nearest" });
 
 // Utilities
-
 const $ = id => document.getElementById(id);
 
 const getTableHeight = (container = $("windows"), margin = 120) => {

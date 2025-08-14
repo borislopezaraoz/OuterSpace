@@ -36,11 +36,11 @@ final class MainApp: NSObject, NSApplicationDelegate {
             return nil
 
         case "log":
-            print("JS:", message["text"] ?? "<empty>")
+            print("JS:", message["object"] ?? "<empty>")
             return nil
 
-        case "focus-window":
-            guard let id = message["windowId"] else { return nil }
+        case "focus":
+            guard let id = message["id"] as? Int else { return nil }
             hud.preventHide()
             Aerospace.focus(windowId: id)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
@@ -49,7 +49,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             return nil
 
         case "focus-and-hide":
-            guard let id = message["windowId"] else { return nil }
+            guard let id = message["id"] as? Int else { return nil }
             Aerospace.focus(windowId: id)
             hud.hide()
             return nil
