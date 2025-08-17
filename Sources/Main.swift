@@ -35,6 +35,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             hud.hide()
             return nil
 
+        // TODO on error hide
         case "log":
             print("JS:", message["object"] ?? "<empty>")
             return nil
