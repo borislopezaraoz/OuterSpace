@@ -17,6 +17,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
         SocketServer.start(path: "/tmp/OuterSpace.sock", callback: hud.sendMessageToJS)
     }
 
+    // TODO this function doesn't need to return anything
     private func processMessageFromJS(_ message: [String: Any]) -> Any? {
         guard let action = message["action"] as? String else {
             print("Missing action in message")
@@ -24,9 +25,6 @@ final class MainApp: NSObject, NSApplicationDelegate {
         }
 
         switch action {
-        case "list-all-windows":
-            return Aerospace.listAllWindows()
-
         case "show":
             hud.show(message["height"] as? Int)
             return nil

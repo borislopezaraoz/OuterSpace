@@ -5,10 +5,9 @@ let selectedIndex = 0;
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
-const listAllWindows = () => send({ action: "list-all-windows" });
 const show = () => {
     if (windowList.length) send({ action: "show", height: getTableHeight() });
-    else hide();
+    else hide(); // hide -> returns aerospace to main mode
 };
 const hide = () => send({ action: "hide" });
 const focus = (id) => send({ action: "focus", id });
@@ -24,6 +23,7 @@ window.processMessageFromSwift = (rawMessage) => {
             show();
         }
     } catch (error) {
+        // TODO on error hide
         log(error);
     }
 };

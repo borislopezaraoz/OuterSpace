@@ -36,6 +36,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     /// Send a message to the JavaScript context
     public func sendMessageToJS(_ message: String?) {
         guard let message else { return }
+        // TODO pass message as object?
         webView.callAsyncJavaScript(
             "window.processMessageFromSwift(message)",
             arguments: ["message": message],
