@@ -18,44 +18,38 @@ final class MainApp: NSObject, NSApplicationDelegate {
     }
 
     // TODO this function doesn't need to return anything
-    private func processMessageFromJS(_ message: [String: Any]) -> Any? {
+    private func processMessageFromJS(_ message: [String: Any]) {
         guard let action = message["action"] as? String else {
             print("Missing action in message")
-            return nil
+            return
         }
 
         switch action {
         case "show":
             hud.show(message["height"] as? Int)
-            return nil
 
         case "hide":
             hud.hide()
-            return nil
 
         // TODO on error hide
         case "log":
             print("JS:", message["object"] ?? "<empty>")
-            return nil
 
         case "focus":
-            guard let id = message["id"] as? Int else { return nil }
+            guard let id = message["id"] as? Int else { return }
             hud.preventHide()
             Aerospace.focus(windowId: id)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                 self.hud.show(nil)
             }
-            return nil
 
         case "focus-and-hide":
-            guard let id = message["id"] as? Int else { return nil }
+            guard let id = message["id"] as? Int else { return }
             Aerospace.focus(windowId: id)
             hud.hide()
-            return nil
 
         default:
             print("Unknown action:", action)
-            return nil
         }
     }
 }

@@ -4,7 +4,7 @@ import WebKit
 public class HUD: NSObject, WKScriptMessageHandler {
     // MARK: - Public API
 
-    public init(html: String, callback: @escaping ([String: Any]) -> Any?) {
+    public init(html: String, callback: @escaping ([String: Any]) -> Void) {
         self.processMessageFromJS = callback
         self.panel = Self.createPanel()
         self.webView = Self.createWebView(html: html, attachedTo: panel)
@@ -49,8 +49,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let messageObject = message.body as? [String: Any] else { return }
-        guard let response = processMessageFromJS(messageObject) else { return }
-        sendMessageToJS(String(describing: response))
+        processMessageFromJS(messageObject)
     }
 
     // MARK: - Private properties
@@ -58,7 +57,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private let panel: NSPanel
     private let webView: WKWebView
     private var hideOnFocusLost = true
-    private let processMessageFromJS: ([String: Any]) -> Any?
+    private let processMessageFromJS: ([String: Any]) -> Void
 
     // MARK: - Private helpers
 
