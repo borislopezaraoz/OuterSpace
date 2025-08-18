@@ -27,7 +27,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
         case "exit": hud.exit()
         case "log": print("JS:", message["object"] ?? "<empty>")
         case "focus":
-            guard let id = message["id"] as? Int else { return }
+            guard let id = message["windowId"] as? Int else { return }
             hud.preventExit()
             Aerospace.focus(windowId: id)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {

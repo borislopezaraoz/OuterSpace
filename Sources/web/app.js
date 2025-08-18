@@ -7,7 +7,7 @@ const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessag
 
 const show = () => send({ action: 'show', height: getTableHeight() });
 const exit = () => send({ action: 'exit' });
-const focus = (id) => send({ action: 'focus', id });
+const focus = (windowId) => send({ action: 'focus', windowId: windowList[selectedIndex]?.['window-id'] });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
@@ -24,9 +24,9 @@ window.processMessageFromSwift = (raw) => {
 
 const processWindowListMessage = ({ workspace, list, focus }) => {
   if (list.length == 0) throw new RangeError('window list is empty');
-  $('workspace').textContent = workspace;
   windowList = list;
   selectedIndex = list.findIndex((w) => w['window-id'] === focus);
+  $('workspace').textContent = workspace;
   $('windows').innerHTML = windowList.map((w, i) => rowHTML(w, i === selectedIndex)).join('');
   show();
 };
@@ -52,15 +52,12 @@ document.addEventListener('keyup', (e) => e.key === 'Alt' && exit());
 
 // Selection / Focus
 const move = (delta) => {
-  if (!windowList.length) return;
   toggleSelected(selectedIndex, false);
   selectedIndex = (selectedIndex + delta + windowList.length) % windowList.length;
   toggleSelected(selectedIndex, true);
   scrollSelectedRowIntoView();
-  focus(selectedWindowId());
+  focus();
 };
-
-const selectedWindowId = () => windowList[selectedIndex]?.['window-id'];
 
 // Helpers / DOM
 const toggleSelected = (i, sel) => $('windows').children[i]?.classList.toggle('selected', sel);
