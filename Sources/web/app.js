@@ -5,7 +5,7 @@ let selectedIndex = 0;
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
-const show = () => send({ action: 'show', height: getTableHeight() });
+const show = () => send({ action: 'show', height: getElementBottom($('windows')) });
 const exit = () => send({ action: 'exit' });
 const focus = (windowId) => send({ action: 'focus', windowId: windowList[selectedIndex]?.['window-id'] });
 const log = (object) => send({ action: 'log', object: `${object}` });
@@ -65,9 +65,4 @@ const scrollSelectedRowIntoView = () => $('windows').children[selectedIndex]?.sc
 
 // Utilities
 const $ = (id) => document.getElementById(id);
-
-const getTableHeight = (container = $('windows'), margin = 120) => {
-  if (!container) return 0;
-  const rect = container.getBoundingClientRect();
-  return Math.round(rect.height + margin);
-};
+const getElementBottom = (el) => el.offsetTop + el.offsetHeight;
