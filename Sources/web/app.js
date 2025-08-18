@@ -1,13 +1,13 @@
 // State
-let windowList = [];
-let selectedIndex = 0;
+let windows = [];
+let index = 0;
 
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
 const show = () => send({ action: 'show', height: getElementBottom($('windows')) });
 const exit = () => send({ action: 'exit' });
-const focus = (windowId) => send({ action: 'focus', windowId: windowList[selectedIndex]?.['window-id'] });
+const focus = () => send({ action: 'focus', windowId: windows[index]?.['window-id'] });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
@@ -23,10 +23,10 @@ window.processMessageFromSwift = (msg) => {
 
 const processWindowListMessage = ({ workspace, list, focus }) => {
   if (list.length == 0) throw new RangeError('window list is empty');
-  windowList = list;
-  selectedIndex = list.findIndex((w) => w['window-id'] === focus);
+  windows = list;
+  index = list.findIndex((w) => w['window-id'] === focus);
   $('workspace').textContent = workspace;
-  $('windows').innerHTML = windowList.map((w, i) => rowHTML(w, i === selectedIndex)).join('');
+  $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
   show();
 };
 
@@ -51,16 +51,16 @@ document.addEventListener('keyup', (e) => e.key === 'Alt' && exit());
 
 // Selection / Focus
 const move = (delta) => {
-  toggleSelected(selectedIndex, false);
-  selectedIndex = (selectedIndex + delta + windowList.length) % windowList.length;
-  toggleSelected(selectedIndex, true);
+  toggleSelected(index, false);
+  index = (index + delta + windows.length) % windows.length;
+  toggleSelected(index, true);
   scrollSelectedRowIntoView();
   focus();
 };
 
 // Helpers / DOM
 const toggleSelected = (i, sel) => $('windows').children[i]?.classList.toggle('selected', sel);
-const scrollSelectedRowIntoView = () => $('windows').children[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
 
 // Utilities
 const $ = (id) => document.getElementById(id);
