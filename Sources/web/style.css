@@ -19,7 +19,6 @@ body {
   margin: 0;
   padding: var(--hud-padding);
   overflow-y: auto;
-  outline: none; /* consider accessibility if interactive */
   border: 2px solid rgba(0, 255, 0, 0.5);
   border-radius: var(--hud-border-radius);
   box-sizing: border-box;
@@ -54,15 +53,11 @@ body {
   padding: 0.25em 0;
   border-bottom: 1px solid var(--hud-bg-alpha);
   transition: background 0.2s;
-  cursor: default; /* change to pointer if clickable */
+  cursor: default;
 }
 
 .row.selected {
   background: var(--hud-bg-alpha);
-}
-
-.row:hover {
-  background: rgba(0, 255, 0, 0.1);
 }
 
 /* Columns */
