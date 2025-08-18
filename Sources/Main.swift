@@ -22,18 +22,10 @@ final class MainApp: NSObject, NSApplicationDelegate {
             print("Missing action in message")
             return
         }
-
         switch action {
-        case "show":
-            hud.show(message["height"] as? Int)
-
-        case "exit":
-            hud.exit()
-
-        // TODO on error exit
-        case "log":
-            print("JS:", message["object"] ?? "<empty>")
-
+        case "show": hud.show(message["height"] as? Int)
+        case "exit": hud.exit()
+        case "log": print("JS:", message["object"] ?? "<empty>")
         case "focus":
             guard let id = message["id"] as? Int else { return }
             hud.preventExit()
@@ -41,14 +33,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                 self.hud.show(nil)
             }
-
-        case "focus-and-exit":
-            guard let id = message["id"] as? Int else { return }
-            Aerospace.focus(windowId: id)
-            hud.exit()
-
-        default:
-            print("Unknown action:", action)
+        default: print("Unknown action:", action)
         }
     }
 }
