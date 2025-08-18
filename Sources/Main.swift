@@ -17,7 +17,6 @@ final class MainApp: NSObject, NSApplicationDelegate {
         SocketServer.start(path: "/tmp/OuterSpace.sock", callback: hud.sendMessageToJS)
     }
 
-    // TODO this function doesn't need to return anything
     private func processMessageFromJS(_ message: [String: Any]) {
         guard let action = message["action"] as? String else {
             print("Missing action in message")
@@ -28,25 +27,25 @@ final class MainApp: NSObject, NSApplicationDelegate {
         case "show":
             hud.show(message["height"] as? Int)
 
-        case "hide":
-            hud.hide()
+        case "exit":
+            hud.exit()
 
-        // TODO on error hide
+        // TODO on error exit
         case "log":
             print("JS:", message["object"] ?? "<empty>")
 
         case "focus":
             guard let id = message["id"] as? Int else { return }
-            hud.preventHide()
+            hud.preventExit()
             Aerospace.focus(windowId: id)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                 self.hud.show(nil)
             }
 
-        case "focus-and-hide":
+        case "focus-and-exit":
             guard let id = message["id"] as? Int else { return }
             Aerospace.focus(windowId: id)
-            hud.hide()
+            hud.exit()
 
         default:
             print("Unknown action:", action)

@@ -17,17 +17,17 @@ public class HUD: NSObject, WKScriptMessageHandler {
     public func show(_ height: Int?) {
         if let h = height { changeHeight(to: CGFloat(h)) }
         panel.makeKeyAndOrderFront(nil)
-        hideOnFocusLost = true
+        exitOnFocusLost = true
     }
 
-    /// Prevent the HUD from hiding automatically on focus loss
-    public func preventHide() {
-        hideOnFocusLost = false
+    /// Prevent the HUD from exiting automatically on focus lost
+    public func preventExit() {
+        exitOnFocusLost = false
     }
 
-    /// Hide the HUD panel if allowed
-    public func hide() {
-        if hideOnFocusLost {
+    /// exit the HUD panel if allowed
+    public func exit() {
+        if exitOnFocusLost {
             Aerospace.mainMode()
             panel.orderOut(nil)
         }
@@ -56,7 +56,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     private let panel: NSPanel
     private let webView: WKWebView
-    private var hideOnFocusLost = true
+    private var exitOnFocusLost = true
     private let processMessageFromJS: ([String: Any]) -> Void
 
     // MARK: - Private helpers
@@ -120,6 +120,6 @@ private class KeyPanel: NSPanel {
 
 extension HUD: NSWindowDelegate {
     public func windowDidResignKey(_ notification: Notification) {
-        hide()
+        exit()
     }
 }

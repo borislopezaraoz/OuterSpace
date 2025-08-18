@@ -5,11 +5,8 @@ let selectedIndex = 0;
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
-const show = () => {
-    if (windowList.length) send({ action: "show", height: getTableHeight() });
-    else hide(); // hide -> returns aerospace to main mode
-};
-const hide = () => send({ action: "hide" });
+const show = () => send({ action: "show", height: getTableHeight() });
+const exit = () => send({ action: "exit" });
 const focus = (id) => send({ action: "focus", id });
 const log = (object) => send({ action: "log", object: `${object}` });
 
@@ -20,10 +17,10 @@ window.processMessageFromSwift = (rawMessage) => {
         if (!message) return;
         if (message.action === "window-list") {
             updateAndRenderWindowList(message);
-            show();
+            windowList.length ? show() : exit();
         }
     } catch (error) {
-        // TODO on error hide
+        // TODO on error exit
         log(error);
     }
 };
@@ -52,7 +49,7 @@ document.addEventListener("keydown", e => {
     }
 });
 
-document.addEventListener("keyup", e => e.key === "Alt" && hide());
+document.addEventListener("keyup", e => e.key === "Alt" && exit());
 
 // Selection / Focus
 const move = (delta) => {
