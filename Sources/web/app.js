@@ -11,25 +11,30 @@ const focus = (id) => send({ action: "focus", id });
 const log = (object) => send({ action: "log", object: `${object}` });
 
 // Update / Render
-window.processMessageFromSwift = (rawMessage) => {
-    try {
-        const message = JSON.parse(rawMessage);
-        if (!message) return;
-        if (message.action === "window-list") {
-            updateAndRenderWindowList(message);
-            windowList.length ? show() : exit();
-        }
-    } catch (error) {
-        // TODO on error exit
-        log(error);
+window.processMessageFromSwift = (raw) => {
+  try {
+    const msg = JSON.parse(raw);
+    if (msg?.action === "window-list") processWindowListMessage(msg);
+    else {
+      log(`Unhandled action: ${msg?.action}`);
+      exit();
     }
+  } catch (e) {
+    log(e);
+    exit();
+  }
 };
 
-const updateAndRenderWindowList = ({ workspace, list, focus }) => {
-    $("workspace").textContent = workspace || "";
+const processWindowListMessage = ({ workspace, list, focus }) => {
+    if (list.length == 0) {
+        exit()
+        return;
+    }
+    $("workspace").textContent = workspace;
     windowList = list;
     selectedIndex = list.findIndex(w => w["window-id"] === focus);
     $("windows").innerHTML = windowList.map((w, i) => rowHTML(w, i === selectedIndex)).join("");
+    show();
 };
 
 const rowHTML = (win, selected) => `
