@@ -33,16 +33,18 @@ public class HUD: NSObject, WKScriptMessageHandler {
         }
     }
 
-    /// Send a message to the JavaScript context
+    /// Send message to JS
     public func sendMessageToJS(_ message: String?) {
-        guard let message else { return }
-        // TODO pass message as object?
-        webView.callAsyncJavaScript(
-            "window.processMessageFromSwift(message)",
-            arguments: ["message": message],
-            in: nil,
-            in: .page
-        )
+        guard let message else {
+            print("No message to send");
+            return
+        }
+        guard let object = jsonStringToDictionary(message) else {
+            print("Invalid JSON string: \(message)");
+            return
+        }
+        webView.callAsyncJavaScript("window.processMessageFromSwift(message)",
+            arguments: ["message": object], in: nil, in: .page)
     }
 
     // MARK: - WKScriptMessageHandler
@@ -110,6 +112,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
         }
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
     }
+
+    /// Convert a JSON string to a dictionary
+    private func jsonStringToDictionary(_ json: String) -> [String: Any]? {
+        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]
+    }
+
 }
 
 // MARK: - NSWindowDelegate

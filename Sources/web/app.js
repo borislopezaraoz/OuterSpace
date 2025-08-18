@@ -11,9 +11,8 @@ const focus = (windowId) => send({ action: 'focus', windowId: windowList[selecte
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
-window.processMessageFromSwift = (raw) => {
+window.processMessageFromSwift = (msg) => {
   try {
-    const msg = JSON.parse(raw);
     if (msg?.action === 'window-list') processWindowListMessage(msg);
     else throw new SyntaxError(`Unhandled action: ${msg?.action}`);
   } catch (e) {
