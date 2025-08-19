@@ -64,4 +64,9 @@ const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollInto
 
 // Utilities
 const $ = (id) => document.getElementById(id);
-const getContentHeight = () => $('windows').offsetTop + $('windows').scrollHeight;
+
+const getContentHeight = () => {
+  const win = $('windows');
+  const paddingBottom = parseFloat(getComputedStyle(win).paddingBottom);
+  return win.offsetTop + win.scrollHeight + paddingBottom;
+};
