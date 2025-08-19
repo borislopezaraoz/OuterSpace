@@ -10,19 +10,35 @@
   --hud-row-gap: 0.25em;
 }
 
-/* Body / HUD Panel */
-body {
+/* HUD container */
+#hud {
   background: var(--hud-bg-color);
   color: var(--hud-fg-color);
   font-family: var(--hud-font-family);
   font-size: clamp(var(--hud-font-size-min), 2vw, var(--hud-font-size-max));
   margin: 0;
   padding: var(--hud-padding);
-  overflow-y: auto;
   border: 2px solid rgba(0, 255, 0, 0.5);
   border-radius: var(--hud-border-radius);
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+}
+
+/* Make windows scrollable instead of body */
+body {
+  margin: 0;
   height: 100vh;
+  overflow: hidden;
+}
+
+#windows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-row-gap);
+  padding-bottom: 2em;
+  overflow-y: auto; /* scroll only this container */
 }
 
 /* Workspace Title */
@@ -36,14 +52,6 @@ body {
   margin-bottom: 0.5em;
   border-radius: 4px;
   line-height: 1.2;
-}
-
-/* Window List */
-#windows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hud-row-gap);
-  padding-bottom: 2em;
 }
 
 /* Row */
