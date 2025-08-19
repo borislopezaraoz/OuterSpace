@@ -12,7 +12,7 @@
 
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh; /* changed from height: 100vh */
   overflow: hidden;
 }
 
@@ -28,7 +28,8 @@ body {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  max-height: 100vh;
+  max-height: 100vh; /* keep HUD from exceeding viewport */
+  overflow: hidden; /* hide inner overflow */
 }
 
 #windows {
@@ -36,7 +37,8 @@ body {
   flex-direction: column;
   gap: var(--hud-row-gap);
   padding-bottom: 2em;
-  overflow-y: auto;
+  overflow-y: auto; /* scroll only if content is too tall */
+  max-height: 100%; /* never bigger than #hud */
 }
 
 #workspace {
