@@ -65,10 +65,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
     // MARK: - Private helpers
 
     private func changeHeight(to newHeight: CGFloat) {
+        guard let screen = panel.screen else { return }
         var frame = panel.frame
-        let heightDiff = newHeight - frame.size.height
-        frame.origin.y -= heightDiff  // keep top fixed
-        frame.size.height = newHeight
+        let topMargin = screen.frame.height - frame.maxY
+        let height = min(newHeight, screen.frame.height - 2 * topMargin)
+        frame.origin.y -= height - frame.height // keep top fixed
+        frame.size.height = height
         panel.setFrame(frame, display: true, animate: false)
     }
 
