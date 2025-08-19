@@ -78,3 +78,32 @@ body {
 .col.title {
   flex: 1;
 }
+
+/* Width of scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+/* Track background */
+::-webkit-scrollbar-track {
+  background: #000; /* pure black */
+}
+
+/* Thumb (draggable part) */
+::-webkit-scrollbar-thumb {
+  background: #0f0; /* neon green */
+  border-radius: 6px;
+  box-shadow: 0 0 6px #0f0; /* glowing effect */
+}
+
+/* Thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #6f6; /* brighter green */
+  box-shadow: 0 0 10px #0f0;
+}
+
+/* Corner between horizontal/vertical bars */
+::-webkit-scrollbar-corner {
+  background: #000;
+}
