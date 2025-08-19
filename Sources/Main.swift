@@ -5,6 +5,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
     private var hud: HUD!
 
     static func main() {
+        AppIconExtractor.extractIcons(Aerospace.listApps() ?? "")
         let app = NSApplication.shared
         let delegate = MainApp()
         app.delegate = delegate

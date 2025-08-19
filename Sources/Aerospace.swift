@@ -12,6 +12,10 @@ public enum Aerospace {
         _ = run("aerospace mode main")
     }
 
+    public static func listApps() -> String? {
+        return run("aerospace list-apps --format '%{app-bundle-path}'")
+    }
+
     // MARK: - Private
     private static func run(_ command: String) -> String? {
         CommandRunner.run(command)
