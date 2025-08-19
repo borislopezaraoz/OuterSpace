@@ -3,7 +3,7 @@ import AppKit
 
 public struct AppIconExtractor {
 
-    public static func extractIcons(_ input: String, to outputDir: String = "/tmp/OuterSpace") {
+    public static func extractIcons(_ input: String, to outputDir: String = "/tmp/OuterSpace/img") {
         input.split(separator: "\n")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
