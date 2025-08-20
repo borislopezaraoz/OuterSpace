@@ -2,6 +2,15 @@ import Foundation
 
 struct Utils {
 
+    /// Convert a JSON string to a dictionary
+    static func jsonStringToDictionary(_ json: String) -> [String: Any]? {
+        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]
+    }
+
+    static func jsonStringToArray(_ json: String) -> [[String: Any]]? {
+        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [[String: Any]]
+    }
+
     /// Copies all files from a source directory URL to a destination path on disk.
     /// Existing files at the destination with the same name are overwritten.
     static func copyContents(from srcURL: URL, to dstPath: String) throws {

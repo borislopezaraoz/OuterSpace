@@ -10,8 +10,9 @@ public enum Aerospace {
         _ = CommandRunner.run("aerospace mode main")
     }
 
-    public static func listApps() -> String? {
-        return CommandRunner.run("aerospace list-apps --format '%{app-bundle-path}'")
+    public static func listApps() -> [[String: Any]]? {
+        let command = "aerospace list-apps --format '%{app-name} %{app-bundle-path}' --json"
+        return CommandRunner.run(command).flatMap(Utils.jsonStringToArray)
     }
 
 }

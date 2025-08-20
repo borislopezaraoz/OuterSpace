@@ -30,18 +30,11 @@ const processWindowListMessage = ({ workspace, list, focus }) => {
   show();
 };
 
-const appPathToName = (path) =>
-  (path || 'Unknown')
-    .replace(/^.*\//, '')
-    .replace(/\.app$/, '')
-    .trim();
-
-const appNameToImg = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
-const icon = (win) => appNameToImg(appPathToName(win['app-bundle-path']));
+const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
 
 const rowHTML = (win, selected) => `
-  <div class="row${selected ? ' selected' : ''}">
-    <div class="col app">${icon(win)}</div>
+  <div class="row ${selected ? 'selected' : ''}">
+    <div class="col app">${icon(win['app-name'])}</div>
     <div class="col title">${win['window-title']}</div>
   </div>
 `;

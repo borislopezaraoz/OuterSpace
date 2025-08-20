@@ -6,20 +6,21 @@ public struct AppIconExtractor {
     // MARK: - Public
 
     public static func extractIcons(to outputDir: String) {
-        let input = Aerospace.listApps() ?? ""
-        let appPaths = input.split(separator: "\n")
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-
-        DispatchQueue.concurrentPerform(iterations: appPaths.count) { i in
-            process(appPaths[i], to: outputDir)
+        guard let apps = Aerospace.listApps() else { return }
+        apps.forEach { app in
+            if let path = app["app-bundle-path"] as? String,
+               let name = app["app-name"] as? String {
+                DispatchQueue.global(qos: .userInitiated).async {
+                    extractIcon(appPath: path, appName: name, outputDir: outputDir)
+                }
+            }
         }
     }
 
     // MARK: - Private
 
-    private static func process(_ appPath: String, to outputDir: String) {
-        let outputURL = makeOutputURL(for: appPath, in: outputDir)
+    private static func extractIcon(appPath: String, appName: String, outputDir: String) {
+        let outputURL = makeOutputURL(for: appName, in: outputDir)
 
         if !FileManager.default.fileExists(atPath: appPath) {
             fail(appPath, "path does not exist"); return
@@ -68,8 +69,7 @@ public struct AppIconExtractor {
         return rep
     }
 
-    private static func makeOutputURL(for path: String, in dir: String) -> URL {
-        let name = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
-        return URL(fileURLWithPath: dir).appendingPathComponent("\(name).png")
+    private static func makeOutputURL(for appName: String, in dir: String) -> URL {
+        return URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
     }
 }

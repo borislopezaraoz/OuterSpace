@@ -39,7 +39,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
             print("No message to send");
             return
         }
-        guard let object = jsonStringToDictionary(message) else {
+        guard let object = Utils.jsonStringToDictionary(message) else {
             print("Invalid JSON string: \(message)");
             return
         }
@@ -116,11 +116,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
             return
         }
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-    }
-
-    /// Convert a JSON string to a dictionary
-    private func jsonStringToDictionary(_ json: String) -> [String: Any]? {
-        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]
     }
 
 }
