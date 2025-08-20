@@ -2,13 +2,14 @@
 let windows = [];
 let index = 0;
 let exitOnRelease = true;
+let windowTitleOverrides = {};
 
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
 const show = () => send({ action: 'show', height: getContentHeight() });
 const exit = () => send({ action: 'exit' });
-const focus = () => send({ action: 'focus', windowId: windows[index]?.['window-id'] });
+const focus = () => send({ action: 'focus', windowId: selectedWindowId() });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
@@ -26,14 +27,17 @@ const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitF
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
   exitOnRelease = exitFlag;
-
   $('workspace').textContent = workspace;
-  $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
+  renderWindowList();
   show();
 };
 
+const renderWindowList = () => {
+  $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
+};
+
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
-const title = (win) => win['window-title'] || win['app-name'];
+const title = (win) => windowTitleOverrides[win['window-id']] || win['window-title'] || win['app-name'];
 
 const rowHTML = (win, selected) => `
   <div class="row ${selected ? 'selected' : ''}">
@@ -50,6 +54,16 @@ const keyBindings = {
   k: () => move(-1),
   Escape: () => exit(),
   ' ': () => exit(),
+  n: () => renameWindow(),
+};
+
+const renameWindow = () => {
+  promptText().then((text) => {
+    if (text !== null) {
+      windowTitleOverrides[selectedWindowId()] = text;
+      renderWindowList();
+    }
+  });
 };
 
 document.addEventListener('keydown', (e) => {
@@ -72,6 +86,7 @@ const move = (delta) => {
 };
 
 // Helpers / DOM
+const selectedWindowId = () => windows[index]?.['window-id'];
 const toggleSelected = (i, sel) => $('windows').children[i]?.classList.toggle('selected', sel);
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
 
@@ -83,3 +98,31 @@ const getContentHeight = () => {
   const paddingBottom = parseFloat(getComputedStyle(win).paddingBottom);
   return win.offsetTop + win.scrollHeight + paddingBottom;
 };
+
+function promptText() {
+  return new Promise((resolve) => {
+    const dialog = $('simple-dialog');
+    const input = $('simple-dialog-input');
+
+    dialog.style.display = 'block';
+    input.value = '';
+    input.focus();
+
+    function onKey(e) {
+      if (e.key === 'Enter') {
+        cleanup();
+        resolve(input.value);
+      } else if (e.key === 'Escape') {
+        cleanup();
+        resolve(null);
+      }
+    }
+
+    function cleanup() {
+      dialog.style.display = 'none';
+      input.removeEventListener('keydown', onKey);
+    }
+
+    input.addEventListener('keydown', onKey);
+  });
+}

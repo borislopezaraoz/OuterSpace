@@ -107,3 +107,22 @@ body {
   width: 32px;
   height: 32px;
 }
+
+#simple-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 1em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+#simple-dialog input {
+  width: 200px;
+  padding: 0.3em;
+  font-size: 1em;
+}

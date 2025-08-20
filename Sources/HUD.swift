@@ -92,7 +92,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         )
         panel.level = .popUpMenu
         panel.backgroundColor = .clear
-        panel.alphaValue = 0.85
+        panel.alphaValue = 0.8
         panel.contentView?.wantsLayer = true
         // sync with border-radius in style.css
         panel.contentView?.layer?.cornerRadius = 32
