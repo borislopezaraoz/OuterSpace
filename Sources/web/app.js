@@ -1,6 +1,7 @@
 // State
 let windows = [];
 let index = 0;
+let exitOnRelease = true;
 
 // Messaging to Swift
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
@@ -21,9 +22,11 @@ window.processMessageFromSwift = (msg) => {
   }
 };
 
-const processWindowListMessage = ({ workspace, list, focus }) => {
+const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitFlag }) => {
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
+  exitOnRelease = exitFlag;
+
   $('workspace').textContent = workspace;
   $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
   show();
@@ -57,8 +60,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// TODO parameterize this? exit on alt key released
-// document.addEventListener('keyup', (e) => e.key === 'Alt' && exit());
+document.addEventListener('keyup', (e) => exitOnRelease && e.key === 'Alt' && exit());
 
 // Selection / Focus
 const move = (delta) => {
