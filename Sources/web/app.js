@@ -30,11 +30,12 @@ const processWindowListMessage = ({ workspace, list, focus }) => {
 };
 
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
+const title = (win) => win['window-title'] || win['app-name'];
 
 const rowHTML = (win, selected) => `
   <div class="row ${selected ? 'selected' : ''}">
     <div class="col app">${icon(win['app-name'])}</div>
-    <div class="col title">${win['window-title']}</div>
+    <div class="col title">${title(win)}</div>
   </div>
 `;
 
