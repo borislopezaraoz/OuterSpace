@@ -29,6 +29,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
             let contents = (try? fileManager.contentsOfDirectory(at: bundleWeb, includingPropertiesForKeys: nil)) ?? []
             for file in contents {
                 let dest = tmpWeb.appendingPathComponent(file.lastPathComponent)
+                try? fileManager.removeItem(at: dest) // ensure overwrite
                 try? fileManager.copyItem(at: file, to: dest)
             }
         }

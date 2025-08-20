@@ -75,11 +75,18 @@ body {
 }
 
 .col.app {
-  flex: 0 0 clamp(80px, 15%, 150px);
+  flex: 0 0 clamp(32px, 5%, 48px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .col.title {
   flex: 1;
+  padding-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 ::-webkit-scrollbar {
@@ -94,4 +101,9 @@ body {
   background: var(--color-accent);
   border-radius: 6px;
   box-shadow: 0 0 6px var(--color-fg);
+}
+
+.app-icon {
+  width: 32px;
+  height: 32px;
 }
