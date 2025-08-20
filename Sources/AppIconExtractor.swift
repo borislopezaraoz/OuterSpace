@@ -11,7 +11,9 @@ public struct AppIconExtractor {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
 
-        for appPath in appPaths { process(appPath, to: outputDir) }
+        DispatchQueue.concurrentPerform(iterations: appPaths.count) { i in
+            process(appPaths[i], to: outputDir)
+        }
     }
 
     // MARK: - Private

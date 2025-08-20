@@ -41,7 +41,9 @@ final class Main: NSObject, NSApplicationDelegate {
         }
         switch action {
         case "show":
-            AppIconExtractor.extractIcons(to: Main.iconsPath)
+            DispatchQueue.global(qos: .userInitiated).async {
+                AppIconExtractor.extractIcons(to: Main.iconsPath)
+            }
             hud.show(message["height"] as? Int)
         case "exit": hud.exit()
         case "log": print("JS:", message["object"] ?? "<empty>")
