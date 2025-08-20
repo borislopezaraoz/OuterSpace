@@ -1,7 +1,7 @@
 import Cocoa
 
 @main
-final class MainApp: NSObject, NSApplicationDelegate {
+final class Main: NSObject, NSApplicationDelegate {
 
     static let outerSpacePath = "/tmp/OuterSpace"
     static let webPath = "\(outerSpacePath)/web"
@@ -23,14 +23,14 @@ final class MainApp: NSObject, NSApplicationDelegate {
         }
         
         let app = NSApplication.shared
-        let delegate = MainApp()
+        let delegate = Main()
         app.delegate = delegate
         app.run()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        hud = HUD(html: MainApp.htmlPath, callback: processMessageFromJS)
-        SocketServer.start(path: MainApp.socketPath, callback: hud.sendMessageToJS)
+        hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
+        SocketServer.start(path: Main.socketPath, callback: hud.sendMessageToJS)
     }
 
     private func processMessageFromJS(_ message: [String: Any]) {
