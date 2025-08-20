@@ -107,8 +107,11 @@ public class HUD: NSObject, WKScriptMessageHandler {
         return webView
     }
 
+// HUD.swift
+
     private static func loadPage(html: String, in webView: WKWebView) {
-        guard let url = Bundle.main.resourceURL?.appendingPathComponent(html) else {
+        let url = URL(fileURLWithPath: html)
+        guard FileManager.default.fileExists(atPath: url.path) else {
             print("Failed to load \(html)")
             return
         }
