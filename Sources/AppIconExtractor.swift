@@ -5,10 +5,8 @@ public struct AppIconExtractor {
 
     // MARK: - Public
 
-    public static func extractIcons(to outputDir: String) throws {
+    public static func extractIcons(to outputDir: String) {
         let input = Aerospace.listApps() ?? ""
-        try Utils.ensureFolder(outputDir)
-
         let appPaths = input.split(separator: "\n")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
@@ -42,7 +40,7 @@ public struct AppIconExtractor {
     }
 
     private static func ok(_ path: String) {
-        print("✅ \(path)")
+        // print("✅ \(path)")
     }
 
     private static func fail(_ path: String, _ message: String) {

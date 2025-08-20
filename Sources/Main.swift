@@ -3,11 +3,11 @@ import Cocoa
 @main
 final class Main: NSObject, NSApplicationDelegate {
 
-    static let outerSpacePath = "/tmp/OuterSpace"
-    static let webPath = "\(outerSpacePath)/web"
-    static let htmlPath = "\(webPath)/index.html"
-    static let iconsPath = "\(webPath)/img"
-    static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
+    private static let outerSpacePath = "/tmp/OuterSpace"
+    private static let webPath = "\(outerSpacePath)/web"
+    private static let htmlPath = "\(webPath)/index.html"
+    private static let iconsPath = "\(webPath)/img"
+    private static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
 
     private var hud: HUD!
 
@@ -16,11 +16,12 @@ final class Main: NSObject, NSApplicationDelegate {
         
         do {
             try Utils.copyBundleFolder(named: "web", to: webPath)
-            try AppIconExtractor.extractIcons(to: iconsPath)
+            try Utils.ensureFolder(iconsPath)
         } catch {
             print("Failed to start: \(error)")
             exit(1)
         }
+        AppIconExtractor.extractIcons(to: iconsPath)
         
         let app = NSApplication.shared
         let delegate = Main()
@@ -39,7 +40,9 @@ final class Main: NSObject, NSApplicationDelegate {
             return
         }
         switch action {
-        case "show": hud.show(message["height"] as? Int)
+        case "show":
+            AppIconExtractor.extractIcons(to: Main.iconsPath)
+            hud.show(message["height"] as? Int)
         case "exit": hud.exit()
         case "log": print("JS:", message["object"] ?? "<empty>")
         case "focus":
