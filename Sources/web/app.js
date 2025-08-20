@@ -40,16 +40,25 @@ const rowHTML = (win, selected) => `
 `;
 
 // Keyboard navigation
-const keyBindings = { KeyJ: () => move(1), KeyK: () => move(-1) };
+const keyBindings = {
+  KeyJ: () => move(1),
+  KeyK: () => move(-1),
+  j: () => move(1),
+  k: () => move(-1),
+  Escape: () => exit(),
+  ' ': () => exit(),
+};
 
 document.addEventListener('keydown', (e) => {
-  if (e.code in keyBindings && e.altKey) {
-    keyBindings[e.code]?.();
+  const key = e.altKey ? e.code : e.key;
+  if (keyBindings[key]) {
+    keyBindings[key]();
     e.preventDefault();
   }
 });
 
-document.addEventListener('keyup', (e) => e.key === 'Alt' && exit());
+// TODO parameterize this? exit on alt key released
+// document.addEventListener('keyup', (e) => e.key === 'Alt' && exit());
 
 // Selection / Focus
 const move = (delta) => {
