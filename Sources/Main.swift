@@ -2,9 +2,26 @@ import Cocoa
 
 @main
 final class MainApp: NSObject, NSApplicationDelegate {
+
+    static let outerSpacePath = "/tmp/OuterSpace"
+    static let webPath = "\(outerSpacePath)/web"
+    static let htmlPath = "\(webPath)/index.html"
+    static let iconsPath = "\(webPath)/img"
+    static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
+
     private var hud: HUD!
 
     static func main() {
+        print("OuterSpace starting...")
+        
+        do {
+            try Utils.copyBundleFolder(named: "web", to: webPath)
+            try AppIconExtractor.extractIcons(to: iconsPath)
+        } catch {
+            print("Failed to start: \(error)")
+            exit(1)
+        }
+        
         let app = NSApplication.shared
         let delegate = MainApp()
         app.delegate = delegate
@@ -12,30 +29,8 @@ final class MainApp: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        print("OuterSpace starting...")
-        let htmlPath = setupWeb()
-        hud = HUD(html: htmlPath, callback: processMessageFromJS)
-        SocketServer.start(path: "/tmp/OuterSpace.sock", callback: hud.sendMessageToJS)
-    }
-
-    private func setupWeb() -> String {
-        let fileManager = FileManager.default
-        let tmpWeb = URL(fileURLWithPath: "/tmp/OuterSpace/web")
-        if !fileManager.fileExists(atPath: tmpWeb.path) {
-            try? fileManager.createDirectory(at: tmpWeb, withIntermediateDirectories: true)
-        }
-
-        if let bundleWeb = Bundle.main.resourceURL?.appendingPathComponent("web") {
-            let contents = (try? fileManager.contentsOfDirectory(at: bundleWeb, includingPropertiesForKeys: nil)) ?? []
-            for file in contents {
-                let dest = tmpWeb.appendingPathComponent(file.lastPathComponent)
-                try? fileManager.removeItem(at: dest) // ensure overwrite
-                try? fileManager.copyItem(at: file, to: dest)
-            }
-        }
-
-        AppIconExtractor.extractIcons(Aerospace.listApps() ?? "")
-        return tmpWeb.appendingPathComponent("index.html").path
+        hud = HUD(html: MainApp.htmlPath, callback: processMessageFromJS)
+        SocketServer.start(path: MainApp.socketPath, callback: hud.sendMessageToJS)
     }
 
     private func processMessageFromJS(_ message: [String: Any]) {

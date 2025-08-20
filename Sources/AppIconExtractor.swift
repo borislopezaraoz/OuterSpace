@@ -5,13 +5,9 @@ public struct AppIconExtractor {
 
     // MARK: - Public
 
-    public static func extractIcons(_ input: String, to outputDir: String = "/tmp/OuterSpace/web/img") {
-
-        let fileManager = FileManager.default
-        let tmpWeb = URL(fileURLWithPath: outputDir)
-        if !fileManager.fileExists(atPath: tmpWeb.path) {
-            try? fileManager.createDirectory(at: tmpWeb, withIntermediateDirectories: true)
-        }
+    public static func extractIcons(to outputDir: String) throws {
+        let input = Aerospace.listApps() ?? ""
+        try Utils.ensureFolder(outputDir)
 
         let appPaths = input.split(separator: "\n")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
