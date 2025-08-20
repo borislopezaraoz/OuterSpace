@@ -25,7 +25,7 @@ public struct AppIconExtractor {
             fail(appPath, "path does not exist"); return
         }
         if FileManager.default.fileExists(atPath: outputURL.path) {
-            ok(appPath); return
+            return
         }
         guard let bitmap = loadBitmap(for: appPath) else {
             fail(appPath, "could not rasterize icon"); return
@@ -35,14 +35,9 @@ public struct AppIconExtractor {
         }
         do {
             try pngData.write(to: outputURL)
-            ok(appPath)
         } catch {
             fail(appPath, "failed to save PNG: \(error.localizedDescription)")
         }
-    }
-
-    private static func ok(_ path: String) {
-        // print("✅ \(path)")
     }
 
     private static func fail(_ path: String, _ message: String) {
