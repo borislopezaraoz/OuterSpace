@@ -22,7 +22,6 @@ window.processMessageFromSwift = (msg) => {
 };
 
 const processWindowListMessage = ({ workspace, list, focus }) => {
-  if (list.length == 0) throw new RangeError('window list is empty');
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
   $('workspace').textContent = workspace;
