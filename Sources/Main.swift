@@ -14,7 +14,7 @@ final class MainApp: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         print("OuterSpace starting...")
-        hud = HUD(html: "index.html", callback: processMessageFromJS)
+        hud = HUD(html: "web/index.html", callback: processMessageFromJS)
         SocketServer.start(path: "/tmp/OuterSpace.sock", callback: hud.sendMessageToJS)
     }
 

@@ -80,7 +80,8 @@ watch:
 $(STAMP): $(EXECUTABLE) Info.plist $(WEB)
 	@mkdir -p $(RESOURCES)
 	@cp -u Info.plist $(APP)/Contents/Info.plist
-	@rsync -a --update --exclude='.DS_Store' $(WEB_DIR)/ $(RESOURCES)/
+	@mkdir -p $(RESOURCES)/web
+	@rsync -a --update --exclude='.DS_Store' $(WEB_DIR)/ $(RESOURCES)/web/
 	@touch $@
 
 # Compile Swift sources
