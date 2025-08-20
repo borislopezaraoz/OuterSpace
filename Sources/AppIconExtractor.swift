@@ -3,46 +3,52 @@ import AppKit
 
 public struct AppIconExtractor {
 
+    // MARK: - Public
+
     public static func extractIcons(_ input: String, to outputDir: String = "/tmp/OuterSpace/img") {
-        input.split(separator: "\n")
+        let appPaths = input.split(separator: "\n")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
-            .forEach { extractIcon(from: $0, to: outputDir) }
+
+        for appPath in appPaths { process(appPath, to: outputDir) }
     }
 
-    // MARK: - Private helpers
+    // MARK: - Private
 
-    private static func extractIcon(from appPath: String, to outputDir: String) {
-        guard FileManager.default.fileExists(atPath: appPath) else {
-            print("✗ Path does not exist: \(appPath)")
-            return
-        }
-
+    private static func process(_ appPath: String, to outputDir: String) {
         let outputURL = makeOutputURL(for: appPath, in: outputDir)
+
+        if !FileManager.default.fileExists(atPath: appPath) {
+            fail(appPath, "path does not exist"); return
+        }
         if FileManager.default.fileExists(atPath: outputURL.path) {
-            return // already saved, nothing to do
+            ok(appPath); return
         }
-
         guard let bitmap = loadBitmap(for: appPath) else {
-            print("✗ Could not rasterize icon: \(appPath)")
-            return
+            fail(appPath, "could not rasterize icon"); return
         }
-
         guard let pngData = bitmap.representation(using: .png, properties: [:]) else {
-            print("✗ Failed to create PNG data: \(appPath)")
-            return
+            fail(appPath, "failed to create PNG data"); return
         }
-
         do {
             try pngData.write(to: outputURL)
+            ok(appPath)
         } catch {
-            print("✗ Failed to save PNG for \(appPath): \(error)")
+            fail(appPath, "failed to save PNG: \(error.localizedDescription)")
         }
     }
 
-    /// Always rasterizes the icon to a bitmap (512x512 by default).
-    private static func loadBitmap(for appPath: String) -> NSBitmapImageRep? {
-        let icon = NSWorkspace.shared.icon(forFile: appPath)
+    private static func ok(_ path: String) {
+        print("✅ \(path)")
+    }
+
+    private static func fail(_ path: String, _ message: String) {
+        print("❌ \(path)")
+        print("    \(message)\n")
+    }
+
+    private static func loadBitmap(for path: String) -> NSBitmapImageRep? {
+        let icon = NSWorkspace.shared.icon(forFile: path)
         let size = NSSize(width: 512, height: 512)
         icon.size = size
 
@@ -50,16 +56,11 @@ public struct AppIconExtractor {
             bitmapDataPlanes: nil,
             pixelsWide: Int(size.width),
             pixelsHigh: Int(size.height),
-            bitsPerSample: 8,
-            samplesPerPixel: 4,
-            hasAlpha: true,
-            isPlanar: false,
+            bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false,
             colorSpaceName: .deviceRGB,
-            bytesPerRow: 0,
-            bitsPerPixel: 0
-        ) else {
-            return nil
-        }
+            bytesPerRow: 0, bitsPerPixel: 0
+        ) else { return nil }
 
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
@@ -69,8 +70,8 @@ public struct AppIconExtractor {
         return rep
     }
 
-    private static func makeOutputURL(for appPath: String, in dir: String) -> URL {
-        let name = URL(fileURLWithPath: appPath).deletingPathExtension().lastPathComponent
+    private static func makeOutputURL(for path: String, in dir: String) -> URL {
+        let name = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
         return URL(fileURLWithPath: dir).appendingPathComponent("\(name).png")
     }
 }
