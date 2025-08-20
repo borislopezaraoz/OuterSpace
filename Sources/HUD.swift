@@ -15,7 +15,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     /// Show the HUD panel with optional height adjustment
     public func show(_ height: Int?) {
-        // TODO max height -> vertical scroll bars?
         if let h = height { changeHeight(to: CGFloat(h)) }
         panel.makeKeyAndOrderFront(nil)
         exitOnFocusLost = true
