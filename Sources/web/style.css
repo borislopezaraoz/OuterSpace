@@ -108,29 +108,10 @@ body {
   height: 32px;
 }
 
-#simple-dialog {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: var(--color-bg);
-  color: var(--color-fg);
-  font-family: var(--font-family);
-  font-size: clamp(var(--font-size-min), 2vw, var(--font-size-max));
-  padding: 1em;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-large);
-  box-shadow: 0 0 16px var(--color-accent);
-  z-index: 1000;
-}
-
-#simple-dialog input {
-  width: 200px;
-  padding: 0.3em;
+.prompt-input {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   font-size: 1em;
-  background: transparent;
-  color: var(--color-fg);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-small);
-  outline: none;
+  padding: 0.5em;
 }

@@ -58,11 +58,9 @@ const keyBindings = {
 };
 
 const renameWindow = () => {
-  promptText().then((text) => {
-    if (text !== null) {
-      windowTitleOverrides[selectedWindowId()] = text;
-      renderWindowList();
-    }
+  let selectWindowTitleDiv = $('windows').children[index].children[1];
+  editElement(selectWindowTitleDiv).then((text) => {
+    if (text !== null) windowTitleOverrides[selectedWindowId()] = text;
   });
 };
 
@@ -99,30 +97,34 @@ const getContentHeight = () => {
   return win.offsetTop + win.scrollHeight + paddingBottom;
 };
 
-function promptText() {
+const editElement = (element) => {
   return new Promise((resolve) => {
-    const dialog = $('simple-dialog');
-    const input = $('simple-dialog-input');
+    const initialText = element.textContent.trim();
 
-    dialog.style.display = 'block';
-    input.value = '';
+    element.innerHTML = `<input type="text" class="prompt-input" value="${initialText}">`;
+    const input = element.querySelector('input');
     input.focus();
+    input.select();
 
     function onKey(e) {
-      if (e.key === 'Enter') {
-        cleanup();
-        resolve(input.value);
-      } else if (e.key === 'Escape') {
-        cleanup();
-        resolve(null);
+      switch (e.key) {
+        case 'Enter':
+          cleanup();
+          element.textContent = input.value;
+          resolve(input.value);
+          break;
+        case 'Escape':
+          cleanup();
+          element.textContent = initialText;
+          resolve(null);
+          break;
       }
     }
 
     function cleanup() {
-      dialog.style.display = 'none';
       input.removeEventListener('keydown', onKey);
     }
 
     input.addEventListener('keydown', onKey);
   });
-}
+};
