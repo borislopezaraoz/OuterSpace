@@ -27,7 +27,7 @@ window.processMessageFromSwift = (msg) => {
 const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitFlag }) => {
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
-  exitOnRelease = exitFlag;
+  if (exitFlag != null) exitOnRelease = exitFlag;
   $('workspace').textContent = workspace;
   renderWindowList();
   show();
