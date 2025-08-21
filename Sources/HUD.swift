@@ -2,6 +2,14 @@ import Cocoa
 import WebKit
 
 public class HUD: NSObject, WKScriptMessageHandler {
+
+    // MARK: - Private properties
+
+    private let panel: NSPanel
+    private let webView: WKWebView
+    private var exitOnFocusLost = true
+    private let processMessageFromJS: ([String: Any]) -> Void
+
     // MARK: - Public API
 
     public init(html: String, callback: @escaping ([String: Any]) -> Void) {
@@ -54,13 +62,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
         processMessageFromJS(messageObject)
     }
 
-    // MARK: - Private properties
-
-    private let panel: NSPanel
-    private let webView: WKWebView
-    private var exitOnFocusLost = true
-    private let processMessageFromJS: ([String: Any]) -> Void
-
     // MARK: - Private helpers
 
     private func changeHeight(to newHeight: CGFloat) {
@@ -107,8 +108,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
         return webView
     }
 
-// HUD.swift
-
     private static func loadPage(html: String, in webView: WKWebView) {
         let url = URL(fileURLWithPath: html)
         guard FileManager.default.fileExists(atPath: url.path) else {
@@ -123,10 +122,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
 // MARK: - NSWindowDelegate
 
 private class KeyPanel: NSPanel {
+    // this allows HUD to receive keyboard events
     override var canBecomeKey: Bool { true }
 }
 
 extension HUD: NSWindowDelegate {
+    // this makes HUD exit when it loses focus
     public func windowDidResignKey(_ notification: Notification) {
         exit()
     }

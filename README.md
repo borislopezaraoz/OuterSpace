@@ -3,10 +3,10 @@
 - rename windows bugs:
     - keyboard events conflicts -> new mode T
 
-- cerrar ventana con W -> bug refresh
-
-- show pin
-- a -> close All windows but current
+- differentiate modes visually. show pin? color?
+- a -> close All windows but current?
+- better app icon refresh, aerospace callback
+  https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
 
 MRU
 
