@@ -91,10 +91,13 @@ $(EXECUTABLE): $(SRC)
 	@swiftc -framework Cocoa -framework WebKit -o $@ $^ && \
 	  echo "✅ Build complete." || { echo "❌ Build failed."; exit 1; }
 
-# Restart only when the app was rebuilt
-$(LAST_RESTART): $(STAMP)
+# Restart only when sources or resources changed
+$(LAST_RESTART): $(SRC) Info.plist $(WEB)
+	@$(MAKE) all
 	@echo "🔄 Changes detected. Restarting $(APP_NAME)..."
-	@$(MAKE) stop
+	@if $(IS_RUNNING); then \
+		$(MAKE) stop; \
+	fi
 	@open $(APP)
 	@touch $@
 	@$(MAKE) status
