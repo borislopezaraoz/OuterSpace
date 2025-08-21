@@ -1,7 +1,7 @@
 // State
 let windows = [];
 let index = 0;
-let exitOnRelease = true;
+let pinned = false;
 let windowTitleOverrides = {};
 
 // Messaging to Swift
@@ -24,10 +24,10 @@ window.processMessageFromSwift = (msg) => {
   }
 };
 
-const processWindowListMessage = ({ workspace, list, focus, exitOnRelease }) => {
+const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
-  setHudMode(exitOnRelease);
+  setPinned(pinned);
   $('workspace').textContent = workspace;
   renderWindowList();
   show();
@@ -51,23 +51,21 @@ const rowHTML = (win, selected) => `
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
-  KeyL: () => setHudMode(false),
-  AltLeft: () => setHudMode(true),
-  AltRight: () => setHudMode(true),
+  KeyL: () => setPinned(true),
+  AltLeft: () => setPinned(false),
+  AltRight: () => setPinned(false),
   j: () => move(1),
   k: () => move(-1),
   Escape: () => exit(),
   ' ': () => exit(),
-  KeyN: () => {
-    setHudMode(false);
-    renameWindow();
-  },
+  KeyN: () => renameWindow(),
   n: () => renameWindow(),
   w: () => closeWindow(),
   KeyW: () => closeWindow(),
 };
 
 const renameWindow = () => {
+  setPinned(true);
   let selectWindowTitleDiv = $('windows').children[index].children[1];
   editElement(selectWindowTitleDiv).then((text) => {
     if (text !== null) windowTitleOverrides[selectedWindowId()] = text;
@@ -83,7 +81,7 @@ const globalKeydown = (e) => {
 };
 
 document.addEventListener('keydown', globalKeydown);
-document.addEventListener('keyup', (e) => exitOnRelease && e.key === 'Alt' && exit());
+document.addEventListener('keyup', (e) => !pinned && e.key === 'Alt' && exit());
 
 // Selection / Focus
 const move = (delta) => {
@@ -101,11 +99,11 @@ const toggleClass = (el, className, flag) => el?.classList.toggle(className, fla
 
 const toggleSelected = (i, sel) => toggleClass($('windows')?.children[i], 'selected', sel);
 
-const setHudMode = (exitFlag) => {
-  if (exitFlag == null) return;
-  exitOnRelease = exitFlag;
-  toggleClass($('hud'), 'transient', exitOnRelease);
-  toggleClass($('hud'), 'pinned', !exitOnRelease);
+const setPinned = (value) => {
+  if (value == null) return;
+  pinned = value;
+  toggleClass($('hud'), 'transient', !pinned);
+  toggleClass($('hud'), 'pinned', pinned);
 };
 
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
