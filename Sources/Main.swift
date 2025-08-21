@@ -59,7 +59,7 @@ final class Main: NSObject, NSApplicationDelegate {
             hud.preventExit()
             Aerospace.close(windowId: id)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                self.hud.show(nil)
+                _ = CommandRunner.run("~/bin/OuterSpace.sh")
             }
         default: print("Unknown action:", action)
         }

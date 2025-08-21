@@ -10,13 +10,7 @@ const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessag
 const show = () => send({ action: 'show', height: getContentHeight() });
 const exit = () => send({ action: 'exit' });
 const focus = () => send({ action: 'focus', windowId: selectedWindowId() });
-
-const closeWindow = () => {
-  send({ action: 'close', windowId: selectedWindowId() });
-  windows.splice(index, 1);
-  renderWindowList();
-};
-
+const closeWindow = () => send({ action: 'close', windowId: selectedWindowId() });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
