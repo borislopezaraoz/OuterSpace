@@ -24,10 +24,10 @@ window.processMessageFromSwift = (msg) => {
   }
 };
 
-const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitFlag }) => {
+const processWindowListMessage = ({ workspace, list, focus, exitOnRelease }) => {
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
-  if (exitFlag != null) exitOnRelease = exitFlag;
+  setHudMode(exitOnRelease);
   $('workspace').textContent = workspace;
   renderWindowList();
   show();
@@ -35,7 +35,6 @@ const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitF
 
 const renderWindowList = () => {
   $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
-  updateHudMode();
 };
 
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
@@ -52,18 +51,9 @@ const rowHTML = (win, selected) => `
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
-  KeyL: () => {
-    exitOnRelease = false;
-    updateHudMode();
-  },
-  AltLeft: () => {
-    exitOnRelease = true;
-    updateHudMode();
-  },
-  AltRight: () => {
-    exitOnRelease = true;
-    updateHudMode();
-  },
+  KeyL: () => setHudMode(false),
+  AltLeft: () => setHudMode(true),
+  AltRight: () => setHudMode(true),
   j: () => move(1),
   k: () => move(-1),
   Escape: () => exit(),
@@ -106,10 +96,11 @@ const toggleClass = (el, className, flag) => el?.classList.toggle(className, fla
 
 const toggleSelected = (i, sel) => toggleClass($('windows')?.children[i], 'selected', sel);
 
-const updateHudMode = () => {
-  const hud = $('hud');
-  toggleClass(hud, 'transient', exitOnRelease);
-  toggleClass(hud, 'pinned', !exitOnRelease);
+const setHudMode = (exitFlag) => {
+  if (exitFlag == null) return;
+  exitOnRelease = exitFlag;
+  toggleClass($('hud'), 'transient', exitOnRelease);
+  toggleClass($('hud'), 'pinned', !exitOnRelease);
 };
 
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
