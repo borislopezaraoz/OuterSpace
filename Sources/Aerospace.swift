@@ -16,7 +16,7 @@ public enum Aerospace {
     }
 
     public static func close(windowId: Int) {
-        _ = CommandRunner.run("aerospace close --window-id \(windowId)")
+        _ = CommandRunner.run("aerospace close --quit-if-last-window --window-id \(windowId)")
     }
 
 }
