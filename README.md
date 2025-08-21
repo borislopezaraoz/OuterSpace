@@ -3,8 +3,7 @@
 - rename windows bugs:
     - keyboard events conflicts -> new mode T
 
-- differentiate modes visually. show pin? color? change style
-- a -> close All windows but current?
+- a -> close All windows but current? with confirmation?
 - better app icon refresh, aerospace callback
   https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
 
