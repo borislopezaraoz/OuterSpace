@@ -33,6 +33,26 @@ body {
   height: 100%;
 }
 
+/* Transient mode: HUD exits on Alt release */
+#hud.transient {
+  background: rgba(0, 0, 0, 0.7); /* semi-transparent, temporary feel */
+  border: 1px dashed var(--color-accent); /* lighter, less “stuck” */
+  opacity: 0.9;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Pinned mode: HUD stays on Alt release */
+#hud.pinned {
+  background: var(--color-bg); /* solid, permanent feel */
+  border: 2px solid var(--color-accent); /* strong, “stuck” */
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); /* subtle glow */
+  transition:
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
 #windows {
   display: flex;
   flex-direction: column;

@@ -35,6 +35,7 @@ const processWindowListMessage = ({ workspace, list, focus, exitOnRelease: exitF
 
 const renderWindowList = () => {
   $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
+  updateHudMode();
 };
 
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
@@ -51,7 +52,18 @@ const rowHTML = (win, selected) => `
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
-  KeyL: () => (exitOnRelease = false),
+  KeyL: () => {
+    exitOnRelease = false;
+    updateHudMode();
+  },
+  AltLeft: () => {
+    exitOnRelease = true;
+    updateHudMode();
+  },
+  AltRight: () => {
+    exitOnRelease = true;
+    updateHudMode();
+  },
   j: () => move(1),
   k: () => move(-1),
   Escape: () => exit(),
@@ -89,7 +101,17 @@ const move = (delta) => {
 
 // Helpers / DOM
 const selectedWindowId = () => windows[index]?.['window-id'];
-const toggleSelected = (i, sel) => $('windows').children[i]?.classList.toggle('selected', sel);
+
+const toggleClass = (el, className, flag) => el?.classList.toggle(className, flag);
+
+const toggleSelected = (i, sel) => toggleClass($('windows')?.children[i], 'selected', sel);
+
+const updateHudMode = () => {
+  const hud = $('hud');
+  toggleClass(hud, 'transient', exitOnRelease);
+  toggleClass(hud, 'pinned', !exitOnRelease);
+};
+
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
 
 // Utilities
