@@ -8,9 +8,11 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let htmlPath = "\(webPath)/index.html"
     private static let iconsPath = "\(webPath)/img"
     private static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
+    private static let outerSpaceScript = "~/bin/OuterSpace.sh"
 
     private var hud: HUD!
 
+    // MARK: - Entry Point
     static func main() {
         print("OuterSpace starting...")
         
@@ -29,11 +31,13 @@ final class Main: NSObject, NSApplicationDelegate {
         app.run()
     }
 
+    // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
         SocketServer.start(path: Main.socketPath, callback: hud.sendMessageToJS)
     }
 
+    // MARK: - Message Handling
     private func processMessageFromJS(_ message: [String: Any]) {
         guard let action = message["action"] as? String else {
             print("Missing action in message")
@@ -41,27 +45,43 @@ final class Main: NSObject, NSApplicationDelegate {
         }
         switch action {
         case "show":
-            DispatchQueue.global(qos: .userInitiated).async {
+            // TODO run this on new window? aerospace callback
+            Utils.runInBackground {
                 AppIconExtractor.extractIcons(to: Main.iconsPath)
             }
             hud.show(message["height"] as? Int)
+
         case "exit": hud.exit()
+
         case "log": print("JS:", message["object"] ?? "<empty>")
+
         case "focus":
-            guard let id = message["windowId"] as? Int else { return }
-            hud.preventExit()
-            Aerospace.focus(windowId: id)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                self.hud.show(nil)
+            if let id = windowId(from: message) {
+                runPreventingExit({ Aerospace.focus(windowId: id) },
+                    then: { self.hud.show(nil) })
             }
+
         case "close":
-            guard let id = message["windowId"] as? Int else { return }
-            hud.preventExit()
-            Aerospace.close(windowId: id)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                _ = CommandRunner.run("~/bin/OuterSpace.sh")
+            if let id = windowId(from: message) {
+                runPreventingExit({ Aerospace.close(windowId: id) },
+                    then: { _ = CommandRunner.run(Main.outerSpaceScript) })
             }
-        default: print("Unknown action:", action)
+
+        default:
+            print("Unknown action:", action)
         }
     }
+
+    // MARK: - Utilities
+
+    private func windowId(from message: [String: Any]) -> Int? {
+        message["windowId"] as? Int
+    }
+
+    private func runPreventingExit(_ action: () -> Void, then: @escaping () -> Void = {}) {
+        hud.preventExit()
+        action()
+        Utils.runWithDelay { then() }
+    }
+
 }

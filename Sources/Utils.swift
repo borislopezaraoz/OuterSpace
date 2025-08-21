@@ -2,6 +2,14 @@ import Foundation
 
 struct Utils {
 
+    static func runInBackground(_ qos: DispatchQoS.QoSClass = .userInitiated, _ block: @escaping () -> Void) {
+        DispatchQueue.global(qos: qos).async(execute: block)
+    }
+
+    static func runWithDelay(_ delay: TimeInterval = 0.05, _ block: @escaping () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: block)
+    }
+
     /// Convert a JSON string to a dictionary
     static func jsonStringToDictionary(_ json: String) -> [String: Any]? {
         (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]
