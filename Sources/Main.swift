@@ -8,7 +8,7 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let htmlPath = "\(webPath)/index.html"
     private static let iconsPath = "\(webPath)/img"
     private static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
-    private static let outerSpaceScript = "~/bin/OuterSpace.sh"
+    private static let outerSpaceScript = "OuterSpace"
 
     private var hud: HUD!
 
