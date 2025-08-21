@@ -10,16 +10,32 @@ public struct CommandRunner {
         do {
             try process.run()
             process.waitUntilExit()
-            let output = readAndTrim(outputPipe), error = readAndTrim(errorPipe)
-            if !error.isEmpty {
-                print("CommandRunner: stderr: \(error)")
+            let output = readAndTrim(outputPipe)
+            let error = readAndTrim(errorPipe)
+
+            if process.terminationStatus != 0 || !error.isEmpty {
+                print("""
+                CommandRunner Error
+                  Command : \(command)
+                  Stderr  : \(error.isEmpty ? "<none>" : error)
+                  ExitCode: \(process.terminationStatus)
+
+                """)
+                return nil
             }
-            return process.terminationStatus == 0 ? output : nil
+
+            return output
         } catch {
-            print("CommandRunner: Failed to execute '\(command)': \(error)")
+            print("""
+            CommandRunner Exception
+              Command : \(command)
+              Error   : \(error.localizedDescription)
+
+            """)
             return nil
         }
     }
+
 
     private static func createProcess(_ command: String, _ outputPipe: Pipe, _ errorPipe: Pipe) -> Process {
         let p = Process()
