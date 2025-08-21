@@ -10,6 +10,7 @@ const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessag
 const show = () => send({ action: 'show', height: getContentHeight() });
 const exit = () => send({ action: 'exit' });
 const focus = () => send({ action: 'focus', windowId: selectedWindowId() });
+const closeWindow = () => send({ action: 'close', windowId: selectedWindowId() });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
 // Update / Render
@@ -50,11 +51,13 @@ const rowHTML = (win, selected) => `
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
+  KeyL: () => (exitOnRelease = false),
   j: () => move(1),
   k: () => move(-1),
   Escape: () => exit(),
   ' ': () => exit(),
   n: () => renameWindow(),
+  w: () => closeWindow(),
 };
 
 const renameWindow = () => {

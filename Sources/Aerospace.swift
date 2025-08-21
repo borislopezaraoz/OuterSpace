@@ -15,4 +15,8 @@ public enum Aerospace {
         return CommandRunner.run(command).flatMap(Utils.jsonStringToArray)
     }
 
+    public static func close(windowId: Int) {
+        _ = CommandRunner.run("aerospace close --window-id \(windowId)")
+    }
+
 }

@@ -54,6 +54,9 @@ final class Main: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                 self.hud.show(nil)
             }
+        case "close":
+            guard let id = message["windowId"] as? Int else { return }
+            Aerospace.close(windowId: id)
         default: print("Unknown action:", action)
         }
     }
