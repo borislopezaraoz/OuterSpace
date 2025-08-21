@@ -64,14 +64,15 @@ const renameWindow = () => {
   });
 };
 
-document.addEventListener('keydown', (e) => {
+const globalKeydown = (e) => {
   const key = e.altKey ? e.code : e.key;
   if (keyBindings[key]) {
     keyBindings[key]();
     e.preventDefault();
   }
-});
+};
 
+document.addEventListener('keydown', globalKeydown);
 document.addEventListener('keyup', (e) => exitOnRelease && e.key === 'Alt' && exit());
 
 // Selection / Focus
@@ -98,6 +99,7 @@ const getContentHeight = () => {
 };
 
 const editElement = (element) => {
+  document.removeEventListener('keydown', globalKeydown);
   return new Promise((resolve) => {
     const initialText = element.textContent.trim();
 
@@ -122,7 +124,7 @@ const editElement = (element) => {
     }
 
     function cleanup() {
-      input.removeEventListener('keydown', onKey);
+      document.addEventListener('keydown', globalKeydown);
     }
 
     input.addEventListener('keydown', onKey);
