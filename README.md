@@ -1,10 +1,9 @@
 # TODO
 
 - rename windows bugs:
-    - keyboard events conflicts
-    - matrix style
+    - keyboard events conflicts -> new mode T
 
-rename inplace, in the app row itself
+- cerrar ventana con W -> bug refresh
 
 MRU
 
