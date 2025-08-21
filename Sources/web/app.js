@@ -51,7 +51,7 @@ const rowHTML = (win, selected) => `
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
-  KeyL: () => setPinned(true),
+  KeyH: () => setPinned(true),
   AltLeft: () => setPinned(false),
   AltRight: () => setPinned(false),
   j: () => move(1),
