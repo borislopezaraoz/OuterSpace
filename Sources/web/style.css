@@ -18,7 +18,7 @@ body {
 }
 
 #hud {
-  background: var(--color-bg);
+  background: rgba(0, 0, 0, 0.8);
   color: var(--color-fg);
   font-family: var(--font-family);
   font-size: clamp(var(--font-size-min), 2vw, var(--font-size-max));
@@ -33,14 +33,8 @@ body {
   height: 100%;
 }
 
-/* Transient mode: HUD exits on Alt release */
-#hud.transient {
-  background: rgba(0, 0, 0, 0.8); /* semi-transparent, temporary feel */
-}
-
-/* Pinned mode: HUD stays on Alt release */
 #hud.pinned {
-  background: var(--color-bg); /* solid, permanent feel */
+  background: var(--color-bg);
 }
 
 #windows {

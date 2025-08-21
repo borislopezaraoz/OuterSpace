@@ -102,7 +102,6 @@ const toggleSelected = (i, sel) => toggleClass($('windows')?.children[i], 'selec
 const setPinned = (value) => {
   if (value == null) return;
   pinned = value;
-  toggleClass($('hud'), 'transient', !pinned);
   toggleClass($('hud'), 'pinned', pinned);
 };
 
