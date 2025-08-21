@@ -58,8 +58,13 @@ const keyBindings = {
   k: () => move(-1),
   Escape: () => exit(),
   ' ': () => exit(),
+  KeyN: () => {
+    setHudMode(false);
+    renameWindow();
+  },
   n: () => renameWindow(),
   w: () => closeWindow(),
+  KeyW: () => closeWindow(),
 };
 
 const renameWindow = () => {
