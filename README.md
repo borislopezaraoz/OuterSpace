@@ -3,6 +3,10 @@
 - rename windows bugs:
     - keyboard events conflicts -> new mode T
 
+- bug: when workspace is switched hud can end up in weird pinned/unpinned state
+  looks unpinned but it is actually pinned
+  for example: cmd-space slack enter
+
 - a -> close All windows but current? with confirmation?
 - better app icon refresh, aerospace callback
   https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
