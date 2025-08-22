@@ -20,7 +20,7 @@ final class Main: NSObject, NSApplicationDelegate {
             try Utils.copyBundleFolder(named: "web", to: webPath)
             try Utils.ensureFolder(iconsPath)
         } catch {
-            print("Failed to start: \(error)")
+            print("OuterSpace failed to start: \(error)")
             exit(1)
         }
         AppIconExtractor.extractIcons(to: iconsPath)
@@ -34,56 +34,57 @@ final class Main: NSObject, NSApplicationDelegate {
     // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
+        // TODO convert incoming message to dict before sending to HUD
         SocketServer.start(path: Main.socketPath, callback: hud.sendMessageToJS)
+        print("OuterSpace is ready!")
     }
 
     // MARK: - Message Handling
-    private func processMessageFromJS(_ message: [String: Any]) {
-        guard let action = message["action"] as? String else {
+    private func processMessageFromJS(_ msg: [String: Any]) {
+        guard let action = msg["action"] as? String else {
             print("Missing action in message")
             return
         }
         switch action {
-        case "show":
-            // TODO run this on new window? aerospace callback
-            Utils.runInBackground {
-                AppIconExtractor.extractIcons(to: Main.iconsPath)
-            }
-            hud.show(message["height"] as? Int)
-
+        case "show": show(msg["height"] as? Int)
         case "exit": hud.exit()
-
-        case "log": print("JS:", message["object"] ?? "<empty>")
-
-        case "focus":
-            if let id = windowId(from: message) {
-                runPreventingExit({ Aerospace.focus(windowId: id) },
-                    then: { self.hud.show(nil) })
-            }
-
-        case "close":
-            if let id = windowId(from: message) {
-                runPreventingExit({ Aerospace.close(windowId: id) },
-                    then: { _ = CommandRunner.run(Main.outerSpaceScript) })
-            }
-
-        case "mode": Aerospace.mode(message["mode"] as? String)
-
-        default:
-            print("Unknown action:", action)
+        case "log": print("JS:", msg["object"] ?? "<empty>")
+        case "focus": focus(msg["windowId"] as? Int)
+        case "close": close(msg["windowId"] as? Int)
+        case "mode": Aerospace.mode(msg["mode"] as? String)
+        default: print("Unknown action:", action)
         }
+    }
+
+    // MARK: - Action Handlers
+    private func show(_ height: Int?) {
+        Utils.runInBackground {
+            AppIconExtractor.extractIcons(to: Main.iconsPath)
+        }
+        hud.show(height)
+    }
+
+    private func focus(_ id: Int?) {
+        guard let id else { return }
+        withHUDProtection({ Aerospace.focus(windowId: id) },
+                          then: { self.hud.show(nil) })
+    }
+
+    private func close(_ id: Int?) {
+        guard let id else { return }
+        withHUDProtection({ Aerospace.close(windowId: id) },
+                          then: { _ = CommandRunner.run(Main.outerSpaceScript) })
     }
 
     // MARK: - Utilities
 
-    private func windowId(from message: [String: Any]) -> Int? {
-        message["windowId"] as? Int
-    }
-
-    private func runPreventingExit(_ action: () -> Void, then: @escaping () -> Void = {}) {
+    /// HUD exits when it loses focus but we want to prevent that when HUD loses
+    /// focus because of a user action while using OuterSpace (focus or close windows)
+    private func withHUDProtection(_ action: () -> Void, then: @escaping () -> Void) {
         hud.preventExit()
         action()
-        Utils.runWithDelay { then() }
+        // doesn't work without delay ¯\_(ツ)_/¯
+        Utils.runAfterDelay(then)
     }
 
 }

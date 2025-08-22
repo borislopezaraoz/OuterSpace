@@ -119,15 +119,13 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
 }
 
-// MARK: - NSWindowDelegate
-
+// this allows HUD to receive keyboard events
 private class KeyPanel: NSPanel {
-    // this allows HUD to receive keyboard events
     override var canBecomeKey: Bool { true }
 }
 
+// this makes HUD exit when it loses focus
 extension HUD: NSWindowDelegate {
-    // this makes HUD exit when it loses focus
     public func windowDidResignKey(_ notification: Notification) {
         exit()
     }

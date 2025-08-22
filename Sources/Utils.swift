@@ -10,6 +10,10 @@ struct Utils {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: block)
     }
 
+    static func runAfterDelay(_ action: @escaping () -> Void, delay: TimeInterval = 0.05) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: action)
+    }
+
     /// Convert a JSON string to a dictionary
     static func jsonStringToDictionary(_ json: String) -> [String: Any]? {
         (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]

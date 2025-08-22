@@ -11,16 +11,18 @@ public enum Aerospace {
     }
 
     public static func mode(_ mode: String?) {
-        if let mode = mode { _ = CommandRunner.run("aerospace mode \(mode)") }
+        guard let mode else { return }
+        _ = CommandRunner.run("aerospace mode \(mode)")
     }
 
     public static func listApps() -> [[String: Any]]? {
-        let command = "aerospace list-apps --format '%{app-name} %{app-bundle-path}' --json"
-        return CommandRunner.run(command).flatMap(Utils.jsonStringToArray)
+        let cmd = "aerospace list-apps --format '%{app-name} %{app-bundle-path}' --json"
+        return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray)
     }
 
     public static func close(windowId: Int) {
-        _ = CommandRunner.run("aerospace close --quit-if-last-window --window-id \(windowId)")
+        let cmd = "aerospace close --quit-if-last-window --window-id \(windowId)"
+        _ = CommandRunner.run(cmd)
     }
 
 }
