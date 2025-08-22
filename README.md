@@ -17,7 +17,7 @@ MRU
 - keep MRU per workspace?
 - when HUD is shown, keep the last focused
 - merge
-- back and forth?
+- back and forth behaviour?
 
 5 fixed workspaces, good enough?
 leader key + key -> any number of workspaces
