@@ -1,5 +1,6 @@
 # TODO
 
+- feature: persist window title overrides
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
   looks unpinned but it is actually pinned
   for example: cmd-space slack enter
@@ -17,3 +18,6 @@ MRU
 - when HUD is shown, keep the last focused
 - merge
 - back and forth?
+
+5 fixed workspaces, good enough?
+leader key + key -> any number of workspaces
