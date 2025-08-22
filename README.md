@@ -1,7 +1,5 @@
 # TODO
 
-- restoring title with `r`
-
 - bug: need to type esc twice for HUD to exit, why?
   when editing one esc works!?
 

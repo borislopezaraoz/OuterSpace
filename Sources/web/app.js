@@ -67,19 +67,32 @@ const keyBindings = {
   ' ': () => exit(),
   KeyN: () => renameWindow(),
   n: () => renameWindow(),
+  KeyR: () => resetWindowTitle(),
+  r: () => resetWindowTitle(),
   w: () => closeWindow(),
   KeyW: () => closeWindow(),
 };
 
+const selectedWindowTitleDiv = () => $('windows').children[index].querySelector('.title');
+
 const renameWindow = () => {
   setPinned(true);
-  let selectWindowTitleDiv = $('windows').children[index].children[1];
-  editElement(selectWindowTitleDiv).then((text) => {
-    if (text !== null) {
-      windowTitleOverrides[selectedWindowId()] = text;
-      renderWindowList();
-    }
+  document.removeEventListener('keydown', globalKeydown);
+  mode('main');
+  editElement(selectedWindowTitleDiv()).then((text) => {
+    document.addEventListener('keydown', globalKeydown);
+    mode('O');
+    if (text === null) return;
+    windowTitleOverrides[selectedWindowId()] = text;
+    renderWindowList();
   });
+};
+
+const resetWindowTitle = () => {
+  const id = selectedWindowId();
+  if (!id) return;
+  delete windowTitleOverrides[id];
+  renderWindowList();
 };
 
 const globalKeydown = (e) => {
@@ -126,39 +139,28 @@ const getContentHeight = () => {
   return win.offsetTop + win.scrollHeight + paddingBottom;
 };
 
+// Inline-edit a DOM element's text, returns a Promise resolving to new text or null.
+// Temporarily disables global keybindings
 const editElement = (element) => {
-  document.removeEventListener('keydown', globalKeydown);
   return new Promise((resolve) => {
     const initialText = element.textContent.trim();
-
     element.innerHTML = `<input type="text" class="prompt-input" value="${initialText}">`;
     const input = element.querySelector('input');
     input.focus();
     input.select();
 
-    function onKey(e) {
-      switch (e.key) {
-        case 'Enter':
-          cleanup();
-          element.textContent = input.value;
-          resolve(input.value);
-          e.preventDefault();
-          break;
-        case 'Escape':
-          cleanup();
-          element.textContent = initialText;
-          resolve(null);
-          e.preventDefault();
-          break;
+    const onKey = (e) => {
+      if (e.key === 'Enter') {
+        element.textContent = input.value;
+        resolve(input.value);
+        e.preventDefault();
+      } else if (e.key === 'Escape') {
+        element.textContent = initialText;
+        resolve(null);
+        e.preventDefault();
       }
-    }
-
-    function cleanup() {
-      document.addEventListener('keydown', globalKeydown);
-      mode('O');
-    }
+    };
 
     input.addEventListener('keydown', onKey);
-    mode('main');
   });
 };
