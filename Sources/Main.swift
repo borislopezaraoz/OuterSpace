@@ -67,6 +67,8 @@ final class Main: NSObject, NSApplicationDelegate {
                     then: { _ = CommandRunner.run(Main.outerSpaceScript) })
             }
 
+        case "mode": Aerospace.mode(message["mode"] as? String)
+
         default:
             print("Unknown action:", action)
         }

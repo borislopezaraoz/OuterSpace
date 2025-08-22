@@ -12,6 +12,7 @@ const exit = () => send({ action: 'exit' });
 const focus = () => send({ action: 'focus', windowId: selectedWindowId() });
 const closeWindow = () => send({ action: 'close', windowId: selectedWindowId() });
 const log = (object) => send({ action: 'log', object: `${object}` });
+const mode = (mode) => send({ action: 'mode', mode });
 
 // Update / Render
 window.processMessageFromSwift = (msg) => {
@@ -143,8 +144,10 @@ const editElement = (element) => {
 
     function cleanup() {
       document.addEventListener('keydown', globalKeydown);
+      mode('O');
     }
 
     input.addEventListener('keydown', onKey);
+    mode('main');
   });
 };

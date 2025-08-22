@@ -10,8 +10,8 @@ public enum Aerospace {
         mode("main")
     }
 
-    public static func mode(_ mode: String) {
-        _ = CommandRunner.run("aerospace mode \(mode)")
+    public static func mode(_ mode: String?) {
+        if let mode = mode { _ = CommandRunner.run("aerospace mode \(mode)") }
     }
 
     public static func listApps() -> [[String: Any]]? {
