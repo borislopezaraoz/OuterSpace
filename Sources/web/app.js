@@ -56,6 +56,7 @@ const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
   KeyH: () => setPinned(true),
+  h: () => setPinned(true),
   AltLeft: () => setPinned(false),
   AltRight: () => setPinned(false),
   j: () => move(1),
