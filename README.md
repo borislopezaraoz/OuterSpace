@@ -1,5 +1,10 @@
 # TODO
 
+- restoring title with `r`
+
+- bug: need to type esc twice for HUD to exit, why?
+  when editing one esc works!?
+
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
   looks unpinned but it is actually pinned
   for example: cmd-space slack enter
@@ -9,8 +14,6 @@
   https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
 
 - better logging? to file? swift standard logging?
-
-- some hint when window title is overriden and some form of restoring title
 
 MRU
 
