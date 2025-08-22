@@ -1,10 +1,10 @@
-// State
+// STATE
 let windows = [];
 let index = 0;
 let pinned = false;
 let windowTitleOverrides = {};
 
-// Messaging to Swift
+// MESSAGING
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
 const show = () => send({ action: 'show', height: getContentHeight() });
@@ -14,7 +14,7 @@ const closeWindow = () => send({ action: 'close', windowId: selectedWindowId() }
 const log = (object) => send({ action: 'log', object: `${object}` });
 const mode = (mode) => send({ action: 'mode', mode });
 
-// Update / Render
+// MESSAGE HANDLING
 window.processMessageFromSwift = (msg) => {
   try {
     if (msg?.action === 'window-list') processWindowListMessage(msg);
@@ -25,6 +25,7 @@ window.processMessageFromSwift = (msg) => {
   }
 };
 
+// WINDOW LIST
 const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
   windows = list;
   index = list.findIndex((w) => w['window-id'] === focus);
@@ -34,11 +35,7 @@ const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
   show();
 };
 
-const renderWindowList = () => {
-  $('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join('');
-};
-
-const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
+const renderWindowList = () => ($('windows').innerHTML = windows.map((w, i) => rowHTML(w, i === index)).join(''));
 
 const rowHTML = (win, selected) => {
   const id = win['window-id'];
@@ -52,9 +49,9 @@ const rowHTML = (win, selected) => {
   `;
 };
 
-// Keyboard navigation
+const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
 
-// TODO avoid repetition
+// KEYBOARD
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
@@ -73,6 +70,18 @@ const keyBindings = {
   KeyW: () => closeWindow(),
 };
 
+const globalKeydown = (e) => {
+  const key = e.altKey ? e.code : e.key;
+  if (keyBindings[key]) {
+    keyBindings[key]();
+    e.preventDefault();
+  }
+};
+
+document.addEventListener('keydown', globalKeydown);
+document.addEventListener('keyup', (e) => !pinned && e.key === 'Alt' && exit());
+
+// WINDOW ACTIONS
 const selectedWindowTitleDiv = () => $('windows').children[index].querySelector('.title');
 
 const renameWindow = () => {
@@ -95,19 +104,7 @@ const resetWindowTitle = () => {
   renderWindowList();
 };
 
-const globalKeydown = (e) => {
-  const key = e.altKey ? e.code : e.key;
-  if (keyBindings[key]) {
-    keyBindings[key]();
-    e.preventDefault();
-  }
-};
-
-// TODO this is ugly, setup all keyboard event listeners in render???
-document.addEventListener('keydown', globalKeydown);
-document.addEventListener('keyup', (e) => !pinned && e.key === 'Alt' && exit());
-
-// Selection / Focus
+// SELECTION
 const move = (delta) => {
   toggleSelected(index, false);
   index = (index + delta + windows.length) % windows.length;
@@ -116,7 +113,7 @@ const move = (delta) => {
   focus();
 };
 
-// Helpers / DOM
+// HELPERS
 const selectedWindowId = () => windows[index]?.['window-id'];
 
 const toggleClass = (el, className, flag) => el?.classList.toggle(className, flag);
@@ -131,7 +128,7 @@ const setPinned = (value) => {
 
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
 
-// Utilities
+// UTILITIES
 const $ = (id) => document.getElementById(id);
 
 const getContentHeight = () => {
@@ -140,7 +137,7 @@ const getContentHeight = () => {
   return win.offsetTop + win.scrollHeight + paddingBottom;
 };
 
-// Inline-edit a DOM element's text, returns a Promise resolving to new text or null
+// EDITING
 const editElement = (element) => {
   return new Promise((resolve) => {
     const text = element.textContent;
