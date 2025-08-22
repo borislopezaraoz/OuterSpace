@@ -1,8 +1,5 @@
 # TODO
 
-- bug: need to type esc twice for HUD to exit, why?
-  when editing one esc works!?
-
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
   looks unpinned but it is actually pinned
   for example: cmd-space slack enter
