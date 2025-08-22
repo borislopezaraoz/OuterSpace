@@ -10,7 +10,7 @@
 
 - better logging? to file? swift standard logging?
 
-- some hint when window is renamed and some form of restoring name
+- some hint when window title is overriden and some form of restoring title
 
 MRU
 

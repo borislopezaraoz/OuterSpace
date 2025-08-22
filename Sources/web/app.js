@@ -39,16 +39,22 @@ const renderWindowList = () => {
 };
 
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
-const title = (win) => windowTitleOverrides[win['window-id']] || win['window-title'] || win['app-name'];
 
-const rowHTML = (win, selected) => `
-  <div class="row ${selected ? 'selected' : ''}">
-    <div class="col app">${icon(win['app-name'])}</div>
-    <div class="col title">${title(win)}</div>
-  </div>
-`;
+const rowHTML = (win, selected) => {
+  const id = win['window-id'];
+  const title = windowTitleOverrides[id] ?? win['window-title'] ?? win['app-name'];
+  const overridden = id in windowTitleOverrides;
+  return `
+    <div class="row ${selected ? 'selected' : ''}">
+      <div class="col app">${icon(win['app-name'])}</div>
+      <div class="col title ${overridden ? 'overridden' : ''}">${title}</div>
+    </div>
+  `;
+};
 
 // Keyboard navigation
+
+// TODO avoid repetition
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
@@ -69,7 +75,10 @@ const renameWindow = () => {
   setPinned(true);
   let selectWindowTitleDiv = $('windows').children[index].children[1];
   editElement(selectWindowTitleDiv).then((text) => {
-    if (text !== null) windowTitleOverrides[selectedWindowId()] = text;
+    if (text !== null) {
+      windowTitleOverrides[selectedWindowId()] = text;
+      renderWindowList();
+    }
   });
 };
 
@@ -133,11 +142,13 @@ const editElement = (element) => {
           cleanup();
           element.textContent = input.value;
           resolve(input.value);
+          e.preventDefault();
           break;
         case 'Escape':
           cleanup();
           element.textContent = initialText;
           resolve(null);
+          e.preventDefault();
           break;
       }
     }

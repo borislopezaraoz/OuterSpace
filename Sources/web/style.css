@@ -93,6 +93,10 @@ body {
   white-space: nowrap;
 }
 
+.col.title.overridden {
+  font-style: italic;
+}
+
 ::-webkit-scrollbar {
   width: 12px;
 }
