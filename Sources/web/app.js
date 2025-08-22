@@ -103,6 +103,7 @@ const globalKeydown = (e) => {
   }
 };
 
+// TODO this is ugly, setup all keyboard event listeners in render???
 document.addEventListener('keydown', globalKeydown);
 document.addEventListener('keyup', (e) => !pinned && e.key === 'Alt' && exit());
 
@@ -141,10 +142,10 @@ const getContentHeight = () => {
 
 // Inline-edit a DOM element's text, returns a Promise resolving to new text or null.
 // Temporarily disables global keybindings
-const editElement = (element) => {
-  return new Promise((resolve) => {
-    const initialText = element.textContent.trim();
-    element.innerHTML = `<input type="text" class="prompt-input" value="${initialText}">`;
+const editElement = (element) =>
+  new Promise((resolve) => {
+    const text = element.textContent;
+    element.innerHTML = `<input type="text" class="prompt-input" value="${text}">`;
     const input = element.querySelector('input');
     input.focus();
     input.select();
@@ -155,7 +156,7 @@ const editElement = (element) => {
         resolve(input.value);
         e.preventDefault();
       } else if (e.key === 'Escape') {
-        element.textContent = initialText;
+        element.textContent = text;
         resolve(null);
         e.preventDefault();
       }
@@ -163,4 +164,3 @@ const editElement = (element) => {
 
     input.addEventListener('keydown', onKey);
   });
-};
