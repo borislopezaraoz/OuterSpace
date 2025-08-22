@@ -6,6 +6,7 @@ public struct AppIconExtractor {
     // MARK: - Public
 
     public static func extractIcons(to outputDir: String) {
+        // TODO receive app list
         guard let apps = Aerospace.listApps() else { return }
         apps.forEach { app in
             if let path = app["app-bundle-path"] as? String,
