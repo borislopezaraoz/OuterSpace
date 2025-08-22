@@ -39,7 +39,7 @@ const renderWindowList = () => ($('windows').innerHTML = windows.map((w, i) => r
 
 const rowHTML = (win, selected) => {
   const id = win['window-id'];
-  const title = windowTitleOverrides[id] ?? win['window-title'] ?? win['app-name'];
+  const title = windowTitleOverrides[id] || win['window-title'] || win['app-name'];
   const overridden = id in windowTitleOverrides;
   return `
     <div class="row ${selected ? 'selected' : ''}">
