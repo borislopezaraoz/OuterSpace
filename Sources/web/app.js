@@ -55,6 +55,7 @@ const rowHTML = (win, selected) => {
 const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
 
 // KEYBOARD
+// TODO fix repetition
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
@@ -119,9 +120,6 @@ const move = (delta) => {
 
 // HELPERS
 const selectedWindowId = () => windows[index]?.['window-id'];
-
-const toggleClass = (el, className, flag) => el?.classList.toggle(className, flag);
-
 const toggleSelected = (i, sel) => toggleClass($('windows')?.children[i], 'selected', sel);
 
 const setPinned = (value) => {
@@ -133,7 +131,6 @@ const setPinned = (value) => {
 const scrollSelectedRowIntoView = () => $('windows').children[index]?.scrollIntoView({ block: 'nearest' });
 
 // UTILITIES
-const $ = (id) => document.getElementById(id);
 
 const getContentHeight = () => {
   const win = $('windows');

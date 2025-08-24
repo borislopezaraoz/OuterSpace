@@ -1,3 +1,7 @@
+const $ = (id) => document.getElementById(id);
+
+const toggleClass = (el, className, flag) => el?.classList.toggle(className, flag);
+
 // EDITING
 const editElement = (element) => {
   return new Promise((resolve) => {
@@ -24,6 +28,7 @@ const editElement = (element) => {
   });
 };
 
+// Most recently used algorihtm
 class MRU {
   ranking = new Map(); // key → rank (higher = newer)
   counter = 0; // increasing counter
