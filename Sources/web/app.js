@@ -20,7 +20,6 @@ window.processMessageFromSwift = (msg) => {
   try {
     if (msg?.action === 'window-list') processWindowListMessage(msg);
     else if (msg?.action === 'focus-changed') {
-      log(`focus change ${msg['focus']}`);
       if (msg['focus']) mru.use(msg['focus']);
     } else throw new SyntaxError(`Unhandled action: ${msg?.action}`);
   } catch (e) {
@@ -31,8 +30,9 @@ window.processMessageFromSwift = (msg) => {
 
 // WINDOW LIST
 const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
-  windows = mru.sort(list);
-  index = list.findIndex((w) => w['window-id'] === focus);
+  windows = mru.sort(list, 'window-id');
+  index = windows.findIndex((w) => w['window-id'] === focus);
+  // index = 0;
   setPinned(pinned);
   $('workspace').textContent = workspace;
   renderWindowList();
