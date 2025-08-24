@@ -27,5 +27,3 @@ leader key + key -> any number of workspaces
 - refactor CSS -> themes
 
 - productionize
-
-- change to mode O in outerspace not in sh

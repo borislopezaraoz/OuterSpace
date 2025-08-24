@@ -29,10 +29,9 @@ window.processMessageFromSwift = (msg) => {
 };
 
 // WINDOW LIST
-const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
+const processWindowListMessage = ({ workspace, list, pinned }) => {
   windows = mru.sort(list, 'window-id');
-  index = windows.findIndex((w) => w['window-id'] === focus);
-  // index = 0;
+  index = 0;
   setPinned(pinned);
   $('workspace').textContent = workspace;
   renderWindowList();
