@@ -10,7 +10,7 @@ struct Utils {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: block)
     }
 
-    static func runAfterDelay(_ action: @escaping () -> Void, delay: TimeInterval = 0.05) {
+    static func runAfterDelay(_ action: @escaping () -> Void, delay: TimeInterval = 0.03) {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: action)
     }
 
