@@ -3,6 +3,7 @@ let windows = [];
 let index = 0;
 let pinned = false;
 let windowTitleOverrides = {};
+const mru = new MRU();
 
 // MESSAGING
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
@@ -18,7 +19,10 @@ const mode = (mode) => send({ action: 'mode', mode });
 window.processMessageFromSwift = (msg) => {
   try {
     if (msg?.action === 'window-list') processWindowListMessage(msg);
-    else throw new SyntaxError(`Unhandled action: ${msg?.action}`);
+    else if (msg?.action === 'focus-changed') {
+      log(`focus change ${msg['focus']}`);
+      if (msg['focus']) mru.use(msg['focus']);
+    } else throw new SyntaxError(`Unhandled action: ${msg?.action}`);
   } catch (e) {
     log(e);
     exit();
@@ -27,7 +31,7 @@ window.processMessageFromSwift = (msg) => {
 
 // WINDOW LIST
 const processWindowListMessage = ({ workspace, list, focus, pinned }) => {
-  windows = list;
+  windows = mru.sort(list);
   index = list.findIndex((w) => w['window-id'] === focus);
   setPinned(pinned);
   $('workspace').textContent = workspace;
