@@ -18,15 +18,22 @@ const mode = (mode) => send({ action: 'mode', mode });
 // MESSAGE HANDLING
 window.processMessageFromSwift = (msg) => {
   try {
-    if (msg?.action === 'window-list') processWindowListMessage(msg);
-    else if (msg?.action === 'focus-changed') {
-      if (msg['focus']) mru.use(msg['focus']);
-    } else throw new SyntaxError(`Unhandled action: ${msg?.action}`);
+    switch (msg?.action) {
+      case 'window-list':
+        processWindowListMessage(msg);
+        break;
+      case 'focus-changed':
+        if (msg.focus) mru.use(msg.focus);
+        break;
+      default:
+        throw new SyntaxError(`Unhandled action: ${msg?.action}`);
+    }
   } catch (e) {
     log(e);
     exit();
   }
 };
+
 
 // WINDOW LIST
 const processWindowListMessage = ({ workspace, list, pinned }) => {
