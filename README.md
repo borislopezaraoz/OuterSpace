@@ -21,3 +21,9 @@ MRU
 
 5 fixed workspaces, good enough?
 leader key + key -> any number of workspaces
+
+
+- make default browser, copy URL to clipboard and open HUD
+- refactor CSS -> themes
+
+- productionize
