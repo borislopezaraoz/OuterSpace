@@ -13,10 +13,7 @@
 
 MRU
 
-- aerospace callback on window focus
-- keep MRU per workspace?
-- when HUD is shown, keep the last focused
-- merge
+- bug: when browsing in HUD do not change MRU
 - back and forth behaviour?
 
 5 fixed workspaces, good enough?
@@ -25,5 +22,7 @@ leader key + key -> any number of workspaces
 
 - make default browser, copy URL to clipboard and open HUD
 - refactor CSS -> themes
+- refactor JS -> modules?
+- refactor JS -> better keyboard events handling
 
 - productionize
