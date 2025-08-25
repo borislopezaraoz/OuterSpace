@@ -52,6 +52,7 @@ final class Main: NSObject, NSApplicationDelegate {
         }
         switch msg["action"] as? String {
             case "focus-changed": if hud.isVisible() { return }
+            default: break
         }
         hud.sendMessageToJS(msg)
     }

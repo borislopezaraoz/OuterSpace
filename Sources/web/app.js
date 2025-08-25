@@ -9,7 +9,10 @@ const mru = new MRU();
 const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
 
 const show = () => send({ action: 'show', height: getContentHeight() });
-const exit = () => send({ action: 'exit' });
+const exit = () => {
+  mru.use(selectedWindowId());
+  send({ action: 'exit' });
+}
 const focus = () => send({ action: 'focus', windowId: selectedWindowId() });
 const closeWindow = () => send({ action: 'close', windowId: selectedWindowId() });
 const log = (object) => send({ action: 'log', object: `${object}` });
