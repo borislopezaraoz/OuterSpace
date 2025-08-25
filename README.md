@@ -12,9 +12,11 @@
 - better logging? to file? swift standard logging?
 
 MRU
-
-- bug: when browsing in HUD do not change MRU
 - back and forth behaviour?
+we need another script: send current workspace window list, in JS mru.sort & focus 2nd if any
+
+manage apps??? how?
+- app shortcuts that respect workspaces?
 
 5 fixed workspaces, good enough?
 leader key + key -> any number of workspaces
