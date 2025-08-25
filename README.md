@@ -19,10 +19,23 @@ MRU
 5 fixed workspaces, good enough?
 leader key + key -> any number of workspaces
 
-
+- rename organize ~/bin scripts
+- hide mode names in Aerospace.swift: mode names hardcoded in JS & HUD -> no good
+- rename Aerospace.swift -> AeroSpace.swift
 - make default browser, copy URL to clipboard and open HUD
 - refactor CSS -> themes
 - refactor JS -> modules?
 - refactor JS -> better keyboard events handling
 
 - productionize
+
+- huge delay after restart, why?
+
+
+
+brew uninstall alt-tab
+brew uninstall spaceman
+brew uninstall rectangle
+karabiner-elements?
+
+demo keycastr

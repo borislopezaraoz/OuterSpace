@@ -50,15 +50,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 
     /// Send message to JS
-    public func sendMessageToJS(_ message: String?) {
-        guard let message else {
-            print("No message to send");
-            return
-        }
-        guard let object = Utils.jsonStringToDictionary(message) else {
-            print("Invalid JSON string: \(message)");
-            return
-        }
+    public func sendMessageToJS(_ object: [String: Any]) {
         webView.callAsyncJavaScript("window.processMessageFromSwift(message)",
             arguments: ["message": object], in: nil, in: .page)
     }

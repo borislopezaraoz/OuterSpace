@@ -35,11 +35,28 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
         // TODO convert incoming message to dict before sending to HUD
-        SocketServer.start(path: Main.socketPath, callback: hud.sendMessageToJS)
+        SocketServer.start(path: Main.socketPath, callback: sendMessageToJS)
         print("OuterSpace is ready!")
     }
 
     // MARK: - Message Handling
+
+    private func sendMessageToJS(_ message: String?) {
+        guard let message else {
+            print("No message to send");
+            return
+        }
+        guard let object = Utils.jsonStringToDictionary(message) else {
+            print("Invalid JSON string: \(message)");
+            return
+        }
+        if hud.isVisible() && object["action"] as? String == "focus-changed" {
+            print("focus-changed")
+            return
+        }
+        hud.sendMessageToJS(object)
+    }
+
     private func processMessageFromJS(_ msg: [String: Any]) {
         guard let action = msg["action"] as? String else {
             print("Missing action in message")
