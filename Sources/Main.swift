@@ -41,35 +41,32 @@ final class Main: NSObject, NSApplicationDelegate {
 
     // MARK: - Message Handling
 
-    private func sendMessageToJS(_ message: String?) {
-        guard let message else {
+    private func sendMessageToJS(_ rawMsg: String?) {
+        guard let rawMsg else {
             print("No message to send");
             return
         }
-        guard let object = Utils.jsonStringToDictionary(message) else {
-            print("Invalid JSON string: \(message)");
+        guard let msg = Utils.jsonStringToDictionary(rawMsg) else {
+            print("Invalid JSON string: \(rawMsg)");
             return
         }
-        if !hud.isVisible() && object["action"] as? String == "focus-changed" {
-            print("focus-changed")
-            return
+        switch msg["action"] as? String {
+            case "focus-changed": if hud.isVisible() { return }
         }
-        hud.sendMessageToJS(object)
+        hud.sendMessageToJS(msg)
     }
 
     private func processMessageFromJS(_ msg: [String: Any]) {
-        guard let action = msg["action"] as? String else {
-            print("Missing action in message")
-            return
-        }
-        switch action {
-        case "show": show(msg["height"] as? Int)
-        case "exit": hud.exit()
-        case "log": print("JS:", msg["object"] ?? "<empty>")
-        case "focus": focus(msg["windowId"] as? Int)
-        case "close": close(msg["windowId"] as? Int)
-        case "mode": Aerospace.mode(msg["mode"] as? String)
-        default: print("Unknown action:", action)
+        // TODO refactor to just send msg to show, focus & exit
+        switch msg["action"] as? String {
+            case "show": show(msg["height"] as? Int)
+            case "exit": hud.exit()
+            case "log": print("JS:", msg["object"] ?? "<empty>")
+            case "focus": focus(msg["windowId"] as? Int)
+            case "close": close(msg["windowId"] as? Int)
+            case "mode": Aerospace.mode(msg["mode"] as? String)
+            case nil: print("Missing action in message")
+            case let unknown?: print("Unknown action:", unknown)
         }
     }
 
