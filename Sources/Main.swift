@@ -50,7 +50,7 @@ final class Main: NSObject, NSApplicationDelegate {
             print("Invalid JSON string: \(message)");
             return
         }
-        if hud.isVisible() && object["action"] as? String == "focus-changed" {
+        if !hud.isVisible() && object["action"] as? String == "focus-changed" {
             print("focus-changed")
             return
         }
