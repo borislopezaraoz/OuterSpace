@@ -77,6 +77,7 @@ const keyBindings = {
   k: () => move(-1),
   Escape: () => exit(),
   ' ': () => exit(),
+  Enter: () => exit(),
   KeyN: () => renameWindow(),
   n: () => renameWindow(),
   KeyR: () => resetWindowTitle(),
