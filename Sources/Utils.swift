@@ -6,10 +6,6 @@ struct Utils {
         DispatchQueue.global(qos: qos).async(execute: block)
     }
 
-    static func runWithDelay(_ delay: TimeInterval = 0.05, _ block: @escaping () -> Void) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: block)
-    }
-
     static func runAfterDelay(_ action: @escaping () -> Void, delay: TimeInterval = 0.04) {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: action)
     }
