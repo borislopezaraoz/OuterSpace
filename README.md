@@ -1,5 +1,15 @@
 # TODO
 
+- bug: ∆
+  - do not use aerospace focus, instead show preview of windows (like alt-tab?)
+  - delay: very short works or not??? depends on keyboard??? test!
+- recalculate size from screen always when showing
+- clamp window size width?
+- move hud with M key, rotate center/4 corners (with margins)
+  - in case HUD is getting in the way
+- feature: rename workspaces
+
+- feature escape should focus the window that was previously focused
 - feature: persist window title overrides
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
   looks unpinned but it is actually pinned
@@ -11,9 +21,17 @@
 
 - better logging? to file? swift standard logging?
 
+
+bug: we should still send focused window id in list-windows
+sometimes gets out of sync, race condition between workspace change & focus change
+
 MRU
 - back and forth behaviour?
 we need another script: send current workspace window list, in JS mru.sort & focus 2nd if any
+
+keep full history: navigate with alt H/L
+too confusing?
+
 
 manage apps??? how?
 - app shortcuts that respect workspaces?
@@ -31,8 +49,9 @@ leader key + key -> any number of workspaces
 
 - productionize
 
-- huge delay after restart, why?
-
+- huge delay after restart, why? ah it is loading icons
+  - /tmp is removed on restart, move outerspace folder to a more permanent location
+  - load on background?
 
 
 brew uninstall alt-tab
