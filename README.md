@@ -1,5 +1,14 @@
 # TODO
 
+workspaces:
+- dynamic, lead key + user defined key
+- HUD list of workspaces + one key
+- alt-f switch to workspace
+  - create workspace, define name and key, shows name in menu bar
+- shift-alt-f move window to workspace
+- on new window select workspace
+- when HUD/windows H/L cycle workspaces
+
 - bug: ∆
   - do not use aerospace focus, instead show preview of windows (like alt-tab?)
   - delay: very short works or not??? depends on keyboard??? test!
@@ -29,11 +38,12 @@ MRU
 - back and forth behaviour?
 we need another script: send current workspace window list, in JS mru.sort & focus 2nd if any
 
-keep full history: navigate with alt H/L
-too confusing?
+keep full history: navigate with alt H/L, too confusing?
+better: H/L to cycle through workspaces
 
 
 manage apps??? how?
+- meta key
 - app shortcuts that respect workspaces?
 
 5 fixed workspaces, good enough?
