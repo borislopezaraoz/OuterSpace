@@ -1,4 +1,31 @@
+new project
+my own quicksilver
+browse file system
+find | fzf loop GUI
+object action (predicate)
+ex. file open sublime
+
 # TODO
+
+- better logging? to file? swift standard logging?
+crashing! what happened?
+
+- show list of workspaces to the left (MRU order?)
+
+aerospace list-windows --monitor focused --json --format "%{workspace} %{workspace-is-focused} %{app-bundle-id} %{app-name} %{window-id} %{window-title}"
+
+JK up/down select window HL right/left move between selecting windows or
+workspaces similar to browsing a file system in a GUI, going up and down
+levels (Finder View/As Columns)
+
+DO ALL THIS WITHOUT EXIT/SHOW AGAIN OUTERSPACE
+there is flicker, focus issues & AeroSpace mode gets stuck in O
+we should stay in OuterSpace -> more stable (HUD on screen and controlling keyboard events)
+
+- create new workspace with name
+- rename workspace
+- reorder or just MRU?
+- how to reorganize windows without complicating UI -> tricky, drag & drop?
 
 workspaces:
 - dynamic, lead key + user defined key
@@ -18,6 +45,8 @@ workspaces:
   - in case HUD is getting in the way
 - feature: rename workspaces
 
+- cmd-v doesn't work when renaming window
+
 - feature escape should focus the window that was previously focused
 - feature: persist window title overrides
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
@@ -27,8 +56,6 @@ workspaces:
 - bug: when new app found for first time icon doesn't show the first time
   fix: better app icon refresh, aerospace callback
   https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
-
-- better logging? to file? swift standard logging?
 
 
 bug: we should still send focused window id in list-windows
@@ -62,7 +89,6 @@ leader key + key -> any number of workspaces
 - huge delay after restart, why? ah it is loading icons
   - /tmp is removed on restart, move outerspace folder to a more permanent location
   - load on background?
-
 
 brew uninstall alt-tab
 brew uninstall spaceman
