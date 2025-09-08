@@ -9,34 +9,30 @@ const state = {
 };
 
 // BUILD UI
-function buildUI(windows) {
+const buildUI = windows => {
   const workspaces = new Set();
-  let focused = null;
-
+  let focusedWsRow = null;
   windows.forEach(win => {
     windowList.appendChild(makeWindowRow(win));
-    workspaces.add(win.workspace);
-    if (win["workspace-is-focused"]) focused = win.workspace;
+    if (!workspaces.has(win.workspace)) {
+      workspaces.add(win.workspace);
+      const isFocused = win["workspace-is-focused"];
+      const wsRow = makeWorkspaceRow(win.workspace, isFocused);
+      workspaceList.appendChild(wsRow);
+      if (isFocused) focusedWsRow = wsRow;
+    }
   });
-
-  workspaces.forEach(ws => workspaceList.appendChild(makeWorkspaceRow(ws, ws === focused)));
-
-  const wsRow = workspaceList.querySelector(`.workspace[data-workspace="${focused}"]`) || workspaceList.firstChild;
-  activateWorkspace(wsRow);
-  state.activeList = windowList;
-  const firstWin = windowList.querySelector(`.window[data-workspace="${wsRow.dataset.workspace}"]`);
-  if (firstWin) setCursor(firstWin, windowList);
-}
+  activateWorkspace(focusedWsRow ?? workspaceList.firstChild);
+};
 
 // ELEMENT CREATORS
-function makeWorkspaceRow(ws, focused) {
-  const row = createEl("div", "row workspace", ws);
+const makeWorkspaceRow = (ws, focused) => {
+  const row = createEl("div", `row workspace ${focused? 'selected':''}`, ws);
   row.dataset.workspace = ws;
-  if (focused) row.classList.add("selected");
   return row;
-}
+};
 
-function makeWindowRow(win) {
+const makeWindowRow = win => {
   const row = createEl("div", "row window");
   row.dataset.workspace = win.workspace;
   row.dataset.id = win["window-id"];
@@ -45,50 +41,47 @@ function makeWindowRow(win) {
     createEl("div", "col title", win["window-title"])
   );
   return row;
-}
+};
 
-function createEl(tag, cls, text) {
+const createEl = (tag, cls, text) => {
   const el = document.createElement(tag);
   el.className = cls;
   if (text) el.textContent = text;
   return el;
-}
+};
 
-function toggleClass(el, cls, flag) { el?.classList.toggle(cls, flag); }
+const toggleClass = (el, cls, flag) => el?.classList.toggle(cls, flag);
 
 // CURSOR HANDLING
-function setCursor(row, list) {
+const setCursor = (row, list) => {
   if (!row) return;
   const key = list === workspaceList ? "workspaceCursor" : "windowCursor";
   toggleClass(state[key], "selected", false);
   state[key] = row;
   toggleClass(state[key], "selected", true);
   row.scrollIntoView({ block: "nearest" });
-}
+};
 
-function getCursor(list) {
-  return list === workspaceList ? state.workspaceCursor : state.windowCursor;
-}
+const getCursor = list => list === workspaceList ? state.workspaceCursor : state.windowCursor;
 
 // WORKSPACE ACTIVATION
-function activateWorkspace(wsRow) {
+const activateWorkspace = wsRow => {
   setCursor(wsRow, workspaceList);
   filterWindows(wsRow.dataset.workspace);
   const firstWin = windowList.querySelector(`.window[data-workspace="${wsRow.dataset.workspace}"]`);
   if (firstWin) setCursor(firstWin, windowList);
-}
+};
 
 // FILTER WINDOWS
-function filterWindows(workspace) {
+const filterWindows = workspace =>
   Array.from(windowList.children).forEach(row => row.hidden = row.dataset.workspace !== workspace);
-}
 
 // NAVIGATION UTILS
-function moveIndex(current, length, dir) {
+const moveIndex = (current, length, dir) => {
   if (dir === "ArrowUp") return (current - 1 + length) % length;
   if (dir === "ArrowDown") return (current + 1) % length;
   return current;
-}
+};
 
 // KEYBOARD HANDLING
 document.body.addEventListener("keydown", e => {
