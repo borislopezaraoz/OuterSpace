@@ -80,50 +80,53 @@ class MultiLevelNav {
   }
 }
 
-// --- Example Usage ---
-const levels = [
-  // Level 0: Class
-  {
-    items:[
-      {name:"Mammals", focused:true},
-      {name:"Birds"},
-      {name:"Reptiles"}
-    ],
-    containerEl:$("workspaces"),
-    makeRow: cls => createRow("class", cls.name),
-    isInitiallySelected: cls => cls.focused,
-    idAttr:"name"
-  },
-  // Level 1: Order
-  {
-    items:[
-      {name:"Carnivora", parent:"Mammals"},
-      {name:"Primates", parent:"Mammals"},
-      {name:"Passeriformes", parent:"Birds"},
-      {name:"Falconiformes", parent:"Birds"},
-      {name:"Squamata", parent:"Reptiles"}
-    ],
-    containerEl:$("windows"),
-    makeRow: ord => createRow("order", ord.name, ord.parent),
-    idAttr:"name",
-    parentAttr:"parent"
-  },
-  // Level 2: Species
-  {
-    items:[
-      {name:"Lion", parent:"Carnivora"},
-      {name:"Tiger", parent:"Carnivora"},
-      {name:"Human", parent:"Primates"},
-      {name:"Crow", parent:"Passeriformes"},
-      {name:"Eagle", parent:"Falconiformes"},
-      {name:"Lizard", parent:"Squamata"},
-      {name:"Snake", parent:"Squamata"}
-    ],
-    containerEl:$("tabs"),
-    makeRow: sp => createRow("species", sp.name, sp.parent),
-    idAttr:"name",
-    parentAttr:"parent"
-  }
-];
 
-new MultiLevelNav(levels);
+
+
+
+
+
+
+
+
+
+const prepareLevels = input => {
+  const workspaceSet = new Set();
+  const workspaceItems = [];
+  const windowItems = [];
+
+  input.forEach(win => {
+    // add workspace if we haven't seen it
+    if (!workspaceSet.has(win.workspace)) {
+      workspaceSet.add(win.workspace);
+      workspaceItems.push({
+        name: win.workspace,
+        focused: win["workspace-is-focused"]
+      });
+    }
+
+    // add window
+    windowItems.push({
+      name: win["window-title"],  // unique row id
+      workspace: win.workspace,   // parent link
+      appName: win["app-name"]
+    });
+  });
+
+  return [
+    {
+      items: workspaceItems,
+      containerEl: $("workspaces"),
+      makeRow: ws => createRow("workspace", ws.name),
+      isInitiallySelected: ws => ws.focused,
+      idAttr: "name"
+    },
+    {
+      items: windowItems,
+      containerEl: $("windows"),
+      makeRow: win => createRow("window", win.name, win.workspace),
+      parentAttr: "workspace",
+      idAttr: "name"
+    }
+  ];
+};
