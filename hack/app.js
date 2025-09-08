@@ -76,41 +76,48 @@ const activateWorkspace = wsRow => {
 const filterWindows = workspace =>
   Array.from(windowList.children).forEach(row => row.hidden = row.dataset.workspace !== workspace);
 
-// NAVIGATION UTILS
-const moveIndex = (current, length, dir) => {
-  if (dir === "ArrowUp") return (current - 1 + length) % length;
-  if (dir === "ArrowDown") return (current + 1) % length;
-  return current;
+// KEYBOARD HANDLING
+const keyMap = {
+  ArrowUp: "up",
+  ArrowDown: "down",
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  h: "left",
+  j: "down",
+  k: "up",
+  l: "right"
 };
 
-// KEYBOARD HANDLING
-document.body.addEventListener("keydown", e => {
-  if (!e.key.startsWith("Arrow")) return;
+const navigation = {
+  up: list => moveCursor(list, -1),
+  down: list => moveCursor(list, +1),
+  left: () => switchList(windowList, workspaceList),
+  right: () => switchList(workspaceList, windowList)
+};
 
-  const list = state.activeList;
+const moveCursor = (list, delta) => {
   const rows = Array.from(list.children).filter(r => !r.hidden);
-  let idx = rows.indexOf(getCursor(list));
+  const cursor = getCursor(list);
+  const idx = rows.indexOf(cursor);
+  const next = rows[(idx + delta + rows.length) % rows.length];
+  setCursor(next, list);
+  if (list === workspaceList) activateWorkspace(next);
+};
 
-  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-    idx = moveIndex(idx, rows.length, e.key);
-    setCursor(rows[idx], list);
-    if (list === workspaceList) activateWorkspace(rows[idx]);
-    e.preventDefault();
-    return;
-  }
-
-  if (e.key === "ArrowLeft" && list === windowList) {
-    state.activeList = workspaceList;
-    setCursor(state.workspaceCursor, workspaceList);
-    e.preventDefault();
-    return;
-  }
-
-  if (e.key === "ArrowRight" && list === workspaceList) {
-    state.activeList = windowList;
-    const firstWin = windowList.querySelector(`.window[data-workspace="${getCursor(workspaceList).dataset.workspace}"]`);
+const switchList = (from, to) => {
+  state.activeList = to;
+  if (to === windowList) {
+    const wsRow = getCursor(workspaceList);
+    const firstWin = windowList.querySelector(`.window[data-workspace="${wsRow.dataset.workspace}"]`);
     if (firstWin) setCursor(firstWin, windowList);
-    e.preventDefault();
-    return;
+  } else {
+    setCursor(getCursor(workspaceList), workspaceList);
   }
+};
+
+document.body.addEventListener("keydown", e => {
+  const action = keyMap[e.key];
+  if (!action) return;
+  navigation[action]?.(state.activeList);
+  e.preventDefault();
 });
