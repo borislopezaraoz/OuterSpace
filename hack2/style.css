@@ -1,0 +1,6 @@
+body { margin:0; background:#000; color:#0f0; font-family:monospace; font-size:16px; }
+#hud { display:flex; gap:10px; padding:10px; }
+div { flex:1; overflow:auto; }
+.row { padding:4px 8px; cursor:default; }
+.row.selected { background: rgba(0,255,0,0.3); }
+.active { outline: 2px solid rgba(0,255,0,0.7); } /* indicates the active level */
