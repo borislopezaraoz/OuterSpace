@@ -34,7 +34,6 @@ final class Main: NSObject, NSApplicationDelegate {
     // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
-        // TODO convert incoming message to dict before sending to HUD
         SocketServer.start(path: Main.socketPath, callback: sendMessageToJS)
         print("OuterSpace is ready!")
     }
@@ -50,6 +49,7 @@ final class Main: NSObject, NSApplicationDelegate {
             print("Invalid JSON string: \(rawMsg)");
             return
         }
+        // we ignore focus changes while HUD is visible
         switch msg["action"] as? String {
             case "focus-changed": if hud.isVisible() { return }
             default: break
@@ -58,7 +58,6 @@ final class Main: NSObject, NSApplicationDelegate {
     }
 
     private func processMessageFromJS(_ msg: [String: Any]) {
-        // TODO refactor to just send msg to show, focus & exit
         switch msg["action"] as? String {
             case "show": show(msg["height"] as? Int)
             case "exit": hud.exit()
