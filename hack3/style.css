@@ -1,4 +1,11 @@
-/* BASE LAYOUT */
+body {
+  background: var(--tn-bg);
+  font-family: var(--tn-font, "Share Tech Mono", monospace);
+  color: var(--tn-text);
+  margin: 0;
+}
+
+/* COLUMNS */
 .tn-columns {
   display: flex;
 }
@@ -19,7 +26,7 @@
   flex-direction: column;
 }
 
-/* ITEM */
+/* ITEMS */
 .tn-item {
   display: block;
   padding: 4px 10px;

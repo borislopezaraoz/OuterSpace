@@ -1,6 +1,6 @@
-/* MATRIX / TERMINAL DARK */
+/* TERMINAL DARK */
 .theme-matrix {
-  --tn-bg: #000;
+  --tn-bg: radial-gradient(circle at center, #000 0%, #010a01 100%);
   --tn-text: #0f0;
   --tn-text-shadow: 0 0 4px rgba(0,255,70,0.8), 0 0 8px rgba(0,255,70,0.5);
   --tn-font: "Share Tech Mono", monospace;
@@ -12,12 +12,11 @@
   --tn-cursor-border: #0f0;
   --tn-cursor-text: #fff;
   --tn-cursor-shadow: 0 0 6px #0f0, 0 0 12px #0f0, 0 0 24px #0f0;
-  background: radial-gradient(circle at center, #000 0%, #010a01 100%);
 }
 
 /* THEME: TERMINAL LIGHT */
 .theme-terminal-light {
-  --tn-bg: #fff;
+  --tn-bg: #fdfdfd;
   --tn-text: #222;
   --tn-text-shadow: none;
   --tn-font: "Share Tech Mono", monospace;
@@ -29,5 +28,36 @@
   --tn-cursor-border: #000;
   --tn-cursor-text: #000;
   --tn-cursor-shadow: none;
-  background: #fdfdfd;
+}
+
+/* THEME: MONOKAI DARK */
+.theme-monokai-dark {
+  --tn-bg: #272822;
+  --tn-text: #f8f8f2;
+  --tn-text-shadow: 0 0 2px rgba(248,248,242,0.5);
+  --tn-font: "Fira Code", monospace;
+  --tn-border: rgba(248,248,242,0.2);
+  --tn-shadow: rgba(0,0,0,0.3);
+  --tn-selected-text: #f8f8f2;
+  --tn-selected-bg: rgba(102,217,239,0.2);
+  --tn-cursor-bg: rgba(102,217,239,0.2);
+  --tn-cursor-border: #66d9ef;
+  --tn-cursor-text: #f8f8f2;
+  --tn-cursor-shadow: 0 0 4px #66d9ef, 0 0 8px #66d9ef;
+}
+
+/* THEME: MONOKAI LIGHT */
+.theme-monokai-light {
+  --tn-bg: #f9f8f5;
+  --tn-text: #272822;
+  --tn-text-shadow: none;
+  --tn-font: "Fira Code", monospace;
+  --tn-border: rgba(0,0,0,0.1);
+  --tn-shadow: rgba(0,0,0,0.05);
+  --tn-selected-text: #272822;
+  --tn-selected-bg: rgba(253,185,105,0.2);
+  --tn-cursor-bg: rgba(253,185,105,0.2);
+  --tn-cursor-border: #fdb969;
+  --tn-cursor-text: #272822;
+  --tn-cursor-shadow: none;
 }

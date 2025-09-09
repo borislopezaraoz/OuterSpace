@@ -14,3 +14,22 @@ document.addEventListener('keydown', e => {
   const action = keyMap[e.key];
   if (action) action();
 });
+
+
+// theme names without prefix
+const themes = [
+  "matrix",
+  "terminal-light",
+  "monokai-dark",
+  "monokai-light"
+];
+
+let currentTheme = 0;
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "T" || e.key === "t") {
+    document.body.classList.remove(`theme-${themes[currentTheme]}`);
+    currentTheme = (currentTheme + 1) % themes.length;
+    document.body.classList.add(`theme-${themes[currentTheme]}`);
+  }
+});
