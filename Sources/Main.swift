@@ -3,10 +3,11 @@ import Cocoa
 @main
 final class Main: NSObject, NSApplicationDelegate {
 
-    private static let outerSpacePath = "/tmp/OuterSpace"
+    // TODO extract as config?
+    private static let outerSpacePath = "/Users/borisl/OuterSpace"
     private static let webPath = "\(outerSpacePath)/web"
-    private static let htmlPath = "\(webPath)/index.html"
-    private static let iconsPath = "\(webPath)/img"
+    private static let htmlPath = "\(webPath)/legacy/index.html"
+    private static let iconsPath = "\(webPath)/legacy/img"
     private static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
     private static let outerSpaceScript = "OuterSpace"
 
