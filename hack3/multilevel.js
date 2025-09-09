@@ -83,31 +83,40 @@ class MultiLevelNav {
     this.container.appendChild(wrapper);
   }
 
-  moveCursor(dx = 0, dy = 0) {
-    // vertical move
-    if (dx !== 0) {
-      const nodes = this._getNodesAtLevel(this.activeLevel);
-      const len = nodes.length;
-      const current = this.path[this.activeLevel] ?? 0;
-      const newIndex = Math.max(0, Math.min(len - 1, current + dx));
-      this.path[this.activeLevel] = newIndex;
-    }
+moveCursor(dx = 0, dy = 0) {
+  // vertical move (up/down) with wrapping
+  if (dx !== 0) {
+    const nodes = this._getNodesAtLevel(this.activeLevel);
+    const len = nodes.length;
+    if (len === 0) return;
 
-    // horizontal move
-    if (dy !== 0) {
-      if (dy > 0) {
-        const currentNode = this.getSelectedNode(this.activeLevel);
-        if (currentNode && Array.isArray(currentNode.items) && currentNode.items.length) {
-          this.activeLevel++;
-          if (this.path.length <= this.activeLevel) this.path.push(0);
-        }
-      } else {
-        if (this.activeLevel > 0) this.activeLevel--;
-      }
-    }
+    let current = this.path[this.activeLevel] ?? 0;
+    let newIndex = current + dx;
 
-    this.render();
+    // wrap logic
+    if (newIndex >= len) newIndex = 0;
+    if (newIndex < 0) newIndex = len - 1;
+
+    this.path[this.activeLevel] = newIndex;
   }
+
+  // horizontal move (left/right)
+  if (dy !== 0) {
+    if (dy > 0) {
+      // move right (deeper)
+      const currentNode = this.getSelectedNode(this.activeLevel);
+      if (currentNode && Array.isArray(currentNode.items) && currentNode.items.length) {
+        this.activeLevel++;
+        if (this.path.length <= this.activeLevel) this.path.push(0);
+      }
+    } else {
+      // move left (shallower)
+      if (this.activeLevel > 0) this.activeLevel--;
+    }
+  }
+
+  this.render();
+}
 
   getSelectedNode(level = this.activeLevel) {
     let nodes = this.tree;
