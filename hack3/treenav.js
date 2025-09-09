@@ -1,20 +1,34 @@
-class MultiLevelNav {
+// TreeNav: interactive multi-level tree navigation with column rendering
+class TreeNav {
+
+  // constructor
   constructor(tree, container, options = {}) {
-    this.root = { items: Array.isArray(tree) ? tree : [], __selectedIndex: 0 };
+    if (!Array.isArray(tree)) throw new Error('tree must be an array');
+    if (!container) throw new Error('Container not found');
+
+    this.root = { items: tree, __selectedIndex: 0 };
     this.container = container;
-    if (!this.container) throw new Error(`Container not found`);
-    this.render = options.render || (item => item.name || '');
+    this.render = options.render || (item => '<empty>');
     this.columnWidths = options.columnWidths || [];
     this.activeLevel = 0;
+
     this.renderAll();
   }
 
-  moveUp() { this._moveVertical(-1); }
-  moveDown() { this._moveVertical(1); }
-  moveLeft() {
-    if (this.activeLevel > 0) { this.activeLevel--; this.renderAll(); }
+  // NAVIGATION
+  // move to previous sibling
+  previous() { this._moveSibling(-1); }
+  // move to next sibling
+  next() { this._moveSibling(1); }
+  // move up to parent node
+  parent() {
+    if (this.activeLevel > 0) {
+      this.activeLevel--;
+      this.renderAll();
+    }
   }
-  moveRight() {
+  // move into currently selected child
+  into() {
     const node = this.getSelectedNode(this.activeLevel);
     if (node?.items?.length) {
       this.activeLevel++;
@@ -23,17 +37,20 @@ class MultiLevelNav {
     }
   }
 
+  // SELECTION
+  // returns the node selected at given level
   getSelectedNode(level = this.activeLevel) {
     let node = this.root;
-    for (let d = 0; d <= level; d++) {
+    for (let d = 0; d <= level && node; d++) {
       const idx = node.__selectedIndex ?? 0;
       node = node.items[idx];
-      if (!node) return null;
     }
-    return node;
+    return node || null;
   }
 
-  _moveVertical(delta) {
+  // PRIVATE NAVIGATION
+  // move selection along siblings
+  _moveSibling(delta) {
     const nodes = this._getNodesAtLevel(this.activeLevel);
     if (!nodes?.length) return;
 
@@ -45,6 +62,7 @@ class MultiLevelNav {
     this.renderAll();
   }
 
+  // get nodes at a given level
   _getNodesAtLevel(level) {
     let node = this.root;
     for (let d = 0; d < level; d++) {
@@ -55,6 +73,7 @@ class MultiLevelNav {
     return node.items || [];
   }
 
+  // get parent node at given level
   _getParentAtLevel(level) {
     let node = this.root;
     for (let d = 0; d < level; d++) {
@@ -65,13 +84,16 @@ class MultiLevelNav {
     return node;
   }
 
+  // RENDERING
+  // rebuild all columns
   renderAll() {
     this.container.innerHTML = '';
-    const wrapper = this._create('div', 'mln-columns');
+    const wrapper = this._create('div', 'tn-columns');
     this._buildColumns().forEach((nodes, depth) => wrapper.appendChild(this._renderColumn(nodes, depth)));
     this.container.appendChild(wrapper);
   }
 
+  // build array of columns from tree
   _buildColumns() {
     const columns = [];
     let node = this.root;
@@ -83,21 +105,24 @@ class MultiLevelNav {
     return columns;
   }
 
+  // render one column
   _renderColumn(nodes, depth) {
-    const col = this._create('div', 'mln-column');
+    const col = this._create('div', 'tn-column');
     if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
-    const list = this._create('ul', 'mln-list');
+
+    const list = this._create('ul', 'tn-list');
     nodes.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
     col.appendChild(list);
     return col;
   }
 
+  // render one item
   _renderItem(node, depth, idx) {
     const li = this._create('li');
     li.dataset.level = depth;
     li.dataset.index = idx;
 
-    const itemEl = this._create('div', 'mln-item');
+    const itemEl = this._create('div', 'tn-item');
     itemEl.innerHTML = this.render(node);
 
     const parent = depth === 0 ? this.root : this._getParentAtLevel(depth);
@@ -110,6 +135,7 @@ class MultiLevelNav {
     return li;
   }
 
+  // helper to create element
   _create(tag, className = '') {
     const el = document.createElement(tag);
     if (className) el.className = className;

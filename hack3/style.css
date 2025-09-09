@@ -1,23 +1,62 @@
-body {
-  background: radial-gradient(circle at center, #000 0%, #010a01 100%);
-  color: #0f0;
-  font-family: "Share Tech Mono", monospace;
+/* ================================
+   THEME VARIABLES
+   ================================ */
+:root {
+  /* Base colors */
+  --bg-color: #000;
+  --bg-gradient: radial-gradient(circle at center, #000 0%, #010a01 100%);
+  --text-color: #0f0;
+  --highlight-text: #7fff7f;
+  --cursor-text: #fff;
+
+  /* Borders & effects */
+  --border-color: rgba(0, 255, 0, 0.3);
+  --shadow-color: rgba(0, 255, 0, 0.2);
+  --glow-weak: rgba(0, 255, 70, 0.5);
+  --glow-strong: rgba(0, 255, 70, 0.8);
+
+  /* Gradients */
+  --path-bg: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
+  --cursor-bg: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
+
+  /* Layout */
+  --row-height: 24px;
+  --row-padding: 4px 10px;
+  --row-margin: 2px 0;
+
+  /* Cursor highlight */
+  --cursor-border: 6px solid #0f0;
+
+  /* Fonts */
+  --font-family: "Share Tech Mono", monospace;
+  --letter-spacing: 1px;
 }
 
-/* COLUMNS */
-.mln-columns {
+/* ================================
+   BASE
+   ================================ */
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  font-family: var(--font-family);
+}
+
+/* ================================
+   LAYOUT
+   ================================ */
+.tn-columns {
   display: flex;
 }
 
-.mln-column {
+.tn-column {
   display: flex;
   flex-direction: column;
-  border-left: 4px solid rgba(0,255,0,0.3);
-  box-shadow: -2px 0 6px rgba(0,255,0,0.2);
-  overflow: hidden; /* prevent overflow if content too long */
+  border-left: 4px solid var(--border-color);
+  box-shadow: -2px 0 6px var(--shadow-color);
+  overflow: hidden; /* truncate overflow */
 }
 
-.mln-list {
+.tn-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -25,33 +64,35 @@ body {
   flex-direction: column;
 }
 
-/* ITEMS */
-.mln-item {
+/* ================================
+   ITEMS
+   ================================ */
+.tn-item {
   display: block;
-  padding: 4px 10px;
-  margin: 2px 0;
-  color: #0f0;
+  padding: var(--row-padding);
+  margin: var(--row-margin);
+  color: var(--text-color);
   white-space: nowrap;
-  overflow: hidden;        /* truncate long text */
-  text-overflow: ellipsis; /* show ... for overflow */
-  height: 24px;            /* fixed row height */
-  line-height: 24px;       /* vertical center */
-  letter-spacing: 1px;
-  text-shadow: 0 0 4px rgba(0,255,70,0.8), 0 0 8px rgba(0,255,70,0.5);
-  transition: none;        /* no animations for speed */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: var(--row-height);
+  line-height: var(--row-height);
+  letter-spacing: var(--letter-spacing);
+  text-shadow: 0 0 4px var(--glow-strong), 0 0 8px var(--glow-weak);
+  transition: none; /* keep snappy */
 }
 
 /* PATH HIGHLIGHT */
-.mln-item.selected {
-  color: #7fff7f;
-  background: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
+.tn-item.selected {
+  color: var(--highlight-text);
+  background: var(--path-bg);
 }
 
 /* CURSOR HIGHLIGHT */
-.mln-item.cursor {
-  background: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
-  border-left: 6px solid #0f0;
-  color: #fff;
-  text-shadow: 0 0 6px #0f0, 0 0 12px #0f0, 0 0 24px #0f0;
+.tn-item.cursor {
+  background: var(--cursor-bg);
+  border-left: var(--cursor-border);
+  color: var(--cursor-text);
+  text-shadow: 0 0 6px var(--text-color), 0 0 12px var(--text-color), 0 0 24px var(--text-color);
   font-weight: bold;
 }

@@ -27,7 +27,7 @@ const renderItem = item =>
   '<empty>';
 
 // Usage
-const nav = new MultiLevelNav(buildWindowsTree(data), document.getElementById('multilevel'), {
+const nav = new TreeNav(buildWindowsTree(data), document.getElementById('multilevel'), {
   render: renderItem,
   columnWidths: [10, 30],
 });
