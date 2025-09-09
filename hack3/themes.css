@@ -1,0 +1,33 @@
+/* MATRIX / TERMINAL DARK */
+.theme-matrix {
+  --tn-bg: #000;
+  --tn-text: #0f0;
+  --tn-text-shadow: 0 0 4px rgba(0,255,70,0.8), 0 0 8px rgba(0,255,70,0.5);
+  --tn-font: "Share Tech Mono", monospace;
+  --tn-border: rgba(0,255,0,0.3);
+  --tn-shadow: rgba(0,255,0,0.2);
+  --tn-selected-text: #7fff7f;
+  --tn-selected-bg: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
+  --tn-cursor-bg: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
+  --tn-cursor-border: #0f0;
+  --tn-cursor-text: #fff;
+  --tn-cursor-shadow: 0 0 6px #0f0, 0 0 12px #0f0, 0 0 24px #0f0;
+  background: radial-gradient(circle at center, #000 0%, #010a01 100%);
+}
+
+/* THEME: TERMINAL LIGHT */
+.theme-terminal-light {
+  --tn-bg: #fff;
+  --tn-text: #222;
+  --tn-text-shadow: none;
+  --tn-font: "Share Tech Mono", monospace;
+  --tn-border: rgba(0,0,0,0.2);
+  --tn-shadow: rgba(0,0,0,0.1);
+  --tn-selected-text: #000;
+  --tn-selected-bg: rgba(0,0,0,0.05);
+  --tn-cursor-bg: rgba(0,0,0,0.1);
+  --tn-cursor-border: #000;
+  --tn-cursor-text: #000;
+  --tn-cursor-shadow: none;
+  background: #fdfdfd;
+}
