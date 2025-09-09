@@ -2,20 +2,17 @@ body {
   background: radial-gradient(circle at center, #000 0%, #010a01 100%);
   color: #0f0;
   font-family: "Share Tech Mono", monospace;
-  margin: 20px;
 }
 
 /* COLUMNS */
 .mln-columns {
   display: flex;
-  gap: 2rem;
 }
 
 .mln-column {
   display: flex;
   flex-direction: column;
   border-left: 2px solid rgba(0,255,0,0.3);
-  padding-left: 1rem;
   box-shadow: -2px 0 6px rgba(0,255,0,0.2);
   overflow: hidden; /* prevent overflow if content too long */
 }
@@ -47,14 +44,13 @@ body {
 /* PATH HIGHLIGHT */
 .mln-item.selected {
   color: #7fff7f;
-  text-shadow: 0 0 6px rgba(120,255,120,1), 0 0 12px rgba(100,255,100,0.7);
-  font-weight: bold;
+  background: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
 }
 
 /* CURSOR HIGHLIGHT */
 .mln-item.cursor {
   background: linear-gradient(90deg, rgba(0,255,0,0.2), rgba(0,255,0,0.4));
-  border-left: 3px solid #0f0;
+  border-left: 6px solid #0f0;
   color: #fff;
   text-shadow: 0 0 6px #0f0, 0 0 12px #0f0, 0 0 24px #0f0;
   font-weight: bold;
