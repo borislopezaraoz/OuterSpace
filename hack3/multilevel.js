@@ -1,14 +1,14 @@
 class MultiLevelNav {
   /**
    * @param {Array} tree - array of items
-   * @param {string} containerId - HTML element id
+   * @param {Element} container - HTML element to put content in
    * @param {Object} options
    *        options.render: function(item) => string (HTML)
    *        options.columnWidths: array of numbers (percentages)
    */
-  constructor(tree, containerId, options = {}) {
+  constructor(tree, container, options = {}) {
     this.tree = Array.isArray(tree) ? tree : [];
-    this.container = document.getElementById(containerId);
+    this.container = container;
     if (!this.container) throw new Error(`Container "${containerId}" not found`);
 
     this.path = [0];       // selected index per level
