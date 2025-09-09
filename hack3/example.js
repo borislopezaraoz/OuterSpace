@@ -18,7 +18,7 @@ const windowsTree = [
 
 const nav = new MultiLevelNav(windowsTree, 'multilevel', {
   render: item => `<span>${item.name}</span>`,
-  columnWidths: [10, 90] // fixed widths in %
+  columnWidths: [30, 35, 35] // fixed widths in %
 });
 
 // KEYBOARD HANDLING
