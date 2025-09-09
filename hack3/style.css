@@ -34,6 +34,10 @@ body {
   margin: 2px 0;
   color: #0f0;
   white-space: nowrap;
+  overflow: hidden;        /* truncate long text */
+  text-overflow: ellipsis; /* add ... */
+  height: 24px;            /* fixed row height */
+  line-height: 24px;       /* vertical center */
   letter-spacing: 1px;
   text-shadow: 0 0 4px rgba(0,255,70,0.8), 0 0 8px rgba(0,255,70,0.5);
 }

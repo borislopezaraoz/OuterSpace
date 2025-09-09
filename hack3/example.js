@@ -1,11 +1,24 @@
 const windowsTree = [
-  { name: 'Editor', items: [{ name: 'File1.js' }, { name: 'File2.js' }] },
-  { name: 'Browser', items: [{ name: 'Tab1' }, { name: 'Tab2' }] },
-  { name: 'Terminal', items: [{ name: 'bash' }, { name: 'zsh' }] }
+  { name: 'Editor', items: [
+      { name: 'File1.js' }, 
+      { name: 'A very long filename that should be truncated.js' }
+    ] 
+  },
+  { name: 'Browser', items: [
+      { name: 'Tab1' }, 
+      { name: 'A very long tab title that will be truncated in the view' }
+    ] 
+  },
+  { name: 'Terminal', items: [
+      { name: 'bash' }, 
+      { name: 'A very very long terminal session name that needs truncation' }
+    ] 
+  }
 ];
 
 const nav = new MultiLevelNav(windowsTree, 'multilevel', {
-  render: item => `<span>${item.name}</span>` // simple HTML string
+  render: item => `<span>${item.name}</span>`,
+  columnWidths: [10, 90] // fixed widths in %
 });
 
 // KEYBOARD HANDLING

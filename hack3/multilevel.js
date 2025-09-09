@@ -4,6 +4,7 @@ class MultiLevelNav {
    * @param {string} containerId - HTML element id
    * @param {Object} options
    *        options.render: function(item) => string (HTML)
+   *        options.columnWidths: array of numbers (percentages)
    */
   constructor(tree, containerId, options = {}) {
     this.tree = Array.isArray(tree) ? tree : [];
@@ -13,6 +14,7 @@ class MultiLevelNav {
     this.path = [0];       // selected index per level
     this.activeLevel = 0;  // focused column
     this.render = options.render || (item => item.name || '');
+    this.columnWidths = options.columnWidths || [];
 
     this.renderAll();
   }
@@ -75,6 +77,10 @@ class MultiLevelNav {
 
   _renderColumn(nodes, depth) {
     const col = this._create('div', 'mln-column');
+
+    // fixed width if specified
+    if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
+
     const list = this._create('ul', 'mln-list');
     nodes.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
     col.appendChild(list);
@@ -89,8 +95,10 @@ class MultiLevelNav {
     const itemEl = this._create('div', 'mln-item');
     itemEl.innerHTML = this.render(node);
 
-    if (this.path[depth] === idx) itemEl.classList.add('selected');       // path highlight
-    if (this.activeLevel === depth && this.path[depth] === idx) itemEl.classList.add('cursor'); // cursor highlight
+    // path highlight
+    if (this.path[depth] === idx) itemEl.classList.add('selected');
+    // cursor highlight
+    if (this.activeLevel === depth && this.path[depth] === idx) itemEl.classList.add('cursor');
 
     li.appendChild(itemEl);
     return li;
