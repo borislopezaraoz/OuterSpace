@@ -1,76 +1,106 @@
+// ===============================
+// UTILITY FUNCTIONS
+// ===============================
 const $ = id => document.getElementById(id);
 const toggleClass = (el, cls, flag) => el?.classList.toggle(cls, flag);
-const createEl = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; if(text) el.textContent=text; return el; };
-const createRow = (cls, text, parent) => { const r = createEl("div","row "+cls,text); if(parent) r.dataset.parent=parent; return r; };
+const createEl = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  el.className = cls;
+  if (text) el.textContent = text;
+  return el;
+};
+const createRow = (cls, text, parent) => {
+  const r = createEl("div", "row " + cls, text);
+  if (parent) r.dataset.parent = parent;
+  return r;
+};
+const createElementFromHTML = html => {
+  const template = document.createElement("template");
+  template.innerHTML = html.trim();
+  return template.content.firstChild;
+};
+const createWindowRow = win => createElementFromHTML(`
+  <div class="row">
+    <div class="col app">${win.appName}</div>
+    <div class="col title">${win.title}</div>
+  </div>
+`);
 
-// --- Multi-level Navigator Abstraction ---
+
+// ===============================
+// MULTI-LEVEL NAVIGATION CLASS
+// ===============================
 class MultiLevelNav {
+  /**
+   * @param {Array} levels - array of { id, items, container, makeRow, parent? }
+   */
   constructor(levels) {
     this.levels = levels;
-    this.state = { activeLevel: 0, cursors: Array(levels.length).fill(null) };
-    this.init();
+
+    // STATE: active level + selected index per level
+    this.state = {
+      activeLevel: 0,
+      cursors: Array(levels.length).fill(0)
+    };
+
+    this.render(); // initial render
+
+    // keyboard handling
     document.body.addEventListener("keydown", e => this.handleKey(e));
   }
 
-  init() {
-    this.levels.forEach((lvl, i) => {
-      lvl.items.forEach(item => {
-        const row = lvl.makeRow(item);
-        row.dataset.id = item.id;
-        if (lvl.parent) row.dataset.parent = item[lvl.parent];
-        if (lvl.isInitiallySelected?.(item)) this.state.cursors[i] = row;
-        lvl.container.appendChild(row);
-      });
-      if (!this.state.cursors[i])
-        this.state.cursors[i] = lvl.container.firstChild;
-    });
-    // mark active level container
-    this.levels[this.state.activeLevel].container.classList.add("active");
-    this.levels.forEach((_,i) => this.updateLevel(i));
-  }
-
-  updateLevel(levelIdx) {
-    const lvl = this.levels[levelIdx];
-    const cursor = this.state.cursors[levelIdx];
-    Array.from(lvl.container.children).forEach(
-      row => toggleClass(row,"selected",row === cursor));
-    if (levelIdx + 1 < this.levels.length){
-      const next = this.levels[levelIdx + 1];
-      Array.from(next.container.children).forEach(r => {
-        r.hidden = next.parent ? r.dataset.parent !== cursor.dataset.id : false;
-      });
-      const firstVisible = next.container.querySelector(":not([hidden])");
-      if (firstVisible) this.state.cursors[levelIdx + 1] = firstVisible;
-      this.updateLevel(levelIdx + 1);
-    }
-  }
-
+  // ===============================
+  // STATE TRANSFORMATIONS
+  // ===============================
   moveCursor(delta) {
     const lvl = this.levels[this.state.activeLevel];
-    const rows = Array.from(lvl.container.children).filter(r => !r.hidden);
-    const cur = this.state.cursors[this.state.activeLevel];
-    const idx = rows.indexOf(cur);
-    const next = rows[(idx + delta + rows.length) % rows.length];
-    this.state.cursors[this.state.activeLevel]=next;
-    this.updateLevel(this.state.activeLevel);
-    next.scrollIntoView({block:"nearest"});
+    const visible = this.getVisibleItems(this.state.activeLevel);
+    let idx = this.state.cursors[this.state.activeLevel];
+    idx = (idx + delta + visible.length) % visible.length;
+    this.state.cursors[this.state.activeLevel] = idx;
+    this.render();
   }
 
   switchLevel(delta) {
-    const nextLevel = this.state.activeLevel + delta;
+    let nextLevel = this.state.activeLevel + delta;
     if (nextLevel < 0 || nextLevel >= this.levels.length) return;
-    this.levels[this.state.activeLevel].container.classList.remove("active");
     this.state.activeLevel = nextLevel;
-    const curLvlEl = this.levels[nextLevel].container;
-    curLvlEl.classList.add("active");
-    const cur = this.state.cursors[nextLevel];
-    if (cur) {
-      cur.scrollIntoView({block:"nearest"});
-      this.updateLevel(nextLevel);
-    }
+    this.render();
   }
 
-  handleKey(e){
+  getVisibleItems(levelIdx) {
+    const lvl = this.levels[levelIdx];
+    if (!lvl.parent) return lvl.items;
+    // filter by selected parent
+    const parentLevel = levelIdx - 1;
+    const parentIdx = this.state.cursors[parentLevel];
+    const parentId = this.levels[parentLevel].items[parentIdx].id;
+    return lvl.items.filter(item => item[lvl.parent] === parentId);
+  }
+
+  // ===============================
+  // RENDERING
+  // ===============================
+  render() {
+    this.levels.forEach((lvl, i) => {
+      const container = lvl.container;
+      container.innerHTML = "";
+
+      const visible = this.getVisibleItems(i);
+      visible.forEach((item, idx) => {
+        const row = lvl.makeRow(item);
+        row.dataset.id = item.id;
+        if (i === this.state.activeLevel) row.classList.add("active");
+        if (idx === this.state.cursors[i]) row.classList.add("selected");
+        container.appendChild(row);
+      });
+    });
+  }
+
+  // ===============================
+  // KEY HANDLING
+  // ===============================
+  handleKey(e) {
     const keyMap = {
       ArrowUp: "up",
       ArrowDown: "down",
@@ -81,33 +111,52 @@ class MultiLevelNav {
       k: "up",
       l: "right"
     };
+
+    const handlers = {
+      up: () => this.moveCursor(-1),
+      down: () => this.moveCursor(+1),
+      left: () => this.switchLevel(-1),
+      right: () => this.switchLevel(+1)
+    };
+
     const action = keyMap[e.key];
-    if (!action) return;
-    if (action === "down")  this.moveCursor(+1);
-    if (action === "up")    this.moveCursor(-1);
-    if (action === "left")  this.switchLevel(-1);
-    if (action === "right") this.switchLevel(+1);
-    e.preventDefault();
+    if (action && handlers[action]) {
+      handlers[action]();
+      e.preventDefault();
+    }
+  }
+
+  // ===============================
+  // PUBLIC API
+  // ===============================
+  getSelection() {
+    const levelIdx = this.state.activeLevel;
+    const idx = this.state.cursors[levelIdx];
+    const visible = this.getVisibleItems(levelIdx);
+    return { levelIndex: levelIdx, itemId: visible[idx]?.id ?? null };
+  }
+
+  select(levelIdx, itemId) {
+    const visible = this.getVisibleItems(levelIdx);
+    const idx = visible.findIndex(item => item.id === itemId);
+    if (idx >= 0) {
+      this.state.cursors[levelIdx] = idx;
+      this.state.activeLevel = levelIdx;
+      this.render();
+    }
   }
 }
 
 
-
-
-
-
-
-
-
-
-
+// ===============================
+// EXAMPLE USAGE
+// ===============================
 const prepareLevels = input => {
   const workspaceSet = new Set();
   const workspaceItems = [];
   const windowItems = [];
 
   input.forEach(win => {
-    // add workspace if we haven't seen it
     if (!workspaceSet.has(win.workspace)) {
       workspaceSet.add(win.workspace);
       workspaceItems.push({
@@ -116,8 +165,6 @@ const prepareLevels = input => {
         focused: win["workspace-is-focused"]
       });
     }
-
-    // add window
     windowItems.push({
       id: win["window-id"],
       title: win["window-title"],
@@ -141,19 +188,3 @@ const prepareLevels = input => {
     }
   ];
 };
-
-
-const createWindowRow = (win) => {
-  return createElementFromHTML(`
-    <div class="row">
-      <div class="col app">${win.appName}</div>
-      <div class="col title">${win.title}</div>
-    </div>
-  `);
-};
-
-const createElementFromHTML = (html) => {
-  const template = document.createElement("template");
-  template.innerHTML = html.trim();
-  return template.content.firstChild;
-}
