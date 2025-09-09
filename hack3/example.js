@@ -23,11 +23,13 @@ const buildWindowsTree = data => {
 
 const renderItem = item =>
   item.kind === 'workspace' ? item.name :
-  item.kind === 'window'    ? `<img src="img/${encodeURIComponent(item.appName)}.png" class="app-icon"> ${item.title}` :
+  item.kind === 'window'    ? renderWindow(item) :
   '<empty>';
+
+const renderWindow = win => `<img src="img/${encodeURIComponent(win.appName)}.png"> ${win.title}`
 
 // Usage
 const nav = new TreeNav(buildWindowsTree(data), document.getElementById('multilevel'), {
   render: renderItem,
-  columnWidths: [10, 30],
+  columnWidths: [10, 20],
 });
