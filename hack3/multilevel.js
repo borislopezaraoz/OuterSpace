@@ -1,29 +1,16 @@
 class MultiLevelNav {
-  /**
-   * @param {Array} tree - array of items
-   * @param {Element} container - HTML element to put content in
-   * @param {Object} options
-   *        options.render: function(item) => string (HTML)
-   *        options.columnWidths: array of numbers (percentages)
-   */
   constructor(tree, container, options = {}) {
-    this.tree = Array.isArray(tree) ? tree : [];
+    this.root = { items: Array.isArray(tree) ? tree : [], __selectedIndex: 0 };
     this.container = container;
-    if (!this.container) throw new Error(`Container "${containerId}" not found`);
-
-    this.path = [0];       // selected index per level
-    this.activeLevel = 0;  // focused column
+    if (!this.container) throw new Error(`Container not found`);
     this.render = options.render || (item => item.name || '');
     this.columnWidths = options.columnWidths || [];
-
+    this.activeLevel = 0;
     this.renderAll();
   }
 
-  // NAVIGATION: vertical
-  moveUp()   { this._moveVertical(-1); }
+  moveUp() { this._moveVertical(-1); }
   moveDown() { this._moveVertical(1); }
-
-  // NAVIGATION: horizontal
   moveLeft() {
     if (this.activeLevel > 0) { this.activeLevel--; this.renderAll(); }
   }
@@ -31,56 +18,74 @@ class MultiLevelNav {
     const node = this.getSelectedNode(this.activeLevel);
     if (node?.items?.length) {
       this.activeLevel++;
-      if (this.path.length <= this.activeLevel) this.path.push(0);
+      if (node.__selectedIndex === undefined) node.__selectedIndex = 0;
       this.renderAll();
     }
   }
 
-  // PUBLIC HELPER: get selected node at given level
   getSelectedNode(level = this.activeLevel) {
-    let nodes = this.tree, selected = null;
+    let node = this.root;
     for (let d = 0; d <= level; d++) {
-      const idx = this.path[d];
-      selected = nodes[idx];
-      if (!selected) return null;
-      nodes = selected.items || [];
+      const idx = node.__selectedIndex ?? 0;
+      node = node.items[idx];
+      if (!node) return null;
     }
-    return selected;
+    return node;
   }
 
-  //     RENDERING
+  _moveVertical(delta) {
+    const nodes = this._getNodesAtLevel(this.activeLevel);
+    if (!nodes?.length) return;
+
+    const parent = this._getParentAtLevel(this.activeLevel);
+    let idx = parent.__selectedIndex ?? 0;
+    idx = (idx + delta + nodes.length) % nodes.length;
+    parent.__selectedIndex = idx;
+
+    this.renderAll();
+  }
+
+  _getNodesAtLevel(level) {
+    let node = this.root;
+    for (let d = 0; d < level; d++) {
+      const idx = node.__selectedIndex ?? 0;
+      node = node.items[idx];
+      if (!node) return [];
+    }
+    return node.items || [];
+  }
+
+  _getParentAtLevel(level) {
+    let node = this.root;
+    for (let d = 0; d < level; d++) {
+      const idx = node.__selectedIndex ?? 0;
+      node = node.items[idx];
+      if (!node) return { items: [] };
+    }
+    return node;
+  }
+
   renderAll() {
     this.container.innerHTML = '';
     const wrapper = this._create('div', 'mln-columns');
-
     this._buildColumns().forEach((nodes, depth) => wrapper.appendChild(this._renderColumn(nodes, depth)));
     this.container.appendChild(wrapper);
   }
 
   _buildColumns() {
     const columns = [];
-    let nodes = this.tree, depth = 0;
-
-    while (nodes?.length) {
-      columns.push(nodes);
-      const idx = this.path[depth] ?? 0;
-      const selected = nodes[idx];
-      if (selected?.items?.length) {
-        nodes = selected.items;
-        depth++;
-        if (this.path.length <= depth) this.path.push(0);
-      } else break;
+    let node = this.root;
+    while (node?.items?.length) {
+      columns.push(node.items);
+      const idx = node.__selectedIndex ?? 0;
+      node = node.items[idx];
     }
-
     return columns;
   }
 
   _renderColumn(nodes, depth) {
     const col = this._create('div', 'mln-column');
-
-    // fixed width if specified
     if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
-
     const list = this._create('ul', 'mln-list');
     nodes.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
     col.appendChild(list);
@@ -95,34 +100,16 @@ class MultiLevelNav {
     const itemEl = this._create('div', 'mln-item');
     itemEl.innerHTML = this.render(node);
 
-    // path highlight
-    if (this.path[depth] === idx) itemEl.classList.add('selected');
-    // cursor highlight
-    if (this.activeLevel === depth && this.path[depth] === idx) itemEl.classList.add('cursor');
+    const parent = depth === 0 ? this.root : this._getParentAtLevel(depth);
+    const selectedIdx = parent.__selectedIndex ?? 0;
+
+    if (idx === selectedIdx) itemEl.classList.add('selected');
+    if (this.activeLevel === depth && idx === selectedIdx) itemEl.classList.add('cursor');
 
     li.appendChild(itemEl);
     return li;
   }
 
-  // PRIVATE: vertical movement with wrapping
-  _moveVertical(delta) {
-    const nodes = this._getNodesAtLevel(this.activeLevel);
-    if (!nodes.length) return;
-
-    let idx = this.path[this.activeLevel] ?? 0;
-    idx = (idx + delta + nodes.length) % nodes.length; // wrap
-    this.path[this.activeLevel] = idx;
-    this.renderAll();
-  }
-
-  // PRIVATE: get nodes at a specific level
-  _getNodesAtLevel(level) {
-    let nodes = this.tree;
-    for (let d = 0; d < level; d++) nodes = nodes[this.path[d]]?.items || [];
-    return nodes || [];
-  }
-
-  // PRIVATE: helper to create element with optional class
   _create(tag, className = '') {
     const el = document.createElement(tag);
     if (className) el.className = className;
