@@ -1,3 +1,8 @@
+.app-icon {
+  width: 18px;
+  height: 18px;
+}
+
 body {
   background: var(--tn-bg);
   font-family: var(--tn-font, "Share Tech Mono", monospace);

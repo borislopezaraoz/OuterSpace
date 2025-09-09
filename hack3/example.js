@@ -23,7 +23,7 @@ const buildWindowsTree = data => {
 
 const renderItem = item =>
   item.kind === 'workspace' ? item.name :
-  item.kind === 'window'    ? item.title :
+  item.kind === 'window'    ? `<img src="img/${encodeURIComponent(item.appName)}.png" class="app-icon"> ${item.title}` :
   '<empty>';
 
 // Usage
