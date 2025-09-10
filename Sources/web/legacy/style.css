@@ -13,7 +13,7 @@
   --font-size: clamp(var(--font-size-min), 2vw, var(--font-size-max));
 
   /* Radius */
-  --radius-large: 32px;
+  --radius-large: 32px; /* sync with cornerRadius in HUD.swift */
   --radius-medium: 8px;
   --radius-small: 4px;
 
