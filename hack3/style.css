@@ -16,7 +16,6 @@ body {
   display: flex;
   flex-direction: column;
   border-left: 0.25em solid var(--tn-border);
-  box-shadow: -0.125em 0 0.5em var(--tn-shadow);
   overflow: hidden;
 }
 
@@ -43,7 +42,6 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: var(--tn-text-shadow);
 }
 
 /* PATH HIGHLIGHT */
@@ -56,7 +54,6 @@ body {
 .tn-item.cursor {
   background: var(--tn-cursor-bg);
   color: var(--tn-cursor-text);
-  text-shadow: var(--tn-cursor-shadow);
   font-weight: bold;
 }
 
