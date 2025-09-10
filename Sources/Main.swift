@@ -27,7 +27,7 @@ final class Main: NSObject, NSApplicationDelegate {
             exit(1)
         }
 
-        AppIconExtractor.extractIcons(to: iconsPath)
+        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: iconsPath)
 
         let app = NSApplication.shared
         let delegate = Main()
@@ -77,7 +77,7 @@ final class Main: NSObject, NSApplicationDelegate {
     // MARK: - Action Handlers
     private func show(_ height: Int?) {
         Utils.runInBackground {
-            AppIconExtractor.extractIcons(to: Main.iconsPath)
+            AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: Main.iconsPath)
         }
         hud.show(height)
     }

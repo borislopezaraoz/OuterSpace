@@ -15,9 +15,9 @@ public enum Aerospace {
         _ = CommandRunner.run("aerospace mode \(mode)")
     }
 
-    public static func listApps() -> [[String: Any]]? {
+    public static func listApps() -> [[String: Any]] {
         let cmd = "aerospace list-apps --format '%{app-name} %{app-bundle-path}' --json"
-        return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray)
+        return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray) ?? []
     }
 
     public static func close(windowId: Int) {
