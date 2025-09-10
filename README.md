@@ -7,8 +7,23 @@ ex. file open sublime
 
 # TODO
 
+some apps should float, not belong to any workspace, quick access
+ex. spotify, slack, trello
+float/unfloat apps (windows?) with a key
+floating windows are on top and have shortcuts: 1234567890 or qwertyuiop
+an app marked as floating -> all windows from that app go to the floating tree
+a window marked as floating -> only that window goes to floating tree
+
+tree nav: more levels? mental map?
+work: task1, task2
+personal: project1, project2
+drag & drop to reorganize quickly
+create & move workspaces quickly
+
 - better logging? to file? swift standard logging?
 crashing! what happened?
+
+make OuterSpace a macos service (?), keep alive, autorestart on crash
 
 - show list of workspaces to the left (MRU order?)
 
