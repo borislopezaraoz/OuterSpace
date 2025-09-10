@@ -31,7 +31,10 @@ body {
 
 /* ITEMS */
 .tn-item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2em;
   padding: 0.25em 0.5em;
   margin: 0.125em 0;
   color: var(--tn-text);
@@ -57,7 +60,9 @@ body {
   font-weight: bold;
 }
 
+/* IMAGES */
 .tn-item img {
-  height: 1em;
-  width: 1em;
+  height: 2em;
+  width: 2em;
+  object-fit: contain;
 }
