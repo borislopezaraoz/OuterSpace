@@ -21,12 +21,12 @@ struct Utils {
 
     /// Copies all files from a source directory URL to a destination path on disk.
     /// Existing files at the destination with the same name are overwritten.
-    static func copyContents(from srcURL: URL, to dstPath: String) throws {
+    static func copyContents(from srcURL: URL, to dstURL: URL) throws {
         let fm = FileManager.default
-        try ensureFolder(dstPath)
+        try ensureFolder(dstURL.path)
         let contents = try fm.contentsOfDirectory(at: srcURL, includingPropertiesForKeys: nil)
         for file in contents {
-            let dst = URL(fileURLWithPath: dstPath).appendingPathComponent(file.lastPathComponent)
+            let dst = dstURL.appendingPathComponent(file.lastPathComponent)
             if fm.fileExists(atPath: dst.path) {
                 try fm.removeItem(at: dst)
             }
@@ -51,7 +51,7 @@ struct Utils {
             )
         }
 
-        try copyContents(from: srcURL, to: dstURL.path)
+        try copyContents(from: srcURL, to: dstURL)
     }
 
     /// Ensures a folder exists at the given path, creating it if necessary.

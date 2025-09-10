@@ -8,8 +8,10 @@ final class Main: NSObject, NSApplicationDelegate {
     // PATHS
     private static let outerSpacePath = home.appendingPathComponent("OuterSpace")
     private static let webPath = outerSpacePath.appendingPathComponent("web")
+
     private static let htmlPath = webPath.appendingPathComponent("legacy/index.html")
     private static let iconsPath = webPath.appendingPathComponent("legacy/img")
+
     private static let socketPath = outerSpacePath.appendingPathComponent("OuterSpace.sock")
 
     private static let outerSpaceScript = "OuterSpace"
