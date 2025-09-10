@@ -21,7 +21,8 @@ const themes = [
   "matrix",
   "terminal-light",
   "monokai-dark",
-  "monokai-light"
+  "monokai-light",
+  "dracula"
 ];
 
 let currentTheme = 0;
