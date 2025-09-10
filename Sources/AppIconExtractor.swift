@@ -5,7 +5,7 @@ public struct AppIconExtractor {
 
     // MARK: - Public
 
-    public static func extractIcons(to outputDir: String) {
+    public static func extractIcons(to outputDir: URL) {
         // TODO receive app list
         guard let apps = Aerospace.listApps() else { return }
         apps.forEach { app in
@@ -20,8 +20,8 @@ public struct AppIconExtractor {
 
     // MARK: - Private
 
-    private static func extractIcon(appPath: String, appName: String, outputDir: String) {
-        let outputURL = makeOutputURL(for: appName, in: outputDir)
+    private static func extractIcon(appPath: String, appName: String, outputDir: URL) {
+        let outputURL = makeOutputURL(for: appName, in: outputDir.path)
 
         if !FileManager.default.fileExists(atPath: appPath) {
             fail(appPath, "path does not exist"); return
@@ -38,7 +38,7 @@ public struct AppIconExtractor {
         do {
             try pngData.write(to: outputURL)
         } catch {
-            fail(appPath, "failed to save PNG: \(error.localizedDescription)")
+            fail(appPath, "failed to save icon \(outputURL): \(error.localizedDescription)")
         }
     }
 
@@ -49,7 +49,7 @@ public struct AppIconExtractor {
 
     private static func loadBitmap(for path: String) -> NSBitmapImageRep? {
         let icon = NSWorkspace.shared.icon(forFile: path)
-        let size = NSSize(width: 512, height: 512)
+        let size = NSSize(width: 64, height: 64)
         icon.size = size
 
         guard let rep = NSBitmapImageRep(

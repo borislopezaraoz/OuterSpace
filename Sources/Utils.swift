@@ -34,14 +34,24 @@ struct Utils {
         }
     }
 
-    /// Copies a folder from the app bundle to a destination path on disk.
+    /// Deletes any existing folder at the destination and copies a folder from the app bundle to that destination.
     /// Throws if the folder does not exist in the bundle or if copying fails.
-    static func copyBundleFolder(named folderName: String, to dstPath: String) throws {
-        try ensureFolder(dstPath)
-        guard let srcURL = Bundle.main.resourceURL?.appendingPathComponent(folderName) else {
-            throw NSError(domain: "FileUtils", code: 1, userInfo: [NSLocalizedDescriptionKey: "Bundle folder '\(folderName)' not found"])
+    static func recreateBundleFolder(named folderName: String, to dstURL: URL) throws {
+        if FileManager.default.fileExists(atPath: dstURL.path) {
+            try FileManager.default.removeItem(at: dstURL)
         }
-        try copyContents(from: srcURL, to: dstPath)
+
+        try ensureFolder(dstURL.path)
+
+        guard let srcURL = Bundle.main.resourceURL?.appendingPathComponent(folderName) else {
+            throw NSError(
+                domain: "FileUtils",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "Bundle folder '\(folderName)' not found"]
+            )
+        }
+
+        try copyContents(from: srcURL, to: dstURL.path)
     }
 
     /// Ensures a folder exists at the given path, creating it if necessary.

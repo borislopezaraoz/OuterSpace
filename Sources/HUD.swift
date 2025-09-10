@@ -13,10 +13,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     // MARK: - Public API
 
-    public init(html: String, callback: @escaping ([String: Any]) -> Void) {
+    public init(html: URL, callback: @escaping ([String: Any]) -> Void) {
         self.processMessageFromJS = callback
         self.panel = Self.createPanel()
-        self.webView = Self.createWebView(html: html, attachedTo: panel)
+        self.webView = Self.createWebView(html: html.path, attachedTo: panel)
         super.init()
         panel.delegate = self
         webView.configuration.userContentController.add(self, name: "OuterSpace")

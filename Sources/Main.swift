@@ -3,12 +3,15 @@ import Cocoa
 @main
 final class Main: NSObject, NSApplicationDelegate {
 
-    // TODO extract as config?
-    private static let outerSpacePath = "/Users/borisl/OuterSpace"
-    private static let webPath = "\(outerSpacePath)/web"
-    private static let htmlPath = "\(webPath)/legacy/index.html"
-    private static let iconsPath = "\(webPath)/legacy/img"
-    private static let socketPath = "\(outerSpacePath)/OuterSpace.sock"
+    private static let home = FileManager.default.homeDirectoryForCurrentUser
+
+    // PATHS
+    private static let outerSpacePath = home.appendingPathComponent("OuterSpace")
+    private static let webPath = outerSpacePath.appendingPathComponent("web")
+    private static let htmlPath = webPath.appendingPathComponent("legacy/index.html")
+    private static let iconsPath = webPath.appendingPathComponent("legacy/img")
+    private static let socketPath = outerSpacePath.appendingPathComponent("OuterSpace.sock")
+
     private static let outerSpaceScript = "OuterSpace"
 
     private var hud: HUD!
@@ -16,16 +19,16 @@ final class Main: NSObject, NSApplicationDelegate {
     // MARK: - Entry Point
     static func main() {
         print("OuterSpace starting...")
-        
+
         do {
-            try Utils.copyBundleFolder(named: "web", to: webPath)
-            try Utils.ensureFolder(iconsPath)
+            try Utils.recreateBundleFolder(named: "web", to: webPath)
         } catch {
-            print("OuterSpace failed to start: \(error)")
+            print("OuterSpace failed setting up web files: \(error)")
             exit(1)
         }
+
         AppIconExtractor.extractIcons(to: iconsPath)
-        
+
         let app = NSApplication.shared
         let delegate = Main()
         app.delegate = delegate
@@ -35,7 +38,7 @@ final class Main: NSObject, NSApplicationDelegate {
     // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         hud = HUD(html: Main.htmlPath, callback: processMessageFromJS)
-        SocketServer.start(path: Main.socketPath, callback: sendMessageToJS)
+        SocketServer.start(path: Main.socketPath.path, callback: sendMessageToJS)
         print("OuterSpace is ready!")
     }
 
