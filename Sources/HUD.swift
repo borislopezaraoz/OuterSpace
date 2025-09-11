@@ -19,7 +19,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         self.webView = Self.createWebView(html: html.path, attachedTo: panel)
         super.init()
         panel.delegate = self
-        webView.configuration.userContentController.add(self, name: "OuterSpace")
+        webView.configuration.userContentController.add(self, name: "sendMessageToSwift")
     }
 
     /// Show the HUD panel with optional height adjustment

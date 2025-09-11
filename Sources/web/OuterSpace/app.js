@@ -6,7 +6,7 @@ let windowTitleOverrides = {};
 const mru = new MRU();
 
 // MESSAGING
-const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
+const send = (message) => window.webkit?.messageHandlers?.sendMessageToSwift?.postMessage(message);
 
 const show = () => send({ action: 'show', height: getContentHeight() });
 const exit = () => {

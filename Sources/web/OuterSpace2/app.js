@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 
 // SEND MESSAGES
-const send = (message) => window.webkit?.messageHandlers?.OuterSpace?.postMessage(message);
+const send = (message) => window.webkit?.messageHandlers?.sendMessageToSwift?.postMessage(message);
 const show = () => send({ action: 'show' });
 const log = (object) => send({ action: 'log', object: `${object}` });
 
