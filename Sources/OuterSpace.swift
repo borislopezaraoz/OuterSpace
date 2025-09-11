@@ -3,23 +3,22 @@ import Cocoa
 public class OuterSpace {
 
     private let name: String
+    private let htmlPath: URL
     private let iconsPath: URL
+
     private var hud: HUD!
 
-    init(outerSpacePath: URL, name: String) {
+    public init(_ rootPath: URL, _ name: String) {
         self.name = name
+        let webPath = rootPath.appendingPathComponent(name)
+        self.htmlPath = webPath.appendingPathComponent("app.html")
+        self.iconsPath = webPath.appendingPathComponent("img")
+    }
 
-        let webPath = outerSpacePath.appendingPathComponent("web")
-        let htmlPath = webPath.appendingPathComponent("\(name)/index.html")
-        self.iconsPath = webPath.appendingPathComponent("\(name)/img")
-        let socketPath = outerSpacePath.appendingPathComponent("\(name).sock")
-
-        // Initial setup
-        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: iconsPath)
-
-        // Start HUD + socket
-        hud = HUD(html: htmlPath, callback: processMessageFromJS)
-        SocketServer.start(path: socketPath.path, callback: sendMessageToJS)
+    public func start() {
+        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
+        self.hud = HUD(html: htmlPath, callback: processMessageFromJS)
+        SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToJS)
     }
 
     // MARK: - Message Handling
@@ -32,6 +31,7 @@ public class OuterSpace {
             print("Invalid JSON string: \(rawMsg)")
             return
         }
+
         // Ignore focus while HUD is visible
         switch msg["action"] as? String {
             case "focus-changed": if hud.isVisible() { return }
@@ -55,9 +55,7 @@ public class OuterSpace {
 
     // MARK: - Action Handlers
     private func show(_ height: Int?) {
-        Utils.runInBackground {
-            AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
-        }
+        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
         hud.show(height)
     }
 
@@ -77,7 +75,6 @@ public class OuterSpace {
     private func withHUDProtection(_ action: () -> Void, then: @escaping () -> Void) {
         hud.preventExit()
         action()
-        // doesn’t work without delay
         Utils.runAfterDelay(then)
     }
 }
