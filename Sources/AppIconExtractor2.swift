@@ -3,66 +3,69 @@ import AppKit
 
 public struct AppIconExtractor2 {
 
-    // MARK: - Queues & Cache
+    // MARK: - Cache
     private static var extractedApps = Set<String>()
     private static let cacheQueue = DispatchQueue(label: "OuterSpace.iconCacheQueue")
+
+    // MARK: - Extraction Queue
     private static let extractionQueue = DispatchQueue(label: "OuterSpace.iconQueue",
                                                        qos: .userInitiated,
                                                        attributes: .concurrent)
+
+    // MARK: - Background scheduler
     private static var scheduledTimer: DispatchSourceTimer?
 
     // MARK: - Public API
 
-    /// Extract icons for a list of apps (blocking, returns when all done)
-    /// - Parameters:
-    ///   - appListProvider: A closure returning an array of dictionaries containing `app-name` and `app-bundle-path`
-    ///   - iconsOutputDir: Folder where extracted PNG icons will be saved
-    public static func extractIconsSync(appListProvider: () -> [[String: Any]], to iconsOutputDir: URL) {
-        let apps = appListProvider()
-        let group = DispatchGroup()
-        for app in apps.compactMap(appInfo) {
-            group.enter()
-            extractionQueue.async {
-                extract(app.name, app.path, iconsOutputDir)
-                group.leave()
-            }
-        }
-
-        group.wait()
+    /// Extract icons in parallel, blocks until all done
+    public static func extractIconsSync(appListProvider: () -> [[String: Any]], to outputDir: URL) {
+        performExtraction(appListProvider: appListProvider, to: outputDir)
     }
 
-    /// Schedule periodic icon extraction every `interval` seconds in background (non-blocking)
-    /// - Parameters:
-    ///   - appListProvider: A closure returning an array of dictionaries containing `app-name` and `app-bundle-path`
-    ///   - iconsOutputDir: Folder where extracted PNG icons will be saved
-    ///   - interval: Time interval in seconds between extractions (default 5.0)
+    /// Schedule periodic extraction every `interval` seconds, runs in background
     public static func scheduleExtraction(appListProvider: @escaping () -> [[String: Any]],
-                                          to iconsOutputDir: URL,
-                                          interval: TimeInterval = 5.0) {
-        scheduledTimer?.cancel() // Cancel previous timer if any
+                                          to outputDir: URL,
+                                          interval: TimeInterval = 1.0) {
+        scheduledTimer?.cancel()
 
         let timer = DispatchSource.makeTimerSource(queue: extractionQueue)
         timer.schedule(deadline: .now(), repeating: interval)
         timer.setEventHandler {
-            extractIconsSync(appListProvider: appListProvider, to: iconsOutputDir)
+            performExtraction(appListProvider: appListProvider, to: outputDir)
         }
         timer.resume()
         scheduledTimer = timer
     }
 
-    /// Extract icons immediately (sync) and then schedule periodic background updates
-    /// - Parameters:
-    ///   - appListProvider: A closure returning an array of dictionaries containing `app-name` and `app-bundle-path`
-    ///   - iconsOutputDir: Folder where extracted PNG icons will be saved
-    ///   - interval: Time interval in seconds between background extractions (default 5.0)
-    public static func extractIconsWithSchedule(appListProvider: @escaping () -> [[String: Any]],
-                                                to iconsOutputDir: URL,
-                                                interval: TimeInterval = 5.0) {
-        extractIconsSync(appListProvider: appListProvider, to: iconsOutputDir)
-        scheduleExtraction(appListProvider: appListProvider, to: iconsOutputDir, interval: interval)
+    /// Start extraction: first sync, then schedule periodic extraction
+    public static func startExtraction(appListProvider: @escaping () -> [[String: Any]],
+                                       to outputDir: URL,
+                                       interval: TimeInterval = 2.0) {
+        extractIconsSync(appListProvider: appListProvider, to: outputDir)
+        scheduleExtraction(appListProvider: appListProvider, to: outputDir, interval: interval)
     }
 
     // MARK: - Private Helpers
+
+    private static func performExtraction(appListProvider: () -> [[String: Any]], to outputDir: URL) {
+        let start = CFAbsoluteTimeGetCurrent()
+
+        let apps = appListProvider()
+        let group = DispatchGroup()
+
+        for app in apps.compactMap(appInfo) {
+            group.enter()
+            extractionQueue.async {
+                extract(app.name, app.path, outputDir)
+                group.leave()
+            }
+        }
+
+        group.wait()
+
+        let elapsed = CFAbsoluteTimeGetCurrent() - start
+        print("✅ Extraction pass finished in \(String(format: "%.3f", elapsed)) seconds")
+    }
 
     private static func appInfo(from dict: [String: Any]) -> (name: String, path: String)? {
         guard let appName = dict["app-name"] as? String,
@@ -74,7 +77,6 @@ public struct AppIconExtractor2 {
         guard !isExtracted(appName) else { return }
 
         let iconURL = makeIconURL(in: outputDir.path, for: appName)
-
         if FileManager.default.fileExists(atPath: iconURL.path) { return }
         if !FileManager.default.fileExists(atPath: appPath) {
             fail(appPath, "path does not exist")
@@ -99,7 +101,7 @@ public struct AppIconExtractor2 {
         }
     }
 
-    // MARK: - Cache Helpers
+    // MARK: - Cache helpers
 
     private static func isExtracted(_ appName: String) -> Bool {
         var result = false
@@ -111,7 +113,7 @@ public struct AppIconExtractor2 {
         cacheQueue.async { extractedApps.insert(appName) }
     }
 
-    // MARK: - Bitmap Helpers
+    // MARK: - Bitmap helpers
 
     private static func loadBitmap(for path: String) -> NSBitmapImageRep? {
         let icon = NSWorkspace.shared.icon(forFile: path)
@@ -136,7 +138,7 @@ public struct AppIconExtractor2 {
     }
 
     private static func makeIconURL(in dir: String, for appName: String) -> URL {
-        URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
+        return URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
     }
 
     private static func fail(_ path: String, _ message: String) {

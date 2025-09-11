@@ -26,10 +26,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
 
-        AppIconExtractor2.extractIconsWithSchedule(
-            appListProvider: Aerospace.listApps,
-            to: Main.iconsDir
-        )
+        AppIconExtractor2.startExtraction(appListProvider: Aerospace.listApps, to: Main.iconsDir)
 
         let outerSpace = OuterSpace(Main.outerSpacePath, "OuterSpace")
         outerSpace.start()
