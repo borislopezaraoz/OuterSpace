@@ -6,18 +6,22 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let home = FileManager.default.homeDirectoryForCurrentUser
     private static let outerSpacePath = home.appendingPathComponent("OuterSpace")
     private static let webPath = outerSpacePath.appendingPathComponent("web")
-    private static let iconsDir = webPath.appendingPathComponent("AppIcons")
+    private static let iconsPath = webPath.appendingPathComponent("AppIcons")
 
     static func main() {
         print("OuterSpace starting...")
 
         do {
+            try Utils.ensureFolder(outerSpacePath.path)
             try Utils.recreateBundleFolder(named: "web", to: webPath)
-            try Utils.ensureFolder(Main.iconsDir.path)
+            try Utils.ensureFolder(iconsPath.path)
         } catch {
-            print("OuterSpace failed setting up web files: \(error)")
+            print("OuterSpace failed to start: \(error)")
             exit(1)
         }
+
+        AppIconExtractor.startExtraction(
+            appListProvider: Aerospace.listApps, to: iconsPath)
 
         let app = NSApplication.shared
         let delegate = Main()
@@ -26,11 +30,7 @@ final class Main: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-
-        AppIconExtractor.startExtraction(appListProvider: Aerospace.listApps, to: Main.iconsDir)
-
-        let outerSpace = OuterSpace(Main.webPath, "OuterSpace")
-        outerSpace.start()
+        OuterSpace(Main.webPath, "OuterSpace").start()
         print("OuterSpace is ready!")
     }
 }
