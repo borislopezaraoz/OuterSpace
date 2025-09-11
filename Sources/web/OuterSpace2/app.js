@@ -9,8 +9,11 @@ const log = (object) => send({ action: 'log', object: `${object}` });
 window.receiveMessageFromSwift = (msg) => {
   try {
     switch (msg?.action) {
-      case 'window-list':
-        $('windows').textContent = msg.windows;
+      case 'windows':
+        new TreeNav(buildWindowsTree(msg.windows), $('OuterSpace'), {
+          render: renderItem,
+          columnWidths: [10, 20],
+        });
         show();
         break;
       default:
@@ -20,3 +23,33 @@ window.receiveMessageFromSwift = (msg) => {
     log(e);
   }
 };
+
+const buildWindowsTree = data => {
+  const tree = new Map();
+
+  data.forEach(item => {
+    const workspace = tree.get(item.workspace) 
+      || tree.set(item.workspace, {
+           kind: 'workspace',
+           name: item.workspace,
+           focused: item['workspace-is-focused'],
+           items: []
+         }).get(item.workspace);
+
+    workspace.items.push({
+      kind: 'window',
+      id: item['window-id'],
+      title: item['window-title'],
+      appName: item['app-name']
+    });
+  });
+
+  return Array.from(tree.values());
+};
+
+const renderItem = item =>
+  item.kind === 'workspace' ? item.name :
+  item.kind === 'window'    ? renderWindow(item) :
+  '<empty>';
+
+const renderWindow = win => `<img src="../AppIcons/${encodeURIComponent(win.appName)}.png"> ${win.title}`

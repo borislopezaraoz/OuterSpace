@@ -1,0 +1,59 @@
+.theme-matrix {
+  --tn-bg: #010a01;
+  --tn-text: #0f0;
+  --tn-font: "Share Tech Mono", monospace;
+  --tn-border: rgba(0,255,0,0.3);
+  --tn-selected-text: #7fff7f;
+  --tn-selected-bg: rgba(0,200,0,0.3);
+  --tn-cursor-bg: rgba(0,255,0,0.5);
+  --tn-cursor-border: #0f0;
+  --tn-cursor-text: #fff;
+}
+
+.theme-terminal-light {
+  --tn-bg: #fcfcfc;
+  --tn-text: #1c1c1c;
+  --tn-font: "Share Tech Mono", monospace;
+  --tn-border: rgba(0,0,0,0.15);
+  --tn-selected-text: #0a0a0a;
+  --tn-selected-bg: rgba(200,200,200,0.25);
+  --tn-cursor-bg: rgba(100,100,100,0.6);
+  --tn-cursor-border: #0a0a0a;
+  --tn-cursor-text: #000;
+}
+
+.theme-monokai-dark {
+  --tn-bg: #272822;
+  --tn-text: #f8f8f2;
+  --tn-font: "Fira Code", monospace;
+  --tn-border: rgba(248,248,242,0.2);
+  --tn-selected-text: #66d9ef;
+  --tn-selected-bg: rgba(102,217,239,0.25);
+  --tn-cursor-bg: rgba(102,217,239,0.7);
+  --tn-cursor-border: #66d9ef;
+  --tn-cursor-text: #f8f8f2;
+}
+
+.theme-monokai-light {
+  --tn-bg: #fdf6e3;
+  --tn-text: #272822;
+  --tn-font: "Fira Code", monospace;
+  --tn-border: rgba(0,0,0,0.1);
+  --tn-selected-text: #d75f00;
+  --tn-selected-bg: rgba(253,185,105,0.25);
+  --tn-cursor-bg: rgba(253,185,105,0.7);
+  --tn-cursor-border: #d75f00;
+  --tn-cursor-text: #272822;
+}
+
+.theme-dracula {
+  --tn-bg: #282a36;
+  --tn-text: #f8f8f2;
+  --tn-font: "Fira Code", monospace;
+  --tn-border: rgba(248,248,242,0.2);
+  --tn-selected-text: #50fa7b;
+  --tn-selected-bg: rgba(80,250,123,0.25);
+  --tn-cursor-bg: rgba(80,250,123,0.7);
+  --tn-cursor-border: #50fa7b;
+  --tn-cursor-text: #f8f8f2;
+}
