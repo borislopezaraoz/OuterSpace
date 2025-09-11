@@ -14,12 +14,12 @@ public class OuterSpace {
     }
 
     public func start() {
-        self.hud = HUD(html: htmlPath, callback: processMessageFromJS)
-        SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToJS)
+        self.hud = HUD(html: htmlPath, callback: receiveMessageFromHUD)
+        SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToHUD)
     }
 
     // MARK: - Message Handling
-    private func sendMessageToJS(_ rawMsg: String?) {
+    private func sendMessageToHUD(_ rawMsg: String?) {
         guard let rawMsg else {
             print("No message to send")
             return
@@ -37,7 +37,7 @@ public class OuterSpace {
         hud.sendMessageToJS(msg)
     }
 
-    private func processMessageFromJS(_ msg: [String: Any]) {
+    private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
             case "show": show(msg["height"] as? Int)
             case "exit": hud.exit()

@@ -51,7 +51,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     /// Send message to JS
     public func sendMessageToJS(_ object: [String: Any]) {
-        webView.callAsyncJavaScript("window.processMessageFromSwift(message)",
+        webView.callAsyncJavaScript("window.receiveMessageFromSwift(message)",
             arguments: ["message": object], in: nil, in: .page)
     }
 

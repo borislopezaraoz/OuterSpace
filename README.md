@@ -7,23 +7,6 @@ ex. file open sublime
 
 # TODO
 
-- on startup extract all icons from /Applications
-- extract icons in the background every N seconds to a shared location that we never delete
-- all webapps link to img folder
-- each webapp is responsible of recreating its own web dir
-- cache status in memory: set of app names already extracted
-
-~/OuterSpace/OuterSpace/app.html
-~/OuterSpace/OuterSpace/img -> ~/OuterSpace/app-icons
-
-on startup we extract all Aerospace current apps sync
-and all /Application async
-~/OuterSpace/app-icons
-then every 5 seconds all Aerospace current apps in the background
--> we almost always have all icons ready
-
-
-
 some apps should float, not belong to any workspace, quick access
 ex. spotify, slack, trello
 float/unfloat apps (windows?) with a key

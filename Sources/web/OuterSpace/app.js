@@ -19,7 +19,7 @@ const log = (object) => send({ action: 'log', object: `${object}` });
 const mode = (mode) => send({ action: 'mode', mode });
 
 // MESSAGE HANDLING
-window.processMessageFromSwift = (msg) => {
+window.receiveMessageFromSwift = (msg) => {
   try {
     switch (msg?.action) {
       case 'window-list':

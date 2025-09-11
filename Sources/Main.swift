@@ -31,6 +31,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         OuterSpace(Main.webPath, "OuterSpace").start()
+        OuterSpace(Main.webPath, "OuterSpace2").start()
         print("OuterSpace is ready!")
     }
 }
