@@ -35,6 +35,26 @@ window.receiveMessageFromSwift = (msg) => {
           }
         });
 
+        // theme names without prefix
+        const themes = [
+          "matrix",
+          "terminal-light",
+          "monokai-dark",
+          "monokai-light",
+          "dracula"
+        ];
+
+        let currentTheme = 0;
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "T" || e.key === "t") {
+            document.body.classList.remove(`theme-${themes[currentTheme]}`);
+            currentTheme = (currentTheme + 1) % themes.length;
+            document.body.classList.add(`theme-${themes[currentTheme]}`);
+            e.preventDefault();
+          }
+        });
+
         show();
         break;
       default:
