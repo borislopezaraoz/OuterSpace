@@ -55,7 +55,9 @@ public class OuterSpace {
 
     // MARK: - Action Handlers
     private func show(_ height: Int?) {
-        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
+        Utils.runInBackground {
+            AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
+        }
         hud.show(height)
     }
 
