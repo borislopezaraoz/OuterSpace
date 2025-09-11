@@ -3,7 +3,7 @@ body {
   font-family: var(--tn-font, "Share Tech Mono", monospace);
   color: var(--tn-text);
   margin: 0;
-  font-size: 2vh;
+  font-size: 3vh;
 }
 
 /* COLUMNS */

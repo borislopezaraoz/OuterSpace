@@ -12,7 +12,7 @@ window.receiveMessageFromSwift = (msg) => {
       case 'windows':
         new TreeNav(buildWindowsTree(msg.windows), $('OuterSpace'), {
           render: renderItem,
-          columnWidths: [10, 20],
+          columnWidths: [20, 80],
         });
         show();
         break;
