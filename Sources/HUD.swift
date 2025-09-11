@@ -114,7 +114,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
             print("Failed to load \(html)")
             return
         }
-        webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        // allow reading one level above for app icons
+        webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent().deletingLastPathComponent())
     }
 
 }

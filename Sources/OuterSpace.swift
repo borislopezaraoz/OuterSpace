@@ -4,7 +4,6 @@ public class OuterSpace {
 
     private let name: String
     private let htmlPath: URL
-    private let iconsPath: URL
 
     private var hud: HUD!
 
@@ -12,11 +11,9 @@ public class OuterSpace {
         self.name = name
         let webPath = rootPath.appendingPathComponent(name)
         self.htmlPath = webPath.appendingPathComponent("app.html")
-        self.iconsPath = webPath.appendingPathComponent("img")
     }
 
     public func start() {
-        AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
         self.hud = HUD(html: htmlPath, callback: processMessageFromJS)
         SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToJS)
     }
@@ -55,9 +52,6 @@ public class OuterSpace {
 
     // MARK: - Action Handlers
     private func show(_ height: Int?) {
-        Utils.runInBackground {
-            AppIconExtractor.extractIcons(from: Aerospace.listApps(), to: self.iconsPath)
-        }
         hud.show(height)
     }
 

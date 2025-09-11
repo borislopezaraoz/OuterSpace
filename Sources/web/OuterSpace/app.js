@@ -62,7 +62,7 @@ const rowHTML = (win, selected) => {
   `;
 };
 
-const icon = (name) => `<img src="img/${encodeURIComponent(name)}.png" class="app-icon">`;
+const icon = (name) => `<img src="../AppIcons/${encodeURIComponent(name)}.png" class="app-icon">`;
 
 // KEYBOARD
 // TODO fix repetition
