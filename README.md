@@ -7,6 +7,10 @@ ex. file open sublime
 
 # TODO
 
+- extract icons in the background every N seconds to a shared location
+- all webapps link to img folder
+- each webapp is responsible of recreating its own web dir
+
 some apps should float, not belong to any workspace, quick access
 ex. spotify, slack, trello
 float/unfloat apps (windows?) with a key

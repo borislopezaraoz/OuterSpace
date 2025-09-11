@@ -7,10 +7,10 @@ public struct AppIconExtractor {
 
     public static func extractIcons(from apps: [[String: Any]], to outputDir: URL) {
         apps.forEach { app in
-            if let path = app["app-bundle-path"] as? String,
-               let name = app["app-name"] as? String {
+            if let appPath = app["app-bundle-path"] as? String,
+               let appName = app["app-name"] as? String {
                 DispatchQueue.global(qos: .userInitiated).async {
-                    extractIcon(appPath: path, appName: name, outputDir: outputDir)
+                    extractIcon(outputDir, appName, appPath)
                 }
             }
         }
@@ -18,25 +18,28 @@ public struct AppIconExtractor {
 
     // MARK: - Private
 
-    private static func extractIcon(appPath: String, appName: String, outputDir: URL) {
-        let outputURL = makeOutputURL(for: appName, in: outputDir.path)
+    private static func extractIcon(_ outputDir: URL, _ appName: String, _ appPath: String) {
+        let iconURL = makeIconURL(in: outputDir.path, for: appName)
+
+        // exit quickly if icon is already extracted
+        if FileManager.default.fileExists(atPath: iconURL.path) { return }
 
         if !FileManager.default.fileExists(atPath: appPath) {
-            fail(appPath, "path does not exist"); return
-        }
-        if FileManager.default.fileExists(atPath: outputURL.path) {
+            fail(appPath, "path does not exist");
             return
         }
         guard let bitmap = loadBitmap(for: appPath) else {
-            fail(appPath, "could not rasterize icon"); return
+            fail(appPath, "could not rasterize icon");
+            return
         }
         guard let pngData = bitmap.representation(using: .png, properties: [:]) else {
-            fail(appPath, "failed to create PNG data"); return
+            fail(appPath, "failed to create PNG data");
+            return
         }
         do {
-            try pngData.write(to: outputURL)
+            try pngData.write(to: iconURL)
         } catch {
-            fail(appPath, "failed to save icon \(outputURL): \(error.localizedDescription)")
+            fail(appPath, "failed to save icon \(iconURL): \(error.localizedDescription)")
         }
     }
 
@@ -68,7 +71,7 @@ public struct AppIconExtractor {
         return rep
     }
 
-    private static func makeOutputURL(for appName: String, in dir: String) -> URL {
+    private static func makeIconURL(in dir: String, for appName: String) -> URL {
         return URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
     }
 }
