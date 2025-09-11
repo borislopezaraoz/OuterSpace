@@ -7,7 +7,15 @@ ex. file open sublime
 
 # TODO
 
-some apps should float, not belong to any workspace, quick access
+new UI:
+- fix round borders
+- fix sizes
+- focus -> or window preview in 3rd level?!
+- close window -> hide immediately and rename append `...closing` (in case is slow to close)
+- rename
+
+
+some apps should float, not belong to any workspace (or a special WS?), quick access
 ex. spotify, slack, trello
 float/unfloat apps (windows?) with a key
 floating windows are on top and have shortcuts: 1234567890 or qwertyuiop
@@ -26,8 +34,6 @@ crashing! what happened?
 make OuterSpace a macos service (?), keep alive, autorestart on crash
 
 - show list of workspaces to the left (MRU order?)
-
-aerospace list-windows --monitor focused --json --format "%{workspace} %{workspace-is-focused} %{app-bundle-id} %{app-name} %{window-id} %{window-title}"
 
 JK up/down select window HL right/left move between selecting windows or
 workspaces similar to browsing a file system in a GUI, going up and down
@@ -99,11 +105,10 @@ leader key + key -> any number of workspaces
 - refactor JS -> modules?
 - refactor JS -> better keyboard events handling
 
-- productionize
+- productionize: install with homebrew
 
-- huge delay after restart, why? ah it is loading icons
-  - /tmp is removed on restart, move outerspace folder to a more permanent location
-  - load on background?
+
+
 
 brew uninstall alt-tab
 brew uninstall spaceman
