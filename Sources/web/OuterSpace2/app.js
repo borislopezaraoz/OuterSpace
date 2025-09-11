@@ -10,10 +10,31 @@ window.receiveMessageFromSwift = (msg) => {
   try {
     switch (msg?.action) {
       case 'windows':
-        new TreeNav(buildWindowsTree(msg.windows), $('OuterSpace'), {
+        const nav = new TreeNav(buildWindowsTree(msg.windows), $('OuterSpace'), {
           render: renderItem,
           columnWidths: [20, 80],
         });
+
+        // KEYBOARD HANDLING
+        const keyMap = {
+          ArrowUp:    () => nav.previous(),
+          ArrowDown:  () => nav.next(),
+          ArrowLeft:  () => nav.parent(),
+          ArrowRight: () => nav.into(),
+          h:          () => nav.parent(),
+          l:          () => nav.into(),
+          j:          () => nav.next(),
+          k:          () => nav.previous(),
+        };
+
+        document.addEventListener('keydown', e => {
+          const action = keyMap[e.key];
+          if (action) {
+            action();
+            e.preventDefault();
+          }
+        });
+
         show();
         break;
       default:
