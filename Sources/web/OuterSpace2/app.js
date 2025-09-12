@@ -3,7 +3,7 @@ window.receiveMessageFromSwift = (msg) => {
   try {
     switch (msg?.action) {
       case 'windows':
-        handleMessageWindows(msg.windows);
+        handleMessageWindows(msg);
         break;
       default:
         throw new SyntaxError(`Unhandled action: ${msg?.action}`);
@@ -13,8 +13,8 @@ window.receiveMessageFromSwift = (msg) => {
   }
 };
 
-const handleMessageWindows = (windows) => {
-  const tree = buildWorkspacesWindowsTree(windows);
+const handleMessageWindows = ({ windows, focusedWindowId }) => {
+  const tree = buildWorkspacesWindowsTree(windows, focusedWindowId);
   const nav = new TreeNav(tree, $('OuterSpace'), {
     render: renderItem,
     columnWidths: [20, 80],

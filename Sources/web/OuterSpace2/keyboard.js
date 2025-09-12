@@ -1,5 +1,7 @@
 let currentNav = null;
-const activateNavKeyboard = (nav) => { currentNav = nav; };
+const activateNavKeyboard = (nav) => {
+  currentNav = nav;
+};
 
 // KEY BINDINGS
 const keyBindings = expandToMap([
@@ -26,9 +28,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-document.addEventListener('keyup', (e) => {
-  if (e.key === 'Alt' && currentNav) focusSelectedItem(currentNav);
-});
+document.addEventListener('keyup', (e) => e.key === 'Alt' && focusSelectedItem(currentNav));
 
 const focusSelectedItem = (nav) => {
   if (!nav) return;

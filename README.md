@@ -7,9 +7,13 @@ ex. file open sublime
 
 # TODO
 
-another shortcut -> focus level 0 workspaces
-release alt -> exit
-alt behaviour in general
+toggle alt behaviour
+in JS: config map with global config
+from swift send message set config key=value
+ex. set config select on alt relese = true|false
+
+keep the focused window selected (or better full MRU)
+another shortcut -> focus level 0 workspaces?
 
 new UI:
 - MRU for windows and workspaces
