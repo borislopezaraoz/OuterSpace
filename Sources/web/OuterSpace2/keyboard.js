@@ -1,12 +1,7 @@
-// GLOBAL KEYBOARD HANDLERS
+const createKeyMap = (bindings, arg) =>
+  Object.fromEntries(bindings.flatMap(([keys, action]) => keys.map((k) => [k, () => action(arg)])));
 
-// Theme rotation
-const globalActionsMap = {
-  T: nextTheme,
-  t: nextTheme,
-  Escape: () => exit(),
-};
-
+// THEMES
 const themes = ['matrix', 'terminal-light', 'monokai-dark', 'monokai-light', 'dracula'];
 let currentTheme = 0;
 
@@ -16,7 +11,13 @@ function nextTheme() {
   document.body.classList.add(`theme-${themes[currentTheme]}`);
 }
 
-// Attach global keyboard listener
+// GLOBAL KEYBOARD BINDINGS
+const globalKeyBindings = [
+  [['T', 't'], () => nextTheme()],
+  [['Escape'], () => exit()],
+];
+const globalActionsMap = createKeyMap(globalKeyBindings);
+
 document.addEventListener('keydown', (e) => {
   const action = globalActionsMap[e.key];
   if (action) {
@@ -25,18 +26,15 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// TREENAV KEYBOARD HANDLING
-
-const navKeyActionsMap = (nav) => ({
-  ArrowUp: () => nav.previous(),
-  ArrowDown: () => nav.next(),
-  ArrowLeft: () => nav.parent(),
-  ArrowRight: () => nav.into(),
-  h: () => nav.parent(),
-  l: () => nav.into(),
-  j: () => nav.next(),
-  k: () => nav.previous(),
-});
+// TREENAV KEYBOARD HANDLERS
+const navKeyBindings = [
+  [['ArrowUp', 'k'], (nav) => nav.previous()],
+  [['ArrowDown', 'j'], (nav) => nav.next()],
+  [['ArrowLeft', 'h'], (nav) => nav.parent()],
+  [['ArrowRight', 'l'], (nav) => nav.into()],
+  [[' ', 'Enter'], (nav) => focusSelectedItem(nav)],
+];
+const navKeyActionsMap = (nav) => createKeyMap(navKeyBindings, nav);
 
 const navKeyboard = (nav) => {
   document.addEventListener('keydown', (e) => {
@@ -46,4 +44,12 @@ const navKeyboard = (nav) => {
       e.preventDefault();
     }
   });
+};
+
+// focus selected item
+const focusSelectedItem = (nav) => {
+  const node = nav.getSelectedNode();
+  if (!node) return;
+  if (node.kind === 'window') focusWindow(node.id);
+  else if (node.kind === 'workspace') focusWorkspace(node.name);
 };
