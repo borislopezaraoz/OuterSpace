@@ -6,7 +6,7 @@ const activateTreeKeyboard = (tree) => {
 // KEY BINDINGS
 const keyBindings = expandToMap([
   // Global
-  [['T', 't'], () => nextTheme()],
+  [['T', 't', 'KeyT'], () => nextTheme()],
   [['Escape'], () => exit()],
 
   // Navigation (require currentTree)
