@@ -7,11 +7,11 @@ class Tree {
     this.render = options.render || (node => '');
     this.columnWidths = options.columnWidths || [];
     this.activeLevel = options.activeLevel ?? 0;
-    this.mrus = options.mrus || []; // optional MRU per level
     this.renderAll();
   }
 
   previous() { this._moveSibling(-1); }
+
   next() { this._moveSibling(1); }
 
   parent() {
@@ -59,13 +59,9 @@ class Tree {
   }
 
   _renderColumn(children, depth) {
-    // Apply MRU sort if configured
-    const mru = this.mrus[depth];
-    if (mru) mru.sort(children);
-
+    const parent = depth === 0 ? this.root : this._getParentAtLevel(depth);
     const col = this._create('div', 'tn-column');
     if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
-
     const list = this._create('ul', 'tn-list');
     children.forEach(node => list.appendChild(this._renderItem(node, depth)));
     col.appendChild(list);
@@ -121,7 +117,7 @@ class Tree {
   }
 
   _selectedChild(node) {
-    return node?.__selectedNode ?? node?.children?.[0] ?? null;
+    return node?.__selectedNode ?? (node?.children?.[0] || null);
   }
 
   _ensureSelected(node) {

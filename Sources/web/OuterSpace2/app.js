@@ -17,11 +17,11 @@ window.receiveMessageFromSwift = (msg) => {
 
 const handleMessageWindows = ({ windows, focusedWindowId }) => {
   const root = buildTreeRoot(windows, focusedWindowId);
+  sortByMRUs(root, mrus);
   const tree = new Tree(root, $('OuterSpace'), {
     render: renderItem,
     columnWidths: [20, 80],
-    activeLevel: 1,
-    mrus: [mrus.workspace, mrus.window],
+    activeLevel: 1
   });
   activateTreeKeyboard(tree);
   show();
@@ -64,6 +64,14 @@ const createWindow = (item) => ({
   title: item['window-title'],
   appName: item['app-name'],
 });
+
+const sortByMRUs = (root, mrus) => {
+  if (!root?.children?.length) return;
+  mrus?.workspace?.sort(root.children);
+  for (const ws of root.children) {
+    if (ws?.children?.length) mrus?.window?.sort(ws.children);
+  }
+};
 
 // RENDER
 
