@@ -34,7 +34,7 @@ public class OuterSpace2 {
     private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
             case "show": show(msg["height"] as? Int)
-            case "log": print("JS2:", msg["object"] ?? "<empty>")
+            case "log": print("JS:", msg["object"] ?? "<empty>")
             case nil: print("Missing action in message")
             case let unknown?: print("Unknown action:", unknown)
         }
