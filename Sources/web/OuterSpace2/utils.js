@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 
+// converts list of windows to a 2 level tree: workspaces -> windows
 const buildWorkspacesWindowsTree = (windows) => {
    const workspaces = new Map();
    let focusedIndex = -1;
@@ -20,7 +21,7 @@ const buildWorkspacesWindowsTree = (windows) => {
       });
    }
    return {
-      children: Array.from(workspaces.values()),
-      __selectedIndex: focusedIndex,
+      children: [...workspaces.values()],
+      __selectedIndex: focusedIndex
    };
 };

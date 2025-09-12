@@ -1,32 +1,44 @@
 /**
  * TreeNav: interactive multi-level tree navigation with column rendering.
  *
- * Usage:
- *   - Construct with a tree of nodes, a container element, and optional render function.
- *   - Each node can have:
- *       - children: array of child nodes (formerly 'items')
- *       - __selectedIndex: internal hint for the initially selected child
- *   - Navigation API:
- *       - previous() / next(): move selection among siblings
- *       - parent(): move up a level
- *       - into(): move down into selected child
- *   - Selection:
- *       - getSelectedNode(level): returns the currently selected node at a given depth
+ * Constructor:
+ *   new TreeNav(tree, container, options)
+ *
+ * Arguments:
+ *   - tree: root node of the tree. Each node can have:
+ *       - children: array of child nodes
+ *       - __selectedIndex: optional hint for initially selected child
+ *   - container: DOM element to render the tree into
+ *   - options (optional):
+ *       - render: function(node) → string/HTML to render each node (default: empty string)
+ *       - columnWidths: array of widths for each column (default: [])
+ *       - activeLevel: depth of the tree where the cursor starts (0 = root) (default: 0)
+ *
+ * Navigation API:
+ *   - previous() / next(): move selection among siblings
+ *   - parent(): move up one level
+ *   - into(): move down into selected child
+ *
+ * Selection:
+ *   - getSelectedNode(level): returns the node currently selected at given depth
+ *
+ * Notes:
+ *   - Only one path from root to leaf is selected at any time.
+ *   - __selectedIndex is automatically clamped to valid range if out-of-bounds.
  */
 class TreeNav {
   // ------------------------------
   // PUBLIC API
   // ------------------------------
   
-  constructor(tree, container, render, columnWidths) {
+  constructor(tree, container, options = {}) {
     if (!container) throw new Error('Container not found');
-
-    this.root = tree;                     // root node
-    this.container = container;           // DOM container
-    this.render = render || (node => ''); // render function for each node
-    this.columnWidths = columnWidths || []; 
-    this.activeLevel = 0;                 // current navigation depth
-
+    this.root = tree;
+    this.container = container;
+    // optional parameters with defaults
+    this.render = options.render || (node => '');
+    this.columnWidths = options.columnWidths || [];
+    this.activeLevel = options.activeLevel ?? 0;
     this.renderAll();
   }
 
