@@ -1,6 +1,6 @@
-let currentNav = null;
-const activateNavKeyboard = (nav) => {
-  currentNav = nav;
+let currentTree = null;
+const activateTreeKeyboard = (tree) => {
+  currentTree = tree;
 };
 
 // KEY BINDINGS
@@ -9,31 +9,30 @@ const keyBindings = expandToMap([
   [['T', 't'], () => nextTheme()],
   [['Escape'], () => exit()],
 
-  // Navigation (require currentNav)
+  // Navigation (require currentTree)
   [['ArrowUp', 'k', 'KeyK'], (nav) => nav?.previous()],
   [['ArrowDown', 'j', 'KeyJ'], (nav) => nav?.next()],
   [['ArrowLeft', 'h', 'KeyH'], (nav) => nav?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (nav) => nav?.into()],
 
   // Focus selected item
-  [[' ', 'Enter'], (nav) => focusSelectedItem(nav)],
+  [[' ', 'Enter'], (nav) => focusSelectedNode(nav)],
 ]);
 
 document.addEventListener('keydown', (e) => {
   const keyId = e.altKey ? e.code : e.key;
   const action = keyBindings[keyId];
   if (action) {
-    action(currentNav);
+    action(currentTree);
     e.preventDefault();
   }
 });
 
-document.addEventListener('keyup', (e) => e.key === 'Alt' && focusSelectedItem(currentNav));
+document.addEventListener('keyup', (e) => e.key === 'Alt' && focusSelectedNode(currentTree));
 
-const focusSelectedItem = (nav) => {
+const focusSelectedNode = (nav) => {
   if (!nav) return;
   const node = nav.getSelectedNode();
   if (!node) return;
-  if (node.kind === 'window') focusWindow(node.id);
-  else if (node.kind === 'workspace') focusWorkspace(node.name);
+  focusNode(node);
 };

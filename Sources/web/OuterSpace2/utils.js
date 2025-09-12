@@ -3,13 +3,23 @@ const $ = (id) => document.getElementById(id);
 // expands [['a','b'], value] into {a: value, b: value}
 const expandToMap = (pairs) => Object.fromEntries(pairs.flatMap(([keys, value]) => keys.map((k) => [k, value])));
 
-// convert any value to a string suitable for logging
 const toLogString = (value) => {
-   if (value instanceof Error) return value.stack || value.message;
-   if (typeof value === 'string') return value;
-   try {
-      return JSON.stringify(value, null, 2);
-   } catch {
-      return String(value);
-   }
+  const replacer = (_, val) => {
+    if (val instanceof Map) return { type: 'Map', entries: [...val.entries()] };
+    if (val instanceof Set) return { type: 'Set', values: [...val.values()] };
+    if (val instanceof Error)
+      return {
+        message: val.message,
+        name: val.name,
+        stack: val.stack,
+        ...val
+      };
+    return val;
+  };
+
+  try {
+    return JSON.stringify(value, replacer, 2);
+  } catch {
+    return String(value);
+  }
 };

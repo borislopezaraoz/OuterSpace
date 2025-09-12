@@ -1,8 +1,8 @@
 /**
- * TreeNav: interactive multi-level tree navigation with column rendering.
+ * Tree: interactive multi-level tree navigation with column rendering.
  *
  * Constructor:
- *   new TreeNav(tree, container, options)
+ *   new Tree(tree, container, options)
  *
  * Arguments:
  *   - tree: root node of the tree. Each node can have:
@@ -26,19 +26,20 @@
  *   - Only one path from root to leaf is selected at any time.
  *   - __selectedIndex is automatically clamped to valid range if out-of-bounds.
  */
-class TreeNav {
+class Tree {
   // ------------------------------
   // PUBLIC API
   // ------------------------------
   
-  constructor(tree, container, options = {}) {
+  constructor(root, container, options = {}) {
     if (!container) throw new Error('Container not found');
-    this.root = tree;
+    this.root = root;
     this.container = container;
     // optional parameters with defaults
     this.render = options.render || (node => '');
     this.columnWidths = options.columnWidths || [];
     this.activeLevel = options.activeLevel ?? 0;
+    log(options.mrus);
     this.renderAll();
   }
 

@@ -2,12 +2,24 @@
 class MRU {
   ranking = new Map(); // key → rank (higher = newer)
   counter = 0; // increasing counter
+  key = null;
 
-  use = (key) => this.ranking.set(key, this.counter++);
+  constructor(key) {
+    this.key = key;
+  }
 
-  sort = (items, attr) => {
-    const [known, unknown] = this.partition(items, (item) => this.ranking.has(item[attr]));
-    const rank = (item) => this.ranking.get(item[attr]);
+  use = (item) => {
+    log("----");
+    log(item);
+    log(item[this.key]);
+    log(this);
+    this.ranking.set(item[this.key], this.counter++);
+    log(this);
+  }
+
+  sort = (items) => {
+    const [known, unknown] = this.partition(items, (item) => this.ranking.has(item[this.key]));
+    const rank = (item) => this.ranking.get(item[this.key]);
     known.sort((a, b) => rank(b) - rank(a));
     return known.concat(unknown);
   };

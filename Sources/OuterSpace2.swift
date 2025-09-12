@@ -37,24 +37,30 @@ public class OuterSpace2 {
             case "show": show(msg)
             case "log": log(msg)
             case "exit": exit()
-            case "focusWindow": focusWindow(msg)
-            case "focusWorkspace": focusWorkspace(msg)
-            default: print("Unknown or missing action:", msg["action"] ?? "<nil>")
+            case "focusNode": focusNode(msg)
+            default: print("Unknown action:", msg["action"] ?? "<nil>")
         }
     }
 
-    // MARK: - Action Handlers
+    private func focusNode(_ msg: [String: Any]) {
+        guard let node = msg["node"] as? [String: Any] else { return }
+        switch node["kind"] as? String {
+            case "window": focusWindow(node)
+            case "workspace": focusWorkspace(node)
+            default: break
+        }
+    }
 
-    private func focusWindow(_ msg: [String: Any]) {
-        guard let id = msg["windowId"] as? Int else { return }
+    private func focusWindow(_ node: [String: Any]) {
+        guard let id = node["id"] as? Int else { return }
         exit()
         Aerospace.focusWindow(id)
     }
 
-    private func focusWorkspace(_ msg: [String: Any]) {
-        guard let workspace = msg["workspace"] as? String else { return }
+    private func focusWorkspace(_ node: [String: Any]) {
+        guard let name = node["name"] as? String else { return }
         exit()
-        Aerospace.focusWorkspace(workspace)
+        Aerospace.focusWorkspace(name)
     }
 
     private func exit() {
