@@ -47,12 +47,14 @@ public class OuterSpace2 {
 
     private func focusWindow(_ id: Int?) {
         guard let id else { return }
-        withHUDProtection({ Aerospace.focus(windowId: id) },
+        withHUDProtection({ Aerospace.focusWindow(id) },
                           then: { self.hud.show(nil) })
     }
 
     private func focusWorkspace(_ workspace: String?) {
-        print("focus workspace")
+        guard let workspace else { return }
+        withHUDProtection({ Aerospace.focusWorkspace(workspace) },
+                          then: { self.hud.show(nil) })
     }
 
     private func show(_ height: Int?) {

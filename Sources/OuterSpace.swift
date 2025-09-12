@@ -56,13 +56,13 @@ public class OuterSpace {
 
     private func focus(_ id: Int?) {
         guard let id else { return }
-        withHUDProtection({ Aerospace.focus(windowId: id) },
+        withHUDProtection({ Aerospace.focusWindow(id) },
                           then: { self.hud.show(nil) })
     }
 
     private func close(_ id: Int?) {
         guard let id else { return }
-        withHUDProtection({ Aerospace.close(windowId: id) },
+        withHUDProtection({ Aerospace.closeWindow(id) },
                           then: { _ = CommandRunner.run(self.name) })
     }
 
