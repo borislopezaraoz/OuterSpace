@@ -1,5 +1,5 @@
 const mrus = {
-   workspace: new MRU('workspace'),
+   workspace: new MRU('name'),
    window: new MRU('id'),
 };
 

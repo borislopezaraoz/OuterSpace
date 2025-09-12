@@ -1,24 +1,26 @@
-// Most recently used algorihtm
 class MRU {
   ranking = new Map(); // key → rank (higher = newer)
   counter = 0; // increasing counter
+  key;
 
   constructor(key) {
     this.key = key;
   }
 
-  use = (item) => this.ranking.set(item[this.key], this.counter++);
+  use(item) {
+    this.ranking.set(item[this.key], this.counter++);
+  }
 
-  sort = (items) => {
-    const [known, unknown] = this.partition(items, (item) => this.ranking.has(item[this.key]));
-    const rank = (item) => this.ranking.get(item[this.key]);
-    known.sort((a, b) => rank(b) - rank(a));
-    return known.concat(unknown);
-  };
-
-  partition = (items, pred) => {
-    const yes = [], no = [];
-    for (const i of items) (pred(i) ? yes : no).push(i);
-    return [yes, no];
-  };
+  // sorts the array in place: known items by MRU, unknown last
+  sort(items) {
+    const known = [];
+    const unknown = [];
+    for (const i of items) {
+      (this.ranking.has(i[this.key]) ? known : unknown).push(i);
+    }
+    known.sort((a, b) => this.ranking.get(b[this.key]) - this.ranking.get(a[this.key]));
+    // overwrite the original array
+    items.length = 0;
+    items.push(...known, ...unknown);
+  }
 }

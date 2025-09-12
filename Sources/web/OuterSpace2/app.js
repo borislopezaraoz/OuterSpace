@@ -30,7 +30,7 @@ const handleMessageWindows = ({ windows, focusedWindowId }) => {
 // converts a list of items to a 2-level tree: workspaces -> windows
 const buildTreeRoot = (items, focusedWindowId) => {
   const workspaces = new Map();
-  let focusedWorkspaceIndex = -1;
+  let focusedWorkspace = null;
   for (const item of items) {
     // get or create workspace
     let workspace = workspaces.get(item.workspace);
@@ -38,17 +38,17 @@ const buildTreeRoot = (items, focusedWindowId) => {
       workspace = createWorkspace(item.workspace);
       workspaces.set(item.workspace, workspace);
       // mark focused workspace
-      if (item['workspace-is-focused']) focusedWorkspaceIndex = workspaces.size - 1;
+      if (item['workspace-is-focused']) focusedWorkspace = workspace;
     }
     // create window and add to workspace
     const window = createWindow(item);
     workspace.children.push(window);
     // mark focused window
-    if (focusedWindowId === window.id) workspace.__selectedIndex = workspace.children.length - 1;
+    if (focusedWindowId === window.id) workspace.__selectedNode = window;
   }
   return {
     children: [...workspaces.values()],
-    __selectedIndex: focusedWorkspaceIndex,
+    __selectedNode: focusedWorkspace,
   };
 };
 

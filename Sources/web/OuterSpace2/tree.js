@@ -1,67 +1,35 @@
-/**
- * Tree: interactive multi-level tree navigation with column rendering.
- *
- * Constructor:
- *   new Tree(tree, container, options)
- *
- * Arguments:
- *   - tree: root node of the tree. Each node can have:
- *       - children: array of child nodes
- *       - __selectedIndex: optional hint for initially selected child
- *   - container: DOM element to render the tree into
- *   - options (optional):
- *       - render: function(node) → string/HTML to render each node (default: empty string)
- *       - columnWidths: array of widths for each column (default: [])
- *       - activeLevel: depth of the tree where the cursor starts (0 = root) (default: 0)
- *
- * Navigation API:
- *   - previous() / next(): move selection among siblings
- *   - parent(): move up one level
- *   - into(): move down into selected child
- *
- * Selection:
- *   - getSelectedNode(level): returns the node currently selected at given depth
- *
- * Notes:
- *   - Only one path from root to leaf is selected at any time.
- *   - __selectedIndex is automatically clamped to valid range if out-of-bounds.
- */
 class Tree {
-  // ------------------------------
   // PUBLIC API
-  // ------------------------------
-  
   constructor(root, container, options = {}) {
     if (!container) throw new Error('Container not found');
     this.root = root;
     this.container = container;
-    // optional parameters with defaults
     this.render = options.render || (node => '');
     this.columnWidths = options.columnWidths || [];
     this.activeLevel = options.activeLevel ?? 0;
-    log(options.mrus);
+    this.mrus = options.mrus || []; // optional MRU per level
     this.renderAll();
   }
 
-  // Navigation API
   previous() { this._moveSibling(-1); }
   next() { this._moveSibling(1); }
+
   parent() {
     if (this.activeLevel > 0) {
       this.activeLevel--;
       this.renderAll();
     }
   }
+
   into() {
-    const node = this.getSelectedNode(this.activeLevel);
+    const node = this.getSelectedNode();
     if (node?.children?.length) {
       this.activeLevel++;
-      this._selectedIndex(node); // ensure valid index
+      this._ensureSelected(node);
       this.renderAll();
     }
   }
 
-  // Returns the selected node at a given level
   getSelectedNode(level = this.activeLevel) {
     let node = this.root;
     for (let d = 0; d <= level && node; d++) {
@@ -70,10 +38,7 @@ class Tree {
     return node || null;
   }
 
-  // ------------------------------
   // RENDERING
-  // ------------------------------
-
   renderAll() {
     this.container.innerHTML = '';
     const wrapper = this._create('div', 'tn-columns');
@@ -94,88 +59,79 @@ class Tree {
   }
 
   _renderColumn(children, depth) {
+    // Apply MRU sort if configured
+    const mru = this.mrus[depth];
+    if (mru) mru.sort(children);
+
     const col = this._create('div', 'tn-column');
     if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
 
     const list = this._create('ul', 'tn-list');
-    children.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
+    children.forEach(node => list.appendChild(this._renderItem(node, depth)));
     col.appendChild(list);
     return col;
   }
 
-  _renderItem(node, depth, idx) {
+  _renderItem(node, depth) {
     const li = this._create('li');
     li.dataset.level = depth;
-    li.dataset.index = idx;
 
     const itemEl = this._create('div', 'tn-item');
     itemEl.innerHTML = this.render(node);
 
     const parent = depth === 0 ? this.root : this._getParentAtLevel(depth);
-    const selectedIdx = this._selectedIndex(parent);
+    const selectedNode = parent?.__selectedNode;
 
-    if (idx === selectedIdx) itemEl.classList.add('selected');
-    if (this.activeLevel === depth && idx === selectedIdx) itemEl.classList.add('cursor');
+    if (node === selectedNode) itemEl.classList.add('selected');
+    if (this.activeLevel === depth && node === selectedNode) itemEl.classList.add('cursor');
 
     li.appendChild(itemEl);
     return li;
   }
 
-  // ------------------------------
-  // PRIVATE NAVIGATION
-  // ------------------------------
-
+  // NAVIGATION HELPERS
   _moveSibling(delta) {
     const siblings = this._getChildrenAtLevel(this.activeLevel);
     if (!siblings?.length) return;
 
     const parent = this._getParentAtLevel(this.activeLevel);
-    let idx = this._selectedIndex(parent);
-    idx = (idx + delta + siblings.length) % siblings.length;
-    parent.__selectedIndex = idx;
+    const selectedNode = parent.__selectedNode ?? siblings[0];
+    const idx = (siblings.indexOf(selectedNode) + delta + siblings.length) % siblings.length;
+    parent.__selectedNode = siblings[idx];
 
     this.renderAll();
   }
 
   _getChildrenAtLevel(level) {
-    let node = this.root;
-    for (let d = 0; d < level; d++) {
-      node = this._selectedChild(node);
-      if (!node) return [];
-    }
-    return node.children || [];
+    const node = this._traverseToLevel(level);
+    return node?.children || [];
   }
 
   _getParentAtLevel(level) {
+    return this._traverseToLevel(level) || { children: [] };
+  }
+
+  _traverseToLevel(level) {
     let node = this.root;
     for (let d = 0; d < level; d++) {
       node = this._selectedChild(node);
-      if (!node) return { children: [] };
+      if (!node) return null;
     }
     return node;
   }
 
-  // ------------------------------
-  // HELPERS
-  // ------------------------------
+  _selectedChild(node) {
+    return node?.__selectedNode ?? node?.children?.[0] ?? null;
+  }
 
+  _ensureSelected(node) {
+    if (!node.__selectedNode && node.children?.length) node.__selectedNode = node.children[0];
+  }
+
+  // HELPERS
   _create(tag, className = '') {
     const el = document.createElement(tag);
     if (className) el.className = className;
     return el;
-  }
-
-  // Ensure __selectedIndex is valid for a node
-  _selectedIndex(node) {
-    if (!node?.children?.length) return 0;
-    let idx = node.__selectedIndex ?? 0;
-    if (idx < 0 || idx >= node.children.length) idx = 0;
-    node.__selectedIndex = idx;
-    return idx;
-  }
-
-  // Return the currently selected child node
-  _selectedChild(node) {
-    return node?.children?.[this._selectedIndex(node)] || null;
   }
 }
