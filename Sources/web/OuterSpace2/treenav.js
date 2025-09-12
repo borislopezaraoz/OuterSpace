@@ -2,14 +2,14 @@
 class TreeNav {
 
   // constructor
-  constructor(tree, container, options = {}) {
+  constructor(tree, container, render, columnWidths) {
     if (!Array.isArray(tree)) throw new Error('tree must be an array');
     if (!container) throw new Error('Container not found');
 
     this.root = { items: tree, __selectedIndex: 0 };
     this.container = container;
-    this.render = options.render || (item => '<empty>');
-    this.columnWidths = options.columnWidths || [];
+    this.render = render || (item => '');
+    this.columnWidths = columnWidths || [];
     this.activeLevel = 0;
 
     this.renderAll();
