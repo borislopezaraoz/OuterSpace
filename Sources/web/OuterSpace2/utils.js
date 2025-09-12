@@ -1,8 +1,8 @@
 const $ = (id) => document.getElementById(id);
 
-// expands [['a','b'], action] into {a: action, b: action}
-const createKeyMap = (bindings) =>
-  Object.fromEntries(bindings.flatMap(([keys, action]) => keys.map((k) => [k, action])));
+// expands [['a','b'], value] into {a: value, b: value}
+const expandToMap = (pairs) =>
+  Object.fromEntries(pairs.flatMap(([keys, value]) => keys.map(k => [k, value])));
 
 // converts list of windows to a 2 level tree: workspaces -> windows
 const buildWorkspacesWindowsTree = (windows) => {

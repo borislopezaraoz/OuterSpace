@@ -1,32 +1,35 @@
 let currentNav = null;
+const activateNavKeyboard = (nav) => { currentNav = nav; };
 
-const activateNavKeyboard = (nav) => {
-  currentNav = nav;
-};
-
-// KEYBOARD BINDINGS: [keys] -> action
-const keyBindings = createKeyMap([
-  // Global bindings
+// KEY BINDINGS
+const keyBindings = expandToMap([
+  // Global
   [['T', 't'], () => nextTheme()],
   [['Escape'], () => exit()],
 
-  // Nav bindings (require currentNav)
-  [['ArrowUp', 'k'], () => currentNav?.previous()],
-  [['ArrowDown', 'j'], () => currentNav?.next()],
-  [['ArrowLeft', 'h'], () => currentNav?.parent()],
-  [['ArrowRight', 'l'], () => currentNav?.into()],
-  [[' ', 'Enter'], () => focusSelectedItem(currentNav)],
+  // Navigation (require currentNav)
+  [['ArrowUp', 'k', 'KeyK'], (nav) => nav?.previous()],
+  [['ArrowDown', 'j', 'KeyJ'], (nav) => nav?.next()],
+  [['ArrowLeft', 'h', 'KeyH'], (nav) => nav?.parent()],
+  [['ArrowRight', 'l', 'KeyL'], (nav) => nav?.into()],
+
+  // Focus selected item
+  [[' ', 'Enter'], (nav) => focusSelectedItem(nav)],
 ]);
 
 document.addEventListener('keydown', (e) => {
-  const action = keyBindings[e.key];
+  const keyId = e.altKey ? e.code : e.key;
+  const action = keyBindings[keyId];
   if (action) {
-    action();
+    action(currentNav);
     e.preventDefault();
   }
 });
 
-// focus selected item
+document.addEventListener('keyup', (e) => {
+  if (e.key === 'Alt' && currentNav) focusSelectedItem(currentNav);
+});
+
 const focusSelectedItem = (nav) => {
   if (!nav) return;
   const node = nav.getSelectedNode();

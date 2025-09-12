@@ -7,13 +7,17 @@ ex. file open sublime
 
 # TODO
 
+another shortcut -> focus level 0 workspaces
+release alt -> exit
+alt behaviour in general
+
 new UI:
+- MRU for windows and workspaces
 - fix round borders
 - fix sizes
 - focus -> or window preview in 3rd level?!
 - close window -> hide immediately and rename append `...closing` (in case is slow to close)
 - rename
-
 
 some apps should float, not belong to any workspace (or a special WS?), quick access
 ex. spotify, slack, trello
