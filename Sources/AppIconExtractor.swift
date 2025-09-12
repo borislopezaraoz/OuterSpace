@@ -48,11 +48,8 @@ public struct AppIconExtractor {
     // MARK: - Private Helpers
 
     private static func performExtraction(appListProvider: () -> [[String: Any]], to outputDir: URL) {
-        let start = CFAbsoluteTimeGetCurrent()
-
         let apps = appListProvider()
         let group = DispatchGroup()
-
         for app in apps.compactMap(appInfo) {
             group.enter()
             extractionQueue.async {
@@ -60,11 +57,7 @@ public struct AppIconExtractor {
                 group.leave()
             }
         }
-
         group.wait()
-
-        let elapsed = CFAbsoluteTimeGetCurrent() - start
-        print("✅ Extraction pass finished in \(String(format: "%.3f", elapsed)) seconds")
     }
 
     private static func appInfo(from dict: [String: Any]) -> (name: String, path: String)? {
