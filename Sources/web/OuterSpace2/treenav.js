@@ -1,122 +1,95 @@
-// TreeNav: interactive multi-level tree navigation with column rendering
+/**
+ * TreeNav: interactive multi-level tree navigation with column rendering.
+ *
+ * Usage:
+ *   - Construct with a tree of nodes, a container element, and optional render function.
+ *   - Each node can have:
+ *       - children: array of child nodes (formerly 'items')
+ *       - __selectedIndex: internal hint for the initially selected child
+ *   - Navigation API:
+ *       - previous() / next(): move selection among siblings
+ *       - parent(): move up a level
+ *       - into(): move down into selected child
+ *   - Selection:
+ *       - getSelectedNode(level): returns the currently selected node at a given depth
+ */
 class TreeNav {
-
-  // constructor
+  // ------------------------------
+  // PUBLIC API
+  // ------------------------------
+  
   constructor(tree, container, render, columnWidths) {
-    if (!Array.isArray(tree)) throw new Error('tree must be an array');
     if (!container) throw new Error('Container not found');
 
-    this.root = { items: tree, __selectedIndex: 0 };
-    this.container = container;
-    this.render = render || (item => '');
-    this.columnWidths = columnWidths || [];
-    this.activeLevel = 0;
+    this.root = tree;                     // root node
+    this.container = container;           // DOM container
+    this.render = render || (node => ''); // render function for each node
+    this.columnWidths = columnWidths || []; 
+    this.activeLevel = 0;                 // current navigation depth
 
     this.renderAll();
   }
 
-  // NAVIGATION
-  // move to previous sibling
+  // Navigation API
   previous() { this._moveSibling(-1); }
-  // move to next sibling
   next() { this._moveSibling(1); }
-  // move up to parent node
   parent() {
     if (this.activeLevel > 0) {
       this.activeLevel--;
       this.renderAll();
     }
   }
-  // move into currently selected child
   into() {
     const node = this.getSelectedNode(this.activeLevel);
-    if (node?.items?.length) {
+    if (node?.children?.length) {
       this.activeLevel++;
-      if (node.__selectedIndex === undefined) node.__selectedIndex = 0;
+      this._selectedIndex(node); // ensure valid index
       this.renderAll();
     }
   }
 
-  // SELECTION
-  // returns the node selected at given level
+  // Returns the selected node at a given level
   getSelectedNode(level = this.activeLevel) {
     let node = this.root;
     for (let d = 0; d <= level && node; d++) {
-      const idx = node.__selectedIndex ?? 0;
-      node = node.items[idx];
+      node = this._selectedChild(node);
     }
     return node || null;
   }
 
-  // PRIVATE NAVIGATION
-  // move selection along siblings
-  _moveSibling(delta) {
-    const nodes = this._getNodesAtLevel(this.activeLevel);
-    if (!nodes?.length) return;
-
-    const parent = this._getParentAtLevel(this.activeLevel);
-    let idx = parent.__selectedIndex ?? 0;
-    idx = (idx + delta + nodes.length) % nodes.length;
-    parent.__selectedIndex = idx;
-
-    this.renderAll();
-  }
-
-  // get nodes at a given level
-  _getNodesAtLevel(level) {
-    let node = this.root;
-    for (let d = 0; d < level; d++) {
-      const idx = node.__selectedIndex ?? 0;
-      node = node.items[idx];
-      if (!node) return [];
-    }
-    return node.items || [];
-  }
-
-  // get parent node at given level
-  _getParentAtLevel(level) {
-    let node = this.root;
-    for (let d = 0; d < level; d++) {
-      const idx = node.__selectedIndex ?? 0;
-      node = node.items[idx];
-      if (!node) return { items: [] };
-    }
-    return node;
-  }
-
+  // ------------------------------
   // RENDERING
-  // rebuild all columns
+  // ------------------------------
+
   renderAll() {
     this.container.innerHTML = '';
     const wrapper = this._create('div', 'tn-columns');
-    this._buildColumns().forEach((nodes, depth) => wrapper.appendChild(this._renderColumn(nodes, depth)));
+    this._buildColumns().forEach((children, depth) => {
+      wrapper.appendChild(this._renderColumn(children, depth));
+    });
     this.container.appendChild(wrapper);
   }
 
-  // build array of columns from tree
   _buildColumns() {
     const columns = [];
     let node = this.root;
-    while (node?.items?.length) {
-      columns.push(node.items);
-      const idx = node.__selectedIndex ?? 0;
-      node = node.items[idx];
+    while (node?.children?.length) {
+      columns.push(node.children);
+      node = this._selectedChild(node);
     }
     return columns;
   }
 
-  // render one column
-  _renderColumn(nodes, depth) {
+  _renderColumn(children, depth) {
     const col = this._create('div', 'tn-column');
     if (this.columnWidths[depth]) col.style.width = `${this.columnWidths[depth]}%`;
 
     const list = this._create('ul', 'tn-list');
-    nodes.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
+    children.forEach((node, idx) => list.appendChild(this._renderItem(node, depth, idx)));
     col.appendChild(list);
     return col;
   }
 
-  // render one item
   _renderItem(node, depth, idx) {
     const li = this._create('li');
     li.dataset.level = depth;
@@ -126,7 +99,7 @@ class TreeNav {
     itemEl.innerHTML = this.render(node);
 
     const parent = depth === 0 ? this.root : this._getParentAtLevel(depth);
-    const selectedIdx = parent.__selectedIndex ?? 0;
+    const selectedIdx = this._selectedIndex(parent);
 
     if (idx === selectedIdx) itemEl.classList.add('selected');
     if (this.activeLevel === depth && idx === selectedIdx) itemEl.classList.add('cursor');
@@ -135,10 +108,61 @@ class TreeNav {
     return li;
   }
 
-  // helper to create element
+  // ------------------------------
+  // PRIVATE NAVIGATION
+  // ------------------------------
+
+  _moveSibling(delta) {
+    const siblings = this._getChildrenAtLevel(this.activeLevel);
+    if (!siblings?.length) return;
+
+    const parent = this._getParentAtLevel(this.activeLevel);
+    let idx = this._selectedIndex(parent);
+    idx = (idx + delta + siblings.length) % siblings.length;
+    parent.__selectedIndex = idx;
+
+    this.renderAll();
+  }
+
+  _getChildrenAtLevel(level) {
+    let node = this.root;
+    for (let d = 0; d < level; d++) {
+      node = this._selectedChild(node);
+      if (!node) return [];
+    }
+    return node.children || [];
+  }
+
+  _getParentAtLevel(level) {
+    let node = this.root;
+    for (let d = 0; d < level; d++) {
+      node = this._selectedChild(node);
+      if (!node) return { children: [] };
+    }
+    return node;
+  }
+
+  // ------------------------------
+  // HELPERS
+  // ------------------------------
+
   _create(tag, className = '') {
     const el = document.createElement(tag);
     if (className) el.className = className;
     return el;
+  }
+
+  // Ensure __selectedIndex is valid for a node
+  _selectedIndex(node) {
+    if (!node?.children?.length) return 0;
+    let idx = node.__selectedIndex ?? 0;
+    if (idx < 0 || idx >= node.children.length) idx = 0;
+    node.__selectedIndex = idx;
+    return idx;
+  }
+
+  // Return the currently selected child node
+  _selectedChild(node) {
+    return node?.children?.[this._selectedIndex(node)] || null;
   }
 }
