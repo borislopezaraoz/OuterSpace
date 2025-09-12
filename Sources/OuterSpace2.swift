@@ -19,6 +19,7 @@ public class OuterSpace2 {
     }
 
     // MARK: - Message Handling
+
     private func sendMessageToHUD(_ rawMsg: String?) {
         guard let rawMsg else {
             print("No message to send")
@@ -36,13 +37,33 @@ public class OuterSpace2 {
             case "show": show(msg["height"] as? Int)
             case "log": print("JS:", msg["object"] ?? "<empty>")
             case "exit": hud.exit()
+            case "focusWindow": focusWindow(msg["windowId"] as? Int)
+            case "focusWorkspace": focusWorkspace(msg["workspace"] as? String)
             default: print("Unknown or missing action:", msg["action"] ?? "<nil>")
         }
     }
 
     // MARK: - Action Handlers
+
+    private func focusWindow(_ id: Int?) {
+        guard let id else { return }
+        withHUDProtection({ Aerospace.focus(windowId: id) },
+                          then: { self.hud.show(nil) })
+    }
+
+    private func focusWorkspace(_ workspace: String?) {
+        print("focus workspace")
+    }
+
     private func show(_ height: Int?) {
         hud.show(height)
+    }
+
+    // MARK: - Utilities
+    private func withHUDProtection(_ action: () -> Void, then: @escaping () -> Void) {
+        hud.preventExit()
+        action()
+        Utils.runAfterDelay(then)
     }
 
 }
