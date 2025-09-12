@@ -34,38 +34,40 @@ public class OuterSpace2 {
 
     private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
-            case "show": show(msg["height"] as? Int)
-            case "log": print("JS:", msg["object"] ?? "<empty>")
-            case "exit": hud.exit()
-            case "focusWindow": focusWindow(msg["windowId"] as? Int)
-            case "focusWorkspace": focusWorkspace(msg["workspace"] as? String)
+            case "show": show(msg)
+            case "log": log(msg)
+            case "exit": exit()
+            case "focusWindow": focusWindow(msg)
+            case "focusWorkspace": focusWorkspace(msg)
             default: print("Unknown or missing action:", msg["action"] ?? "<nil>")
         }
     }
 
     // MARK: - Action Handlers
 
-    private func focusWindow(_ id: Int?) {
-        guard let id else { return }
-        withHUDProtection({ Aerospace.focusWindow(id) },
-                          then: { self.hud.show(nil) })
+    private func focusWindow(_ msg: [String: Any]) {
+        guard let id = msg["windowId"] as? Int else { return }
+        exit()
+        Aerospace.focusWindow(id)
     }
 
-    private func focusWorkspace(_ workspace: String?) {
-        guard let workspace else { return }
-        withHUDProtection({ Aerospace.focusWorkspace(workspace) },
-                          then: { self.hud.show(nil) })
+    private func focusWorkspace(_ msg: [String: Any]) {
+        guard let workspace = msg["workspace"] as? String else { return }
+        exit()
+        Aerospace.focusWorkspace(workspace)
     }
 
-    private func show(_ height: Int?) {
+    private func exit() {
+        hud.exit()
+    }
+
+    private func log(_ msg: [String: Any]) {
+        let text = msg["text"] ?? "<empty>"
+        print("JS: \(text)")
+    }
+
+    private func show(_ msg: [String: Any]) {
+        let height = msg["height"] as? Int
         hud.show(height)
     }
-
-    // MARK: - Utilities
-    private func withHUDProtection(_ action: () -> Void, then: @escaping () -> Void) {
-        hud.preventExit()
-        action()
-        Utils.runAfterDelay(then)
-    }
-
 }

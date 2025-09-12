@@ -20,7 +20,7 @@ const handleMessageWindows = (windows) => {
     columnWidths: [20, 80],
     activeLevel: 1,
   });
-  navKeyboard(nav);
+  activateNavKeyboard(nav);
   show();
 };
 
