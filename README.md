@@ -18,10 +18,13 @@ another shortcut -> focus level 0 workspaces?
 new UI:
 - MRU for windows and workspaces
 - fix round borders
-- fix sizes
+- fix sizes, test long list of windows, scrollbars?
 - focus -> or window preview in 3rd level?!
 - close window -> hide immediately and rename append `...closing` (in case is slow to close)
 - rename
+
+clean up and removed dead code
+give up on previews? show windows previews as alt-tab?
 
 some apps should float, not belong to any workspace (or a special WS?), quick access
 ex. spotify, slack, trello
