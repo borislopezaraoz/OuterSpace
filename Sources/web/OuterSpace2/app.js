@@ -93,4 +93,7 @@ const renderItem = item =>
   item.kind === 'window'    ? renderWindow(item) :
   '<empty>';
 
-const renderWindow = win => `<img src="../AppIcons/${encodeURIComponent(win.appName)}.png"> ${win.title}`
+const renderWindow = win => {
+  const imgSrc = `../AppIcons/${encodeURIComponent(win.appName)}.png`;
+  return `<img src="${imgSrc}"> ${win.title || win.appName}`;
+}
