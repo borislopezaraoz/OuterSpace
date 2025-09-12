@@ -45,8 +45,7 @@ public class OuterSpace {
             case "focus": focus(msg["windowId"] as? Int)
             case "close": close(msg["windowId"] as? Int)
             case "mode": Aerospace.mode(msg["mode"] as? String)
-            case nil: print("Missing action in message")
-            case let unknown?: print("Unknown action:", unknown)
+            default: print("Unknown or missing action:", msg["action"] ?? "<nil>")
         }
     }
 

@@ -36,8 +36,7 @@ public class OuterSpace2 {
             case "show": show(msg["height"] as? Int)
             case "log": print("JS:", msg["object"] ?? "<empty>")
             case "exit": hud.exit()
-            case nil: print("Missing action in message")
-            case let unknown?: print("Unknown action:", unknown)
+            default: print("Unknown or missing action:", msg["action"] ?? "<nil>")
         }
     }
 
