@@ -9,7 +9,7 @@ class MRU {
 
   // Record usage of an item
   use(item) {
-    if (item?.[this.key] != null) this.ranking.set(item[this.key], this.counter++);
+    this.ranking.set(item[this.key], this.counter++);
   }
 
   // Sorts the array in-place, known items first (descending), unknown items last
