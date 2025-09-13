@@ -3,7 +3,7 @@ class MRU {
   ranking = new Map(); // key → rank (higher = newer)
   counter = 0; // increasing counter
 
-  constructor(key) {
+  constructor(key='id') {
     this.key = key;
   }
 

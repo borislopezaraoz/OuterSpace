@@ -10,13 +10,13 @@ const keyBindings = expandToMap([
   [['Escape'], () => exit()],
 
   // Navigation (require currentTree)
-  [['ArrowUp', 'k', 'KeyK'], (nav) => nav?.previous()],
-  [['ArrowDown', 'j', 'KeyJ'], (nav) => nav?.next()],
-  [['ArrowLeft', 'h', 'KeyH'], (nav) => nav?.parent()],
-  [['ArrowRight', 'l', 'KeyL'], (nav) => nav?.into()],
+  [['ArrowUp', 'k', 'KeyK'], (tree) => tree?.previous()],
+  [['ArrowDown', 'j', 'KeyJ'], (tree) => tree?.next()],
+  [['ArrowLeft', 'h', 'KeyH'], (tree) => tree?.parent()],
+  [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
 
   // Focus selected item
-  [[' ', 'Enter'], (nav) => focusSelectedNode(nav)],
+  [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
 ]);
 
 document.addEventListener('keydown', (e) => {
@@ -30,9 +30,9 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('keyup', (e) => e.key === 'Alt' && focusSelectedNode(currentTree));
 
-const focusSelectedNode = (nav) => {
-  if (!nav) return;
-  const node = nav.getSelectedNode();
+const focusSelectedNode = (tree) => {
+  if (!tree) return;
+  const node = tree.useSelectedNode();
   if (!node) return;
   focusNode(node);
 };

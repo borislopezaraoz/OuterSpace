@@ -17,8 +17,7 @@ window.receiveMessageFromSwift = (msg) => {
 
 const handleMessageWindows = ({ windows, focusedWindowId }) => {
   const root = buildTreeRoot(windows, focusedWindowId);
-  sortByMRUs(root, mrus);
-  const tree = new Tree(root, $('OuterSpace'), {
+  const tree = new MRUTree(root, $('OuterSpace'), {
     render: renderItem,
     columnWidths: [20, 80],
     activeLevel: 1
@@ -52,9 +51,9 @@ const buildTreeRoot = (items, focusedWindowId) => {
   };
 };
 
-const createWorkspace = (name) => ({
+const createWorkspace = (workspace) => ({
   kind: 'workspace',
-  name,
+  id: workspace,
   children: [],
 });
 
@@ -76,7 +75,7 @@ const sortByMRUs = (root, mrus) => {
 // RENDER
 
 const renderItem = (item) =>
-  item.kind === 'workspace' ? item.name : item.kind === 'window' ? renderWindow(item) : '<?>';
+  item.kind === 'workspace' ? item.id : item.kind === 'window' ? renderWindow(item) : '<?>';
 
 const renderWindow = (win) => `<img src="${icon(win?.appName)}"><span>${winLabel(win)}</span>`;
 const icon = (appName) => `../AppIcons/${encodeURIComponent(appName)}.png`;

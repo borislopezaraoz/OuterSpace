@@ -7,6 +7,10 @@ ex. file open sublime
 
 # TODO
 
+measure time from key press to HUD displayed
+
+Organize JS code better? modules?
+
 toggle alt behaviour
 in JS: config map with global config
 from swift send message set config key=value
