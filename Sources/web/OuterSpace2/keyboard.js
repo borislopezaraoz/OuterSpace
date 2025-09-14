@@ -1,38 +1,43 @@
-let currentTree = null;
-const activateTreeKeyboard = (tree) => {
-  currentTree = tree;
-};
-
 // KEY BINDINGS
 const keyBindings = expandToMap([
   // Global
   [['T', 't', 'KeyT'], () => nextTheme()],
   [['Escape'], () => exit()],
-
-  // Navigation (require currentTree)
+  // Navigation (require tree)
   [['ArrowUp', 'k', 'KeyK'], (tree) => tree?.previous()],
   [['ArrowDown', 'j', 'KeyJ'], (tree) => tree?.next()],
   [['ArrowLeft', 'h', 'KeyH'], (tree) => tree?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
-
-  // Focus selected item
   [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
 ]);
 
-document.addEventListener('keydown', (e) => {
-  const keyId = e.altKey ? e.code : e.key;
-  const action = keyBindings[keyId];
-  if (action) {
-    action(currentTree);
-    e.preventDefault();
-  }
-});
+let _keydownHandler, _keyupHandler;
 
-document.addEventListener('keyup', (e) => e.key === 'Alt' && focusSelectedNode(currentTree));
+const enableKeyboard = (tree) => {
+  _keydownHandler = replaceEventListener('keydown', _keydownHandler, (e) => {
+    const action = keyBindings[e.altKey ? e.code : e.key];
+    if (action) {
+      e.preventDefault();
+      action(tree);
+    }
+  });
 
+  _keyupHandler = replaceEventListener('keyup', _keyupHandler, (e) => {
+    if (e.key === 'Alt') {
+      e.preventDefault();
+      focusSelectedNode(tree);
+    }
+  });
+};
+
+const replaceEventListener = (type, oldHandler, newHandler) => {
+  document.removeEventListener(type, oldHandler);
+  document.addEventListener(type, newHandler);
+  return newHandler;
+};
+
+// Focus the currently selected node
 const focusSelectedNode = (tree) => {
-  if (!tree) return;
-  const node = tree.useSelectedNode();
-  if (!node) return;
-  focusNode(node);
+  const node = tree?.useSelectedNode();
+  if (node) focusNode(node);
 };

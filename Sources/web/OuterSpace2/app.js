@@ -22,7 +22,7 @@ const handleMessageWindows = ({ windows, focusedWindowId }) => {
     columnWidths: [20, 80],
     activeLevel: 1
   });
-  activateTreeKeyboard(tree);
+  enableKeyboard(tree);
   show();
 };
 
