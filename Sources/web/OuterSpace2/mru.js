@@ -14,6 +14,7 @@ class MRU {
 
   // Sorts the array in-place, known items first (descending), unknown items last
   sort(items) {
+    if (!items) return;
     if (!Array.isArray(items) || !items.length) return;
     items.sort((a, b) => {
       const rankA = this.ranking.get(a?.[this.key]);

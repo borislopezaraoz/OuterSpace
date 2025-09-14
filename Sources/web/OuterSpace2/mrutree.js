@@ -14,12 +14,9 @@ class MRUTree extends Tree {
   useSelectedNode() {
     let lastNode = null;
     MRUTree.#walkSelectedPathApplying(this.root, this.activeLevel, (node, level) => {
-      const mru = this.#mruFor(level);
-      mru.use(node);
-      mru.sort(node.children);
+      this.#mruFor(level).use(node);
       lastNode = node;
     });
-    this.renderAll();
     return lastNode;
   }
 
@@ -31,10 +28,7 @@ class MRUTree extends Tree {
 
   // Apply MRU recursively from root (for initial setup or full-tree re-sorting)
   #sortByMRU(root) {
-    MRUTree.#walkTreeApplying(root, (node, level) => {
-      if (!node.children?.length) return;
-      this.#mruFor(level).sort(node.children);
-    });
+    MRUTree.#walkTreeApplying(root, (node, level) => this.#mruFor(level).sort(node.children));
   }
 
   // Walk along the currently selected path
