@@ -1,4 +1,4 @@
-new project
+new project using Tree
 my own quicksilver
 browse file system
 find | fzf loop GUI
@@ -59,9 +59,9 @@ make OuterSpace a macos service (?), keep alive, autorestart on crash
   - in case HUD is getting in the way
 - feature: rename workspaces
 
-- cmd-v doesn't work when renaming window
+- bug: cmd-v doesn't work when renaming window
 
-- feature: persist window title overrides
+- feature: persist window title overrides & workspaces->windows
 - bug: when workspace is switched hud can end up in weird pinned/unpinned state
   looks unpinned but it is actually pinned
   for example: cmd-space slack enter
