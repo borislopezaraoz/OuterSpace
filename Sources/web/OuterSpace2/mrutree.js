@@ -17,6 +17,11 @@ class MRUTree extends Tree {
       this.#mruFor(level).use(node);
       lastNode = node;
     });
+    // MRUTree.#walkSelectedPathApplying(this.root, this.activeLevel, (node, level) => {
+    //   const mru = this.#mruFor(level);
+    //   mru.sort(node.children);
+    // });
+    // this.renderAll();
     return lastNode;
   }
 
@@ -35,7 +40,7 @@ class MRUTree extends Tree {
   static #walkSelectedPathApplying(root, activeLevel, callback) {
     let node = root;
     for (let level = 0; node && level <= activeLevel; level++) {
-      node = node.__selectedNode;
+      node = node.__selectedNode; // this line should be at the end of the loop
       if (!node) break;
       callback(node, level);
     }
