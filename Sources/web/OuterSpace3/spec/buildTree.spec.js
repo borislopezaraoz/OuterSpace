@@ -1,5 +1,3 @@
-import Node from '../src/Node.js';
-import Tree from '../src/Tree.js';
 import { buildTree } from '../src/buildTree.js';
 
 describe('buildTree', () => {

@@ -1,5 +1,3 @@
-import Node from './Node.js';
-import Tree from './Tree.js';
 import { buildTree } from './buildTree.js';
 
 // Sample data: multiple workspaces with multiple windows
@@ -70,5 +68,4 @@ export const sampleWindows = [
   },
 ];
 
-// Build a tree using focusedWindowID = 202
 export const workspaceTree = buildTree(sampleWindows, 29738);
