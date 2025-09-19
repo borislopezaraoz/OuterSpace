@@ -10,6 +10,7 @@ import Tree from './Tree.js';
 export function buildTree(items, focusedWindowID = null) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
+  let focusedNode = null; // save focused window node
 
   for (const item of items) {
     const wsID = item.workspace;
@@ -24,31 +25,27 @@ export function buildTree(items, focusedWindowID = null) {
 
     // --- Window node ---
     const makeSelected = item['window-id'] === focusedWindowID;
-    wsNode.addChild(createWindow(item), makeSelected);
+    const winNode = wsNode.addChild(createWindow(item), makeSelected);
+
+    if (makeSelected) focusedNode = winNode; // save reference
   }
 
   // --- Wrap in Tree ---
   const tree = new Tree(root);
 
-  // Set cursor to focused window if provided
-  if (focusedWindowID !== null) {
-    for (const wsNode of root.children) {
-      const winNode = wsNode.children.find(w => w.value.id === focusedWindowID);
-      if (winNode) {
-        tree.setCursor(winNode);
-        break;
-      }
-    }
-  } else {
-    // Default cursor: first workspace's selected child, or first child
-    tree.setCursor(root.getSelected() || root.children[0] || root);
-  }
+  // Set cursor directly
+  tree.setCursor(focusedNode || root.getSelected() || root.children[0] || null);
 
   return tree;
 }
 
 // --- Helper creators ---
-const createWorkspace = (workspace) => ({ kind: 'workspace', id: workspace });
+
+const createWorkspace = (workspace) => ({
+  kind: 'workspace',
+  id: workspace,
+});
+
 const createWindow = (item) => ({
   kind: 'window',
   id: item['window-id'],
