@@ -26,7 +26,7 @@ export function renderTree(tree, container, renderNode = node => node.value.kind
     });
 
     wrapper.appendChild(levelEl);
-    node = node.getSelected(); // go down to next level
+    node = node.selectedChild; // go down to next level
   }
 
   container.appendChild(wrapper);
