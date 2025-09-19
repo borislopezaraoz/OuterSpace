@@ -34,7 +34,7 @@ export default class Tree {
   }
 
   into() {
-    this.setCursor(this.#cursor?.getSelected() || this.#cursor?.firstChild);
+    this.setCursor(this.#cursor?.selectedChild || this.#cursor?.firstChild);
   }
 
   next() {

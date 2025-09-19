@@ -13,7 +13,7 @@ describe('Node', () => {
 
   it('starts with no children and no selection', () => {
     expect(root.children.length).toBe(0);
-    expect(root.getSelected()).toBeNull();
+    expect(root.selectedChild).toBeNull();
   });
 
   it('can add children', () => {
@@ -30,7 +30,7 @@ describe('Node', () => {
 
   it('can select a child on add', () => {
     const c1 = root.addChild('c1', true);
-    expect(root.getSelected()).toBe(c1);
+    expect(root.selectedChild).toBe(c1);
   });
 
   it('navigates selection with next()', () => {
@@ -58,7 +58,7 @@ describe('Node', () => {
   it('ignores next/previous on empty children', () => {
     expect(root.next()).toBeNull();
     expect(root.previous()).toBeNull();
-    expect(root.getSelected()).toBeNull();
+    expect(root.selectedChild).toBeNull();
   });
 
   it('throws if adding a Node instance directly', () => {

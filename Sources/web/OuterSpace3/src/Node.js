@@ -23,8 +23,8 @@ export default class Node {
   get selected() {
     return this.#selected;
   }
-  getSelected() {
-    return this.#selected !== null ? this.#children[this.#selected] : null;
+  get selectedChild() {
+    return this.#selected === null ? null : this.#children[this.#selected];
   }
   get firstChild() {
     return this.#children[0] || null;
@@ -43,12 +43,12 @@ export default class Node {
 
   next() {
     this.#moveSelection(1);
-    return this.getSelected();
+    return this.selectedChild;
   }
 
   previous() {
     this.#moveSelection(-1);
-    return this.getSelected();
+    return this.selectedChild;
   }
 
   // only for testing

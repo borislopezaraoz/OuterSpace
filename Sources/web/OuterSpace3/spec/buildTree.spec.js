@@ -28,7 +28,7 @@ describe('buildTree', () => {
 
   it('marks workspace-is-focused as selected', () => {
     const tree = buildTree(sampleItems);
-    const selectedWs = tree.root.getSelected();
+    const selectedWs = tree.root.selectedChild;
     expect(selectedWs.value.id).toBe('task2');
   });
 
@@ -37,12 +37,12 @@ describe('buildTree', () => {
     expect(tree.cursor.value.id).toBe(2);
 
     const ws1 = tree.root.children.find(c => c.value.id === 'task1');
-    expect(ws1.getSelected().value.id).toBe(2);
+    expect(ws1.selectedChild.value.id).toBe(2);
   });
 
   it('leaves windows unselected if no focusedWindowID given', () => {
     const tree = buildTree(sampleItems);
-    tree.root.children.forEach(ws => expect(ws.getSelected()).toBeNull());
+    tree.root.children.forEach(ws => expect(ws.selectedChild).toBeNull());
   });
 
   it('works with empty input', () => {
