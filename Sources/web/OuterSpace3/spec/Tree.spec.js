@@ -20,20 +20,18 @@ describe('Tree', () => {
     expect(tree.cursor).not.toBe(root);
   });
 
-  it('moves into selected child', () => {
+  it('moves into selected child, or first child if none selected', () => {
     const tree = new Tree(root);
     tree.into();
     expect(tree.cursor).toBe(w1a);
-  });
 
-  it('does not move into if no child is selected', () => {
     ws1._unselect();
-    const tree = new Tree(root);
+    tree.setCursor(ws1);
     tree.into();
-    expect(tree.cursor).toBe(ws1);
+    expect(tree.cursor).toBe(ws1.firstChild); // fallback to first child
   });
 
-  it('moves parent (but not to root)', () => {
+  it('moves parent (but never to root)', () => {
     const tree = new Tree(root);
     tree.into(); // ws1 -> w1a
     tree.parent();
@@ -65,7 +63,7 @@ describe('Tree', () => {
     expect(tree.cursor).toBe(w1a);
   });
 
-  it('pathToCursor returns full path from root to cursor', () => {
+  it('pathToCursor returns full path from root to cursor, excluding root', () => {
     const tree = new Tree(root);
     tree.setCursor(ws1);
     tree.into(); // ws1 -> w1a

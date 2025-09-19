@@ -20,7 +20,7 @@ export default class Tree {
 
   setCursor(node) {
     if (!node || node === this.#root) {
-      this.#cursor = this.#root.firstRootChild();
+      this.#cursor = this.#root.firstChild;
       return;
     }
     if (!this.#isInTree(node)) {
@@ -34,7 +34,7 @@ export default class Tree {
   }
 
   into() {
-    this.setCursor(this.#cursor?.getSelected() || this.#cursor?.#firstRootChild());
+    this.setCursor(this.#cursor?.getSelected() || this.#cursor?.firstChild);
   }
 
   next() {

@@ -10,39 +10,33 @@ import Tree from './Tree.js';
 export function buildTree(items, focusedWindowID = null) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
-  let focusedNode = null; // save focused window node
+  let focusedNode = null;
 
   for (const item of items) {
-    const wsID = item.workspace;
+    const { workspace: wsID, 'workspace-is-focused': wsFocused, 'window-id': winID } = item;
 
     // Workspace node
     let wsNode = workspaceMap.get(wsID);
     if (!wsNode) {
-      const makeSelected = item['workspace-is-focused'] === true;
-      wsNode = root.addChild(createWorkspace(wsID), makeSelected);
+      wsNode = root.addChild(createWorkspace(wsID), wsFocused);
       workspaceMap.set(wsID, wsNode);
     }
 
     // Window node
-    const makeSelected = item['window-id'] === focusedWindowID;
-    const winNode = wsNode.addChild(createWindow(item), makeSelected);
+    const winNode = wsNode.addChild(createWindow(item), winID === focusedWindowID);
 
-    if (makeSelected) focusedNode = winNode; // save reference
+    if (winID === focusedWindowID) focusedNode = winNode;
   }
 
   return new Tree(root, focusedNode);
 }
 
 // --- Helper creators ---
+const createWorkspace = (workspace) => ({ kind: 'workspace', id: workspace });
 
-const createWorkspace = (workspace) => ({
-  kind: 'workspace',
-  id: workspace,
-});
-
-const createWindow = (item) => ({
+const createWindow = ({ 'window-id': id, 'window-title': title, 'app-name': appName }) => ({
   kind: 'window',
-  id: item['window-id'],
-  title: item['window-title'],
-  appName: item['app-name'],
+  id,
+  title,
+  appName,
 });

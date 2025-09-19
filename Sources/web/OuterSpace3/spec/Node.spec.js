@@ -38,18 +38,10 @@ describe('Node', () => {
     const c2 = root.addChild('c2');
     const c3 = root.addChild('c3');
 
-    root.next();
-    expect(root.getSelected()).toBe(c1);
-
-    root.next();
-    expect(root.getSelected()).toBe(c2);
-
-    root.next();
-    expect(root.getSelected()).toBe(c3);
-
-    // wrap around
-    root.next();
-    expect(root.getSelected()).toBe(c1);
+    expect(root.next()).toBe(c1);
+    expect(root.next()).toBe(c2);
+    expect(root.next()).toBe(c3);
+    expect(root.next()).toBe(c1); // wrap around
   });
 
   it('navigates selection with previous()', () => {
@@ -57,23 +49,15 @@ describe('Node', () => {
     const c2 = root.addChild('c2');
     const c3 = root.addChild('c3');
 
-    root.previous();
-    expect(root.getSelected()).toBe(c3);
-
-    root.previous();
-    expect(root.getSelected()).toBe(c2);
-
-    root.previous();
-    expect(root.getSelected()).toBe(c1);
-
-    // wrap around
-    root.previous();
-    expect(root.getSelected()).toBe(c3);
+    expect(root.previous()).toBe(c3);
+    expect(root.previous()).toBe(c2);
+    expect(root.previous()).toBe(c1);
+    expect(root.previous()).toBe(c3); // wrap around
   });
 
   it('ignores next/previous on empty children', () => {
-    expect(() => root.next()).not.toThrow();
-    expect(() => root.previous()).not.toThrow();
+    expect(root.next()).toBeNull();
+    expect(root.previous()).toBeNull();
     expect(root.getSelected()).toBeNull();
   });
 
