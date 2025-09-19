@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tree Demo - Animal Kingdom</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; }
+  .tn-columns { display: flex; gap: 10px; }
+  .tn-column { border: 1px solid #ccc; padding: 5px; min-width: 150px; }
+  .tn-list { list-style: none; margin: 0; padding: 0; }
+  .tn-item { padding: 3px 5px; cursor: pointer; }
+  .tn-item.selected { background-color: #ddd; }
+  .tn-item.cursor { outline: 2px solid #0077ff; }
+</style>
+</head>
+<body>
+
+<h1>Tree Demo - Animal Kingdom</h1>
+<div id="tree-container"></div>
+
+<script type="module">
+// --- Node class ---
+class Node {
+  #value
+  #children = []
+  #selected = null
+  #parent = null
+
+  constructor(value) { this.#value = value }
+
+  get value() { return this.#value }
+  get parent() { return this.#parent }
+  get children() { return this.#children }
+  getSelected() { return this.#selected != null ? this.#children[this.#selected] : null }
+
+  addChild(value, makeSelected = false) {
+    if (value instanceof Node) throw new Error("addChild expects raw value")
+    const child = new Node(value)
+    child.#parent = this
+    this.#children.push(child)
+    if (makeSelected) this.#selected = this.#children.length - 1
+    return child
+  }
+
+  next()      { if (this.#children.length === 0) return; this.#selected = (this.#selected == null ? 0 : (this.#selected + 1) % this.#children.length) }
+  previous()  { if (this.#children.length === 0) return; this.#selected = (this.#selected == null ? this.#children.length-1 : (this.#selected -1 + this.#children.length)%this.#children.length) }
+}
+
+// --- Tree class ---
+class Tree {
+  constructor(root) {
+    this.root = root
+    this.cursor = root
+  }
+
+  moveUp() {
+    const parent = this.cursor.parent
+    if (!parent) return
+    const i = parent.children.indexOf(this.cursor)
+    if (i > 0) {
+      parent.#selected = i - 1
+      this.cursor = parent.children[i - 1]
+    }
+  }
+
+  moveDown() {
+    const parent = this.cursor.parent
+    if (!parent) return
+    const i = parent.children.indexOf(this.cursor)
+    if (i < parent.children.length - 1) {
+      parent.#selected = i + 1
+      this.cursor = parent.children[i + 1]
+    }
+  }
+
+  moveRight() {
+    if (!this.cursor.children.length) return
+    if (this.cursor.#selected == null) this.cursor.#selected = 0
+    this.cursor = this.cursor.children[this.cursor.#selected]
+  }
+
+  moveLeft() {
+    if (this.cursor.parent) this.cursor = this.cursor.parent
+  }
+
+  pathToCursor() {
+    const path = []
+    for (let node = this.cursor; node; node = node.parent) path.unshift(node)
+    return path
+  }
+}
+
+// --- Render function ---
+function renderTree(tree, container, renderItem = node => node.value) {
+  container.innerHTML = ''
+  const wrapper = create('div', 'tn-columns')
+  const path = tree.pathToCursor()
+
+  for (const node of path) {
+    const col = create('div', 'tn-column')
+    const list = create('ul', 'tn-list')
+
+    node.children.forEach((child, i) => {
+      const li = create('li')
+      const itemEl = create('div', 'tn-item')
+      itemEl.textContent = renderItem(child)
+      if (node.getSelected() === child) itemEl.classList.add('selected')
+      if (tree.cursor === child) itemEl.classList.add('cursor')
+      li.appendChild(itemEl)
+      list.appendChild(li)
+    })
+
+    col.appendChild(list)
+    wrapper.appendChild(col)
+  }
+
+  container.appendChild(wrapper)
+}
+
+function create(tag, className = '') {
+  const el = document.createElement(tag)
+  if (className) el.className = className
+  return el
+}
+
+// --- Build example tree ---
+const root = new Node('Animal Kingdom')
+const chordata = root.addChild('Chordata', true)
+const arthropoda = root.addChild('Arthropoda')
+
+const mammalia = chordata.addChild('Mammalia', true)
+const aves = chordata.addChild('Aves')
+const primates = mammalia.addChild('Primates', true)
+primates.addChild('Homo sapiens')
+primates.addChild('Pan troglodytes')
+mammalia.addChild('Carnivora')
+aves.addChild('Passeriformes')
+aves.addChild('Accipitriformes')
+
+const insects = arthropoda.addChild('Insects', true)
+const arachnids = arthropoda.addChild('Arachnids')
+insects.addChild('Coleoptera')
+insects.addChild('Diptera')
+arachnids.addChild('Araneae')
+arachnids.addChild('Scorpiones')
+
+// --- Tree instance ---
+const tree = new Tree(root)
+const container = document.getElementById('tree-container')
+renderTree(tree, container)
+
+// --- Keyboard navigation ---
+document.addEventListener('keydown', (e) => {
+  switch(e.key) {
+    case 'ArrowUp': tree.moveUp(); e.preventDefault(); break
+    case 'ArrowDown': tree.moveDown(); e.preventDefault(); break
+    case 'ArrowRight': tree.moveRight(); e.preventDefault(); break
+    case 'ArrowLeft': tree.moveLeft(); e.preventDefault(); break
+  }
+  renderTree(tree, container)
+})
+</script>
+
+</body>
+</html>
