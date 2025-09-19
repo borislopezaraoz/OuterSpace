@@ -4,13 +4,12 @@ export default class Tree {
   #root;
   #cursor;
 
-  constructor(root) {
+  constructor(root, cursor = null) {
     this.#root = root;
-    // cursor never starts at root
-    this.#cursor = root.getSelected() || root.children[0] || null;
+    this.setCursor(cursor);
   }
 
-  // --- Public API ---
+  // Public API
 
   get root() {
     return this.#root;
@@ -20,39 +19,52 @@ export default class Tree {
   }
 
   setCursor(node) {
-    // TODO check that node is in the tree
-    if (node === this.#root) return; // optionally prevent root
+    if (!node || node === this.#root) {
+      this.#cursor = this.#root.firstRootChild();
+      return;
+    }
+    if (!this.#isInTree(node)) {
+      throw new Error('Cursor must be set to a node within the tree.');
+    }
     this.#cursor = node;
   }
 
   parent() {
-    const p = this.#cursor?.parent;
-    if (p && p !== this.#root) this.#cursor = p;
+    this.setCursor(this.#cursor?.parent);
   }
 
   into() {
-    const child = this.#cursor?.getSelected();
-    if (child) this.#cursor = child;
+    this.setCursor(this.#cursor?.getSelected() || this.#cursor?.#firstRootChild());
   }
 
   next() {
-    this.#cursor?.parent?.next();
-    this.#cursor = this.#cursor?.parent?.getSelected() || this.#cursor;
+    this.setCursor(this.#cursor?.parent?.next());
   }
 
   previous() {
-    this.#cursor?.parent?.previous();
-    this.#cursor = this.#cursor?.parent?.getSelected() || this.#cursor;
+    this.setCursor(this.#cursor?.parent?.previous());
   }
 
   pathToCursor() {
-    if (!this.cursor || this.cursor === this.root) return [];
+    if (!this.#cursor || this.#cursor === this.#root) return [];
     const path = [];
-    let node = this.cursor;
-    while (node && node !== this.root) {
-      path.unshift(node); // prepend so order is root→…→cursor
+    let node = this.#cursor;
+    while (node && node !== this.#root) {
+      path.unshift(node);
       node = node.parent;
     }
-    return path; // list of Node instances, root excluded
+    return path;
+  }
+
+  // Private helpers
+
+  #isInTree(node) {
+    if (!node) return false;
+    let n = node;
+    while (n) {
+      if (n === this.#root) return true;
+      n = n.parent;
+    }
+    return false;
   }
 }

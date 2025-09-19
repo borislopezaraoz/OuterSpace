@@ -1,56 +1,77 @@
 // Represents a node with ordered children and one optional selection.
 export default class Node {
-  #value
-  #children = []
-  #selected = null
-  #parent = null
+  #value;
+  #children = [];
+  #selected = null;
+  #parent = null;
 
   constructor(value) {
-    this.#value = value
+    this.#value = value;
   }
 
-  // --- Public API ---
+  // Public API
 
-  get value() { return this.#value }
-  get children() { return this.#children }
-  get parent() { return this.#parent }
-  get selected() { return this.#selected }
-  getSelected() { return this.#selected !== null ? this.#children[this.#selected] : null }
-
+  get value() {
+    return this.#value;
+  }
+  get children() {
+    return this.#children;
+  }
+  get parent() {
+    return this.#parent;
+  }
+  get selected() {
+    return this.#selected;
+  }
+  getSelected() {
+    return this.#selected !== null ? this.#children[this.#selected] : null;
+  }
+  get firstChild() {
+    return this.#children[0] || null;
+  }
   addChild(value, makeSelected = false) {
     if (value && value.constructor === Node) {
-      throw new Error("addChild expects a raw value, not a Node instance.")
+      throw new Error('addChild expects a raw value, not a Node instance.');
     }
 
-    const child = new Node(value)
-    child.#parent = this
-    this.#children.push(child)
-    if (makeSelected) this.#selectIndex(this.#children.length - 1)
-    return child
+    const child = new Node(value);
+    child.#parent = this;
+    this.#children.push(child);
+    if (makeSelected) this.#selectIndex(this.#children.length - 1);
+    return child;
   }
 
-  next() { this.#moveSelection(1) }
-  previous() { this.#moveSelection(-1) }
+  next() {
+    this.#moveSelection(1);
+    return this.getSelected();
+  }
+
+  previous() {
+    this.#moveSelection(-1);
+    return this.getSelected();
+  }
 
   // only for testing
-  _unselect() { this.#selected = null }
+  _unselect() {
+    this.#selected = null;
+  }
 
-  // --- Private helpers ---
+  // Private helpers
   #selectIndex(index) {
-    this.#selected = this.#inBounds(index) ? index : null
+    this.#selected = this.#inBounds(index) ? index : null;
   }
 
   #moveSelection(step) {
-    const n = this.#children.length
-    if (n === 0) return
+    const n = this.#children.length;
+    if (n === 0) return;
     if (this.#selected === null) {
-      this.#selected = step > 0 ? 0 : n - 1
+      this.#selected = step > 0 ? 0 : n - 1;
     } else {
-      this.#selected = (this.#selected + step + n) % n
+      this.#selected = (this.#selected + step + n) % n;
     }
   }
 
   #inBounds(index) {
-    return index >= 0 && index < this.#children.length
+    return index >= 0 && index < this.#children.length;
   }
 }

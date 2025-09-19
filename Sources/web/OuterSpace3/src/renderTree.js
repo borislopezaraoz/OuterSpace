@@ -2,37 +2,31 @@
  * Render a Tree into a container
  * @param {Tree} tree - the Tree instance
  * @param {HTMLElement} container - the DOM element to render into
- * @param {function(Node): string} renderItem - optional function to render node content
+ * @param {function(Node): string} renderNode - optional function to render node content
  */
-export function renderTree(tree, container, renderItem = (node) => node.value.kind ?? node.value) {
+export function renderTree(tree, container, renderNode = node => node.value.kind) {
   container.innerHTML = '';
 
-  const wrapper = create('div', 'tn-columns');
-  const path = tree.pathToCursor(); // nodes from root -> cursor
+  if (!tree.cursor) return; // empty tree
 
-  // For each node in the path, render its children as a column
-  for (const node of path) {
-    const col = create('div', 'tn-column');
-    const list = create('ul', 'tn-list');
+  const wrapper = create('div', 'tree');
+  let node = tree.root;
 
-    node.children.forEach((child, i) => {
-      const li = create('li');
-      const itemEl = create('div', 'tn-item');
-      itemEl.innerHTML = renderItem(child);
+  while (node && node.children.length > 0) {
+    const levelEl = create('div', 'level');
 
-      if (node.selected === i) {
-        itemEl.classList.add('selected');
-      }
-      if (tree.cursor === child) {
-        itemEl.classList.add('cursor');
-      }
+    node.children.forEach((child, idx) => {
+      const nodeEl = create('div', 'node');
+      nodeEl.innerHTML = renderNode(child);
 
-      li.appendChild(itemEl);
-      list.appendChild(li);
+      if (node.selected === idx) nodeEl.classList.add('selected');
+      if (child === tree.cursor) nodeEl.classList.add('cursor');
+
+      levelEl.appendChild(nodeEl);
     });
 
-    col.appendChild(list);
-    wrapper.appendChild(col);
+    wrapper.appendChild(levelEl);
+    node = node.getSelected(); // go down to next level
   }
 
   container.appendChild(wrapper);

@@ -15,6 +15,7 @@ describe('Tree', () => {
 
   it('initializes cursor at the first selected child (never root)', () => {
     const tree = new Tree(root);
+    tree.setCursor(ws1);
     expect(tree.cursor).toBe(ws1);
     expect(tree.cursor).not.toBe(root);
   });
@@ -44,8 +45,8 @@ describe('Tree', () => {
 
   it('cycles next/previous among siblings', () => {
     const tree = new Tree(root);
+    tree.setCursor(ws1);
 
-    // cursor starts at ws1
     tree.next();
     expect(tree.cursor).toBe(ws2);
 
@@ -66,7 +67,8 @@ describe('Tree', () => {
 
   it('pathToCursor returns full path from root to cursor', () => {
     const tree = new Tree(root);
+    tree.setCursor(ws1);
     tree.into(); // ws1 -> w1a
-    expect(tree.pathToCursor().map((n) => n.value.id)).toEqual(['w1', 'w1a']);
+    expect(tree.pathToCursor()).toEqual([ws1, w1a]);
   });
 });

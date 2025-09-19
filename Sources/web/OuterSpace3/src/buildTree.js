@@ -15,7 +15,7 @@ export function buildTree(items, focusedWindowID = null) {
   for (const item of items) {
     const wsID = item.workspace;
 
-    // --- Workspace node ---
+    // Workspace node
     let wsNode = workspaceMap.get(wsID);
     if (!wsNode) {
       const makeSelected = item['workspace-is-focused'] === true;
@@ -23,20 +23,14 @@ export function buildTree(items, focusedWindowID = null) {
       workspaceMap.set(wsID, wsNode);
     }
 
-    // --- Window node ---
+    // Window node
     const makeSelected = item['window-id'] === focusedWindowID;
     const winNode = wsNode.addChild(createWindow(item), makeSelected);
 
     if (makeSelected) focusedNode = winNode; // save reference
   }
 
-  // --- Wrap in Tree ---
-  const tree = new Tree(root);
-
-  // Set cursor directly
-  tree.setCursor(focusedNode || root.getSelected() || root.children[0] || null);
-
-  return tree;
+  return new Tree(root, focusedNode);
 }
 
 // --- Helper creators ---
