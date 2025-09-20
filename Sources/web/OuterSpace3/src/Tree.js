@@ -23,9 +23,9 @@ export default class Tree {
 
   setCursor(cursor) {
     if (!this.#cursor && !cursor) this.#cursor = this.#root?.firstChild;
-    if (this.#cursor && (!cursor || cursor === this.#root)) return;
-    if (!this.#isInTree(cursor)) throw new Error('Cursor must be set to a node within the tree.');
-    this.#cursor = cursor;
+    else if (!cursor || cursor === this.#root) { /* no-op */ }
+    else if (!this.#isInTree(cursor)) throw new Error('Cursor must be inside the tree.');
+    else this.#cursor = cursor;
     this.render();
   }
 
