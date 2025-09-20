@@ -7,8 +7,6 @@
 export function renderTree(tree, container, renderNode = node => node.value.kind) {
   container.innerHTML = '';
 
-  if (!tree.cursor) return; // empty tree
-
   const wrapper = create('div', 'tree');
   let node = tree.root;
 
