@@ -1,7 +1,4 @@
-import { buildTree } from './buildTree.js';
-
-// Sample data: multiple workspaces with multiple windows
-export const sampleWindows = [
+export const testData = [
   {
     'app-name': 'GitHub Desktop',
     'window-id': 41755,
@@ -67,5 +64,3 @@ export const sampleWindows = [
     'workspace-is-focused': true,
   },
 ];
-
-export const workspaceTree = buildTree(sampleWindows, 29738);
