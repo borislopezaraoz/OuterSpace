@@ -1,5 +1,3 @@
-import Node from './Node.js';
-
 export default class Tree {
   #root;
   #cursor;
@@ -23,12 +21,14 @@ export default class Tree {
     this.#renderer = renderer;
   }
 
-  setCursor(node) {
-    if (!node || node === this.#root) node = this.#root.firstChild;
-    if (!this.#isInTree(node)) throw new Error('Cursor must be set to a node within the tree.');
-    this.#cursor = node;
+  setCursor(cursor) {
+    if (!this.#cursor && !cursor) this.#cursor = this.#root?.firstChild;
+    if (this.#cursor && (!cursor || cursor === this.#root)) return;
+    if (!this.#isInTree(cursor)) throw new Error('Cursor must be set to a node within the tree.');
+    this.#cursor = cursor;
     this.render();
   }
+
   render() {
     if (this.#renderer) this.#renderer(this);
   }
