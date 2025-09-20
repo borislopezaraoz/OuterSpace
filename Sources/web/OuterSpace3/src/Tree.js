@@ -3,6 +3,7 @@ import Node from './Node.js';
 export default class Tree {
   #root;
   #cursor;
+  #renderer;
 
   constructor(root, cursor = null) {
     this.#root = root;
@@ -18,15 +19,18 @@ export default class Tree {
     return this.#cursor;
   }
 
+  setRenderer(renderer) {
+    this.#renderer = renderer;
+  }
+
   setCursor(node) {
-    if (!node || node === this.#root) {
-      this.#cursor = this.#root.firstChild;
-      return;
-    }
-    if (!this.#isInTree(node)) {
-      throw new Error('Cursor must be set to a node within the tree.');
-    }
+    if (!node || node === this.#root) node = this.#root.firstChild;
+    if (!this.#isInTree(node)) throw new Error('Cursor must be set to a node within the tree.');
     this.#cursor = node;
+    this.render();
+  }
+  render() {
+    if (this.#renderer) this.#renderer(this);
   }
 
   parent() {
@@ -59,7 +63,7 @@ export default class Tree {
   // Private helpers
 
   #isInTree(node) {
-    if (!node) return false;
+    if (!node) return true;
     let n = node;
     while (n) {
       if (n === this.#root) return true;

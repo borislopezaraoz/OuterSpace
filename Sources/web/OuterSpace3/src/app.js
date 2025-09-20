@@ -9,4 +9,5 @@ function renderNode({ value: v }) {
 }
 
 const tree = buildTree(testData, 29738);
-renderTree(tree, $('tree-container'), renderNode);
+tree.setRenderer((t) => renderTree(t, $('tree-container'), renderNode));
+tree.render();
