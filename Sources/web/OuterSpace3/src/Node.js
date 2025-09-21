@@ -51,6 +51,13 @@ export default class Node {
     return this.selectedChild;
   }
 
+  use() {
+    const aux = this.parent.#children[0];
+    this.parent.#children[0] = this;
+    this.parent.#children[this.parent.#selected] = aux;
+    this.parent.#selected = 0;
+  }
+
   // only for testing
   _unselect() {
     this.#selected = null;

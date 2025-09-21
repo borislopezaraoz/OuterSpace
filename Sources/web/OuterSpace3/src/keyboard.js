@@ -7,6 +7,7 @@ const keyBindings = expandToMap([
   [['ArrowDown', 'j', 'KeyJ'], (tree) => tree?.next()],
   [['ArrowLeft', 'h', 'KeyH'], (tree) => tree?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
+  [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
 ]);
 
 let _keydownHandler;
@@ -26,4 +27,9 @@ const replaceEventListener = (type, oldHandler, newHandler) => {
   document.removeEventListener(type, oldHandler);
   document.addEventListener(type, newHandler);
   return newHandler;
+};
+
+const focusSelectedNode = (tree) => {
+  const node = tree?.useCursor();
+  // if (node) focusNode(node);
 };

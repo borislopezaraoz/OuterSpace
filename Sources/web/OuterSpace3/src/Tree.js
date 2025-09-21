@@ -49,6 +49,12 @@ export default class Tree {
     this.setCursor(this.#cursor?.parent?.previous());
   }
 
+  useCursor() {
+    this.#cursor.use();
+    this.render();
+    return this.#cursor;
+  }
+
   pathToCursor() {
     if (!this.#cursor || this.#cursor === this.#root) return [];
     const path = [];
