@@ -1,6 +1,8 @@
-// A node has a value, children nodes and a parent node.
-// One child node is selected.
-// User can move the selection: previous/next
+/**
+ * Node represents an element in a tree with ordered children and optional selection.
+ * Each Node stores a value, maintains a list of children, and tracks a selected child.
+ * The `use()` method moves the selected child to the top and propagates this action up the tree.
+ */
 export default class Node {
   #value;
   #children = [];
@@ -16,18 +18,23 @@ export default class Node {
   get value() {
     return this.#value;
   }
+
   get children() {
     return this.#children;
   }
+
   get parent() {
     return this.#parent;
   }
+
   get selected() {
-    return this.#selected ??= this.#children.length ? 0 : null;
+    return (this.#selected ??= this.#children.length ? 0 : null);
   }
+
   get selectedChild() {
     return this.#children[this.selected] || null;
   }
+
   addChild(value, makeSelected = false) {
     if (value && value.constructor === Node) {
       throw new Error('addChild expects a raw value, not a Node instance.');
@@ -50,6 +57,10 @@ export default class Node {
     return this.selectedChild;
   }
 
+  /**
+   * Moves the selected child to the first position in the parent.
+   * Updates the selection and propagates the action recursively up the tree.
+   */
   use() {
     const p = this.#parent;
     if (!p || p.selected === null) return;
@@ -72,6 +83,7 @@ export default class Node {
   #moveSelection(step) {
     const n = this.#children.length;
     if (n === 0) return;
+
     if (this.#selected === null) {
       this.#selected = step > 0 ? 0 : n - 1;
     } else {
