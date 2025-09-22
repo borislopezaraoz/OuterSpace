@@ -52,10 +52,11 @@ export default class Node {
   }
 
   use() {
-    if (!this.#parent) return;
-    this.#parent.#swapChildren(0, this.#parent.#selected);
-    this.#parent.#selectIndex(0);
-    this.#parent.use();
+    const p = this.#parent;
+    if (!p) return;
+    p.#swapChildren(0, p.#selected);
+    p.#selectIndex(0);
+    p.use();
   }
 
   // only for testing
@@ -65,8 +66,10 @@ export default class Node {
 
   // Private helpers
   #swapChildren(i, j) {
-    if (i === j || j === null) return;
-    [this.#children[i], this.#children[j]] = [this.#children[j], this.#children[i]];
+    if (i === null || j === null || i === j) return;
+    if (!this.#inBounds(i) ||!this.#inBounds(j)) return;
+    const c = this.#children;
+    [c[i], c[j]] = [c[j], c[i]];
   }
 
   #selectIndex(index) {
