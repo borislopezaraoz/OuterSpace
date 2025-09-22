@@ -24,10 +24,7 @@ export default class Node {
     return this.#selected;
   }
   get selectedChild() {
-    return this.#selected === null ? null : this.#children[this.#selected];
-  }
-  get firstChild() {
-    return this.#children[0] || null;
+    return this.#children[this.#selected ?? 0] || null;
   }
   addChild(value, makeSelected = false) {
     if (value && value.constructor === Node) {
