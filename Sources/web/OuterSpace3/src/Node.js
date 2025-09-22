@@ -1,4 +1,6 @@
-// Represents a node with ordered children and one optional selection.
+// A node has a value, children nodes and a parent node.
+// One child node is selected.
+// User can move the selection: previous/next
 export default class Node {
   #value;
   #children = [];
@@ -50,24 +52,18 @@ export default class Node {
 
   use() {
     const p = this.#parent;
-    if (!p || !p.#selected) return;
-    p.#swapChildren(0, p.#selected);
-    p.#selectIndex(0);
+    if (!p || p.selected === null) return;
+
+    const siblings = p.#children;
+    const i = p.selected;
+
+    siblings.unshift(siblings.splice(i, 1)[0]);
+    p.#selected = 0;
+
     p.use();
   }
 
-  // only for testing
-  _unselect() {
-    this.#selected = null;
-  }
-
   // Private helpers
-  #swapChildren(i, j) {
-    if (i === null || j === null || i === j) return;
-    if (!this.#inBounds(i) || !this.#inBounds(j)) return;
-    const c = this.#children;
-    [c[i], c[j]] = [c[j], c[i]];
-  }
 
   #selectIndex(index) {
     this.#selected = this.#inBounds(index) ? index : null;
