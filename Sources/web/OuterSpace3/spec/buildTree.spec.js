@@ -5,7 +5,7 @@ describe('buildTree', () => {
     { "app-name": "Chrome", "window-id": 1, "window-title": "Tab 1", "workspace": "task1", "workspace-is-focused": false },
     { "app-name": "Chrome", "window-id": 2, "window-title": "Tab 2", "workspace": "task1", "workspace-is-focused": false },
     { "app-name": "Terminal", "window-id": 3, "window-title": "Terminal A", "workspace": "task2", "workspace-is-focused": true },
-    { "app-name": "VSCode", "window-id": 4, "window-title": "Editor", "workspace": "task2", "workspace-is-focused": false },
+    { "app-name": "VSCode", "window-id": 4, "window-title": "Editor", "workspace": "task2", "workspace-is-focused": true },
   ];
 
   it('creates a root node with workspaces as children', () => {

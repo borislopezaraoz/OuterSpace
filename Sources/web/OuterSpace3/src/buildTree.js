@@ -27,7 +27,6 @@ export function buildTree(items, focusedWindowID = null) {
 
     if (winID === focusedWindowID) focusedNode = winNode;
   }
-
   return new Tree(root, focusedNode);
 }
 
