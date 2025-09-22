@@ -65,7 +65,7 @@ export default class Node {
 
   // Private helpers
   #swapChildren(i, j) {
-    if (i === j) return;
+    if (i === j || j === null) return;
     [this.#children[i], this.#children[j]] = [this.#children[j], this.#children[i]];
   }
 
