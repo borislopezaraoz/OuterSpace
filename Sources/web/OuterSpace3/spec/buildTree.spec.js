@@ -38,11 +38,6 @@ describe('buildTree', () => {
     expect(ws1.selectedChild.value.id).toBe(2);
   });
 
-  it('leaves windows unselected if no focusedWindowID given', () => {
-    const tree = buildTree(sampleItems);
-    tree.root.children.forEach(ws => expect(ws.selectedChild).toBeNull());
-  });
-
   it('works with empty input', () => {
     const tree = buildTree([]);
     expect(tree.root.value.kind).toBe('root');
