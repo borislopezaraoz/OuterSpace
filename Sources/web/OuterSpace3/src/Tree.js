@@ -29,10 +29,13 @@ export default class Tree {
   // If no cursor is provided and no current cursor exists, it defaults to the root's first child.
   // Throws if the node is not in the tree.
   setCursor(cursor) {
-    if (!this.#cursor && !cursor) this.#cursor = this.#root?.firstChild;
+    if (!this.#cursor && !cursor) this.#cursor = this.#root?.selectedChild;
     else if (!cursor || cursor === this.#root) { /* no-op */ }
     else if (!this.#isInTree(cursor)) throw new Error('Cursor must be inside the tree.');
-    else this.#cursor = cursor;
+    else {
+      this.#cursor = cursor;
+      this.#cursor.select();
+    }
     this.render();
   }
 

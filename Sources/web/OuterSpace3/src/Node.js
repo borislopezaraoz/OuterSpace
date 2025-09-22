@@ -57,6 +57,12 @@ export default class Node {
     return this.selectedChild;
   }
 
+  select() {
+    const p = this.#parent;
+    if (!p) return;
+    p.#selected = p.#children.indexOf(this);
+  }
+
   /**
    * Moves the selected child to the first position in the parent.
    * Updates the selection and propagates the action recursively up the tree.
