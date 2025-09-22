@@ -21,10 +21,10 @@ export default class Node {
     return this.#parent;
   }
   get selected() {
-    return this.#selected;
+    return this.#selected ??= this.#children.length ? 0 : null;
   }
   get selectedChild() {
-    return this.#children[this.#selected ?? 0] || null;
+    return this.#children[this.selected] || null;
   }
   addChild(value, makeSelected = false) {
     if (value && value.constructor === Node) {
@@ -50,7 +50,7 @@ export default class Node {
 
   use() {
     const p = this.#parent;
-    if (!p) return;
+    if (!p || !p.#selected) return;
     p.#swapChildren(0, p.#selected);
     p.#selectIndex(0);
     p.use();
@@ -64,7 +64,7 @@ export default class Node {
   // Private helpers
   #swapChildren(i, j) {
     if (i === null || j === null || i === j) return;
-    if (!this.#inBounds(i) ||!this.#inBounds(j)) return;
+    if (!this.#inBounds(i) || !this.#inBounds(j)) return;
     const c = this.#children;
     [c[i], c[j]] = [c[j], c[i]];
   }
