@@ -23,6 +23,14 @@ final class Main: NSObject, NSApplicationDelegate {
         AppIconExtractor.startExtraction(
             appListProvider: Aerospace.listApps, to: iconsPath)
 
+        let server = SimpleHTTPServer()
+        do {
+            let url = try server.start(exposing: Main.webPath.path)
+            print("Server running at \(url)")
+        } catch {
+            print("Failed to start server: \(error)")
+        }
+
         let app = NSApplication.shared
         let delegate = Main()
         app.delegate = delegate
