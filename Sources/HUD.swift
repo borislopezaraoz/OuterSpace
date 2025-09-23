@@ -8,7 +8,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private let panel: NSPanel
     private let webView: WKWebView
     private var visible = false
-    private var exitOnFocusLost = true
     private let processMessageFromJS: ([String: Any]) -> Void
 
     // MARK: - Public API
@@ -28,21 +27,13 @@ public class HUD: NSObject, WKScriptMessageHandler {
         Aerospace.mode("O")
         panel.makeKeyAndOrderFront(nil)
         visible = true
-        exitOnFocusLost = true
     }
 
-    /// Prevent the HUD from exiting automatically on focus lost
-    public func preventExit() {
-        exitOnFocusLost = false
-    }
-
-    /// exit the HUD panel if allowed
+    /// exit the HUD panel
     public func exit() {
-        if exitOnFocusLost {
-            Aerospace.mainMode()
-            panel.orderOut(nil)
-            visible = false
-        }
+        Aerospace.mainMode()
+        panel.orderOut(nil)
+        visible = false
     }
 
     public func isVisible() -> Bool {

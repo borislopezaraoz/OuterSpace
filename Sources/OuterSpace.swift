@@ -68,7 +68,6 @@ public class OuterSpace {
 
     // MARK: - Utilities
     private func withHUDProtection(_ action: () -> Void, then: @escaping () -> Void) {
-        hud.preventExit()
         action()
         Utils.runAfterDelay(then)
     }
