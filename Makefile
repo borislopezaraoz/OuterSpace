@@ -8,6 +8,7 @@
 #   make stop           → Stops the app
 #   make status         → Shows whether the app is running
 #   make clean          → Deletes build artifacts
+#   make release        → Builds the app in release mode (-O)
 
 APP_NAME       = OuterSpace
 
@@ -26,6 +27,8 @@ LAST_RESTART   = $(BUILD_DIR)/.last_restart
 IS_RUNNING     = pgrep -x "$(APP_NAME)" >/dev/null
 
 WATCH_FILES    := $(SRC) Info.plist $(WEB)
+
+SWIFTFLAGS ?= -Onone -g
 
 # 🧑‍💻 USER-FACING COMMANDS ------------------------
 
@@ -49,7 +52,7 @@ run: all
 stop:
 	@if $(IS_RUNNING); then \
 		echo "🛑 Stopping $(APP_NAME)..."; \
-		killall $(APP_NAME); \
+		pkill -x "$(APP_NAME)"; \
 		while $(IS_RUNNING); do \
 			sleep 0.2; \
 		done; \
@@ -69,38 +72,49 @@ clean:
 	@echo "🧹 Cleaning..."
 	@rm -rf $(BUILD_DIR)
 
+# Build in release mode
+release: clean
+	@$(MAKE) SWIFTFLAGS=-O all
+
 # Watch source files and restart on changes
 watch:
+	@command -v entr >/dev/null || { echo "❌ entr not found. Install with 'brew install entr'."; exit 1; }
 	@echo "👀 Watching source files for changes..."
 	@printf '%s\n' $(WATCH_FILES) | entr $(MAKE) restart
 
 # 🛠 INTERNAL TARGETS -----------------------------
 
 # Build app and resources
-$(STAMP): $(EXECUTABLE) Info.plist $(WEB)
+$(STAMP): $(EXECUTABLE) copy-resources
+	@touch $@
+
+copy-resources: Info.plist $(WEB)
 	@mkdir -p $(RESOURCES)
-	@cp -u Info.plist $(APP)/Contents/Info.plist
+	@cp Info.plist $(APP)/Contents/Info.plist
 	@mkdir -p $(RESOURCES)/web
 	@rsync -a --update --exclude='.DS_Store' $(WEB_DIR)/ $(RESOURCES)/web/
-	@touch $@
+	# TODO run esbuild
+	esbuild $(WEB_DIR)/OuterSpace3/main/app.js --bundle --outfile=$(WEB_DIR)/OuterSpace3/main/app.bundle.js --format=iife --sourcemap
 
 # Compile Swift sources
 $(EXECUTABLE): $(SRC)
 	@echo "🔧 Compiling Swift sources..."
 	@mkdir -p $(MACOS)
-	@swiftc -framework Cocoa -framework WebKit -o $@ $^ && \
+	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $^ && \
 	  echo "✅ Build complete." || { echo "❌ Build failed."; exit 1; }
 
 # Restart only when sources or resources changed
 $(LAST_RESTART): $(SRC) Info.plist $(WEB)
 	@$(MAKE) all
-	@echo "🔄 Changes detected. Restarting $(APP_NAME)..."
-	@if $(IS_RUNNING); then \
-		$(MAKE) stop; \
+	@if [ ! -f $@ ] || [ $(SRC) -nt $@ ] || [ Info.plist -nt $@ ] || [ $(WEB) -nt $@ ]; then \
+		echo "🔄 Changes detected. Restarting $(APP_NAME)..."; \
+		if $(IS_RUNNING); then \
+			$(MAKE) stop; \
+		fi; \
+		open $(APP); \
+		touch $@; \
+		$(MAKE) status; \
 	fi
-	@open $(APP)
-	@touch $@
-	@$(MAKE) status
 
 # Start the .app bundle (GUI mode)
 launch-app:
@@ -108,4 +122,4 @@ launch-app:
 	@open $(APP)
 	@$(MAKE) status
 
-.PHONY: all start restart run stop status clean launch-app watch
+.PHONY: all start restart run stop status clean release launch-app watch copy-resources
