@@ -12,8 +12,6 @@ final class Main: NSObject, NSApplicationDelegate {
         print("OuterSpace starting...")
 
         do {
-            // try Utils.ensureFolder(outerSpacePath.path)
-            // try Utils.recreateBundleFolder(named: "web", to: webPath)
             try Utils.ensureFolder(iconsPath.path)
         } catch {
             print("OuterSpace failed to start: \(error)")
@@ -30,7 +28,6 @@ final class Main: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        OuterSpace(Main.webPath, "OuterSpace").start()
         OuterSpace2(Main.webPath, "OuterSpace2").start()
         OuterSpace3(Main.webPath, "OuterSpace3").start()
         print("OuterSpace is ready!")
