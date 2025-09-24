@@ -1,4 +1,4 @@
-import { buildTree } from '../src/buildTree.js';
+import { buildTree } from '../main/buildTree.js';
 
 describe('buildTree', () => {
   const sampleItems = [

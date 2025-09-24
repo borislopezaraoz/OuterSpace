@@ -1,4 +1,4 @@
-import Node from '../src/Node.js';
+import Node from '../main/Node.js';
 
 describe('Node', () => {
   let root;

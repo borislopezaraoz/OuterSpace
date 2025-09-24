@@ -10,7 +10,7 @@ public class OuterSpace3 {
     public init(_ rootPath: URL, _ name: String) {
         self.name = name
         let webPath = rootPath.appendingPathComponent(name)
-        self.htmlPath = webPath.appendingPathComponent("app.html")
+        self.htmlPath = webPath.appendingPathComponent("main/app.html")
     }
 
     public func start() {
