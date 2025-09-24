@@ -4,9 +4,9 @@ const keyBindings = expandToMap([
   [['T', 't', 'KeyT'], () => nextTheme()],
   [['Escape'], () => exit()],
   // Navigation (require tree)
-  [['ArrowUp', 'k', 'KeyK'], (tree) => tree?.previous()],
-  [['ArrowDown', 'j', 'KeyJ'], (tree) => tree?.next()],
-  [['ArrowLeft', 'h', 'KeyH'], (tree) => tree?.parent()],
+  [['ArrowUp', 'i', 'KeyI'], (tree) => tree?.previous()],
+  [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
+  [['ArrowLeft', 'j', 'KeyJ'], (tree) => tree?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
   [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
 ]);
