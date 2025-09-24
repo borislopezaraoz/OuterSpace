@@ -9,18 +9,12 @@ ex. file open sublime
 
 npm install -g esbuild
 
-copying web files to ~/OuterSpace becomes a build task in Makefile not runtime
-it can be considered part of "installation"
-makes sense?
-simplify Swift code, no need to worry about copying web files
-Makefile copy web files directly to ~/OuterSpace (not app resources) and runs something like:
-  esbuild $(WEB_DIR)/OuterSpace3/src/app.js --bundle --outfile=$(WEB_DIR)/OuterSpace3/src/app.bundle.js --format=iife --sourcemap
-convert JS modules to one bundle -> no webserver needed, no CORS issues
-everything works
-need to split JS code: main/test
-test code should not go to "prod" (~/OuterSpace/web). lib code (jasmine) same
-we still want to test with modules and jasmine (with python server?)
-`npm jasmine` command in makefile
+
+merge Outerspaces to OuterSpace3:
+- from OuterSpace2 -> organize JS modules, keyboard, messages, MRU, CSS
+- from OuterSpace -> rename window
+- cleanup -> delete OuterSpace & OuterSpace2
+
 
 measure time from key press to HUD displayed
 
