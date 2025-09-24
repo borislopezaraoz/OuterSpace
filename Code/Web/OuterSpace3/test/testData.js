@@ -1,4 +1,4 @@
-const testData = [
+const windows = [
   {
     'app-name': 'GitHub Desktop',
     'window-id': 41755,
@@ -64,3 +64,11 @@ const testData = [
     'workspace-is-focused': true,
   },
 ];
+
+const msg = {
+  action: 'windows',
+  windows: windows,
+  focusedWindowId: 23414,
+};
+
+window.receiveMessageFromSwift(msg);
