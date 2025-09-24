@@ -7,7 +7,6 @@
 export function renderTree(tree, container, renderNode = node => node.value.kind) {
   container.innerHTML = '';
 
-  const wrapper = create('div', 'tree');
   let node = tree.root;
 
   while (node && node.children.length > 0) {
@@ -23,11 +22,10 @@ export function renderTree(tree, container, renderNode = node => node.value.kind
       levelEl.appendChild(nodeEl);
     });
 
-    wrapper.appendChild(levelEl);
+    container.appendChild(levelEl);
     node = node.selectedChild; // go down to next level
   }
 
-  container.appendChild(wrapper);
 }
 
 // --- helper ---

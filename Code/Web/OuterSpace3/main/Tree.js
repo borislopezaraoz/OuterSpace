@@ -25,6 +25,8 @@ export default class Tree {
     this.#renderer = renderer;
   }
 
+  // TODO fix bug: cursor should never be invisible
+
   // Sets the cursor to a specific node.
   // If no cursor is provided and no current cursor exists, it defaults to the root's first child.
   // Throws if the node is not in the tree.

@@ -10,6 +10,9 @@ const keyBindings = expandToMap([
   [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
 ]);
 
+// TODO fix bug: why cmd-v cmd-c cmd-l don't work?
+// TODO themes, rename/close window
+
 let _keydownHandler;
 
 export const enableKeyboard = (tree) => {
