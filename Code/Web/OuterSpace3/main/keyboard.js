@@ -1,5 +1,4 @@
-// expands [['a','b'], value] into {a: value, b: value}
-const expandToMap = (pairs) => Object.fromEntries(pairs.flatMap(([keys, value]) => keys.map((k) => [k, value])));
+import { expandToMap } from './utils.js';
 
 // KEY BINDINGS
 const keyBindings = expandToMap([
