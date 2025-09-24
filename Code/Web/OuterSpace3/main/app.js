@@ -12,13 +12,6 @@ function renderNode(node) {
   return v.kind === 'workspace' ? v.id : v.kind === 'window' ? v.title : `<wrong kind: ${v.kind}>`;
 }
 
-const tree = buildTree(testData, 29738);
-tree.setRenderer((t) => renderTree(t, $('tree'), renderNode));
-tree.render();
-enableKeyboard(tree);
-
-
-
 const send = (message) => {
    window.webkit?.messageHandlers?.sendMessageToSwift?.postMessage(message);
    console.log(message);
@@ -37,7 +30,6 @@ const toLogString = (value) => {
       };
     return val;
   };
-
   try {
     return JSON.stringify(value, replacer, 2);
   } catch {
@@ -46,8 +38,14 @@ const toLogString = (value) => {
 };
 
 const log = (value) => send({ action: 'log', text: toLogString(value) });
+const show = () => send({ action: 'show' });
 
 // RECEIVE MESSAGES
 window.receiveMessageFromSwift = (msg) => {
   log("message received");
+  const tree = buildTree(msg.windows, msg.focusedWindowId);
+  tree.setRenderer((t) => renderTree(t, $('tree'), renderNode));
+  tree.render();
+  enableKeyboard(tree);
+  show();
 };
