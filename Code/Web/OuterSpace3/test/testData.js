@@ -1,4 +1,4 @@
-export const testData = [
+const testData = [
   {
     'app-name': 'GitHub Desktop',
     'window-id': 41755,

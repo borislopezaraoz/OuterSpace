@@ -1,4 +1,3 @@
-import { testData } from './testData.js';
 import { buildTree } from './buildTree.js';
 import { renderTree } from './renderTree.js';
 import { enableKeyboard } from './keyboard.js';
