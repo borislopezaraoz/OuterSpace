@@ -7,10 +7,9 @@ public class OuterSpace3 {
 
     private var hud: HUD!
 
-    public init(_ rootPath: URL, _ name: String) {
+    public init(_ name: String, _ htmlPath: URL) {
         self.name = name
-        let webPath = rootPath.appendingPathComponent(name)
-        self.htmlPath = webPath.appendingPathComponent("main/app.html")
+        self.htmlPath = htmlPath
     }
 
     public func start() {

@@ -19,4 +19,21 @@ struct Utils {
             try fm.createDirectory(atPath: path, withIntermediateDirectories: true)
         }
     }
+
+    enum FileError: Error {
+        case doesNotExist(path: String)
+        case isDirectory(path: String)
+    }
+
+    /// Ensures that a file exists at the given URL. Throws if it does not exist or is a directory.
+    static func ensureFileExists(_ url: URL) throws {
+        var isDir: ObjCBool = false
+        if !FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir) {
+            throw FileError.doesNotExist(path: url.path)
+        }
+        if isDir.boolValue {
+            throw FileError.isDirectory(path: url.path)
+        }
+    }
+
 }

@@ -8,11 +8,16 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let webPath = outerSpacePath.appendingPathComponent("web")
     private static let iconsPath = webPath.appendingPathComponent("AppIcons")
 
+    private static let OUTER_SPACE3 = "OuterSpace3"
+    private static let outerSpace3HTMLPath =
+        webPath.appendingPathComponent("/\(OUTER_SPACE3)/main/app.html")
+
     static func main() {
         print("OuterSpace starting...")
 
         do {
             try Utils.ensureFolder(iconsPath.path)
+            try Utils.ensureFileExists(outerSpace3HTMLPath)
         } catch {
             print("OuterSpace failed to start: \(error)")
             exit(1)
@@ -29,7 +34,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         OuterSpace2(Main.webPath, "OuterSpace2").start()
-        OuterSpace3(Main.webPath, "OuterSpace3").start()
+        OuterSpace3(Main.OUTER_SPACE3, Main.outerSpace3HTMLPath).start()
         print("OuterSpace is ready!")
     }
 }
