@@ -101,8 +101,8 @@ $(STAMP_BUILD): $(EXECUTABLE) copy-info-plist
 
 # Copy only Info.plist into the app bundle
 copy-info-plist: $(INFO_PLIST)
-	@mkdir -p $(RESOURCES_DIR)
-	@cp $(INFO_PLIST) $(RESOURCES_DIR)/Info.plist
+	@mkdir -p $(APP_BUNDLE)/Contents
+	@cp $(INFO_PLIST) $(APP_BUNDLE)/Contents/Info.plist
 
 # Sync web files to the user's home directory
 install-web: $(WEB_INSTALLED)
