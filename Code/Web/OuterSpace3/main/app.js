@@ -5,8 +5,11 @@ import { enableKeyboard } from './keyboard.js';
 
 const $ = (id) => document.getElementById(id);
 
-function renderNode({ value: v }) {
-  return v.kind === 'workspace' ? v.id : v.kind === 'window' ? v.title : '<unknown>';
+function renderNode(node) {
+  if (!node) return "<node is null>";
+  const v = node.value;
+  if (!v) return "<value is null>";
+  return v.kind === 'workspace' ? v.id : v.kind === 'window' ? v.title : `<wrong kind: ${v.kind}>`;
 }
 
 const tree = buildTree(testData, 29738);
