@@ -2,14 +2,27 @@ new project using Tree
 my own quicksilver
 browse file system
 find | fzf loop GUI
-object action (predicate)
+object action (complement)
 ex. file open sublime
 
 # TODO
 
-measure time from key press to HUD displayed
+npm install -g esbuild
 
-Organize JS code better? modules?
+copying web files to ~/OuterSpace becomes a build task in Makefile not runtime
+it can be considered part of "installation"
+makes sense?
+simplify Swift code, no need to worry about copying web files
+Makefile copy web files directly to ~/OuterSpace (not app resources) and runs something like:
+  esbuild $(WEB_DIR)/OuterSpace3/src/app.js --bundle --outfile=$(WEB_DIR)/OuterSpace3/src/app.bundle.js --format=iife --sourcemap
+convert JS modules to one bundle -> no webserver needed, no CORS issues
+everything works
+need to split JS code: main/test
+test code should not go to "prod" (~/OuterSpace/web). lib code (jasmine) same
+we still want to test with modules and jasmine (with python server?)
+`npm jasmine` command in makefile
+
+measure time from key press to HUD displayed
 
 toggle alt behaviour
 in JS: config map with global config
@@ -25,7 +38,7 @@ new UI:
 - close window -> hide immediately and rename append `...closing` (in case is slow to close)
 - rename
 
-clean up and removed dead code
+clean up and remove dead code
 give up on previews? show windows previews as alt-tab?
 
 some apps should float, not belong to any workspace (or a special WS?), quick access
