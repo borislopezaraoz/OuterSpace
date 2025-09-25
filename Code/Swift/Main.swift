@@ -9,6 +9,9 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let iconsPath = webPath.appendingPathComponent("AppIcons")
 
     private static let OUTER_SPACE3 = "OuterSpace3"
+    // TODO outerspace3 won't be able to read app icons
+    // outerspace3 needs access to app icons, give access to all web?
+    // app.html convention or explicit?
     private static let outerSpace3HTMLPath =
         webPath.appendingPathComponent("/\(OUTER_SPACE3)/main/app.html")
 
