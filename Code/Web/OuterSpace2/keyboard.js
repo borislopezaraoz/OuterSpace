@@ -2,7 +2,7 @@
 const keyBindings = expandToMap([
   // Global
   [['T', 't', 'KeyT'], () => nextTheme()],
-  [['Escape'], () => exit()],
+  [['Escape', 'h', 'KeyH', 'Slash'], () => exit()],
   // Navigation (require tree)
   [['ArrowUp', 'i', 'KeyI'], (tree) => tree?.previous()],
   [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
