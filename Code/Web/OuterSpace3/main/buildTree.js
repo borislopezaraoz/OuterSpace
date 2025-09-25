@@ -35,7 +35,7 @@ const createWorkspace = (workspace) => ({ kind: 'workspace', id: workspace });
 
 const createWindow = ({ 'window-id': id, 'window-title': title, 'app-name': appName }) => ({
   kind: 'window',
-  id,
+  id: String(id),
   title,
   appName,
 });

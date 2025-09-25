@@ -2,7 +2,7 @@ import Foundation
 
 public enum Aerospace {
     
-    public static func focusWindow(_ windowId: Int) {
+    public static func focusWindow(_ windowId: String) {
         _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }
 

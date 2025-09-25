@@ -43,23 +43,13 @@ public class OuterSpace3 {
 
     private func focusNode(_ msg: [String: Any]) {
         guard let node = msg["node"] as? [String: Any] else { return }
+        guard let id = node["id"] as? String else { return }
+        exit()
         switch node["kind"] as? String {
-            case "window": focusWindow(node)
-            case "workspace": focusWorkspace(node)
+            case "window": Aerospace.focusWindow(id)
+            case "workspace": Aerospace.focusWorkspace(id)
             default: break
         }
-    }
-
-    private func focusWindow(_ node: [String: Any]) {
-        guard let id = node["id"] as? Int else { return }
-        exit()
-        Aerospace.focusWindow(id)
-    }
-
-    private func focusWorkspace(_ node: [String: Any]) {
-        guard let name = node["name"] as? String else { return }
-        exit()
-        Aerospace.focusWorkspace(name)
     }
 
     private func exit() {
