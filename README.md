@@ -8,7 +8,19 @@ ex. file open sublime
 # TODO
 
 npm install -g esbuild
+Go back to plain javascript (no modules)
+no need of npm, just copy js files to home
+jasmine can just run in the browser
+maybe class as namespaces instead of modules
+https://chatgpt.com/share/68d50c2f-b4c4-8005-bc9f-5070133eed3f
 
+- better logging? to file? swift standard logging?
+crashing! what happened?
+https://chatgpt.com/share/68d50c5b-026c-8005-8e55-621100bbb052
+
+fix bug: cursor never invisible
+when set cursor, select path to cursor
+https://chatgpt.com/share/68d50c96-f584-8005-bd88-546b7b376204
 
 merge Outerspaces to OuterSpace3:
 - from OuterSpace2 -> organize JS modules, keyboard, messages, MRU, CSS
@@ -48,8 +60,6 @@ personal: project1, project2
 drag & drop to reorganize quickly
 create & move workspaces quickly
 
-- better logging? to file? swift standard logging?
-crashing! what happened?
 
 make OuterSpace a macos service (?), keep alive, autorestart on crash
 
