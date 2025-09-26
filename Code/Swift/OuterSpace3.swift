@@ -36,7 +36,7 @@ public class OuterSpace3 {
 
     private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
-        case "show": show(msg)
+        case "show": hud.show(msg["height"] as? Int)
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
         case "exit": hud.exit()
         case "focusNode": focusNode(msg)
@@ -55,8 +55,4 @@ public class OuterSpace3 {
         }
     }
 
-    private func show(_ msg: [String: Any]) {
-        let height = msg["height"] as? Int
-        hud.show(height)
-    }
 }
