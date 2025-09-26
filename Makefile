@@ -138,4 +138,9 @@ launch-app:
 	@open $(APP_BUNDLE)
 	@$(MAKE) status
 
-.PHONY: all build install-web start restart run stop status clean release launch-app copy-info-plist
+# Stream OuterSpace logs live
+log:
+	@echo "📜 Streaming $(APP_NAME) logs..."
+	@log stream --predicate 'subsystem == "$(APP_NAME)"' --info --style compact
+
+.PHONY: all build install-web start restart run stop status clean release launch-app copy-info-plist log

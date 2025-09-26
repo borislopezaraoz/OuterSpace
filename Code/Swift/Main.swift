@@ -16,12 +16,10 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let outerSpace3HTMLPath =
         webPath.appendingPathComponent("/\(OUTERSPACE3)/main/app.html")
 
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.yourname.OuterSpace"
-    static let log = Logger(subsystem: subsystem, category: "Main")
+    static let log = Logger(subsystem: "OuterSpace", category: "Main")
 
     static func main() {
-        print(Bundle.main.bundleIdentifier)
-        log.info("\("OuterSpace XXXX...", privacy: .public)")
+        log.info("OuterSpace starting...")
 
         do {
             try Utils.ensureFolder(iconsPath.path)
