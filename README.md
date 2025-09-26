@@ -7,10 +7,6 @@ ex. file open sublime
 
 # TODO
 
-fix bug: cursor never invisible
-when set cursor, select path to cursor
-https://chatgpt.com/share/68d50c96-f584-8005-bd88-546b7b376204
-
 merge Outerspaces to OuterSpace3:
 - from OuterSpace2 -> organize JS modules, keyboard, messages, MRU, CSS!
 - from OuterSpace -> rename window
