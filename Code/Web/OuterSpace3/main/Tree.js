@@ -25,19 +25,19 @@ class Tree {
     this.#renderer = renderer;
   }
 
-  // TODO fix bug: cursor should never be invisible
-
   // Sets the cursor to a specific node.
   // If no cursor is provided and no current cursor exists, it defaults to the root's first child.
   // Throws if the node is not in the tree.
   setCursor(cursor) {
-    if (!this.#cursor && !cursor) this.#cursor = this.#root?.selectedChild;
-    else if (!cursor || cursor === this.#root) {
+    if (!this.#cursor && !cursor) {
+      this.#cursor = this.#root?.selectedChild;
+    } else if (!cursor || cursor === this.#root) {
       /* no-op */
-    } else if (!this.#isInTree(cursor)) throw new Error('Cursor must be inside the tree.');
-    else {
+    } else if (!this.#isInTree(cursor)) {
+      throw new Error('Cursor must be inside the tree.');
+    } else {
       this.#cursor = cursor;
-      this.#cursor.select();
+      this.#selectPathToRoot(cursor);
     }
     this.render();
   }
@@ -98,5 +98,11 @@ class Tree {
       n = n.parent;
     }
     return false;
+  }
+
+  #selectPathToRoot(node) {
+    for (let current = node; current; current = current.parent) {
+      current.select();
+    }
   }
 }
