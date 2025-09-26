@@ -3,7 +3,7 @@
  * Each Node stores a value, maintains a list of children, and tracks a selected child.
  * The `use()` method moves the selected child to the top and propagates this action up the tree.
  */
-export default class Node {
+class Node {
   #value;
   #children = [];
   #selected = null;

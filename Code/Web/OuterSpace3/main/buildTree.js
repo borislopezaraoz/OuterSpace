@@ -1,13 +1,10 @@
-import Node from './Node.js';
-import Tree from './Tree.js';
-
 /**
  * Build a Tree: root -> workspaces -> windows
  * @param {Array} items - list of window objects
  * @param {number|null} focusedWindowID - optional focused window id
  * @returns {Tree} tree with cursor
  */
-export function buildTree(items, focusedWindowID = null) {
+function buildTree(items, focusedWindowID = null) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
   let focusedNode = null;
@@ -31,11 +28,16 @@ export function buildTree(items, focusedWindowID = null) {
 }
 
 // --- Helper creators ---
-const createWorkspace = (workspace) => ({ kind: 'workspace', id: workspace });
 
-const createWindow = ({ 'window-id': id, 'window-title': title, 'app-name': appName }) => ({
-  kind: 'window',
-  id: String(id),
-  title,
-  appName,
-});
+function createWorkspace(workspace) {
+  return { kind: 'workspace', id: workspace };
+}
+
+function createWindow({ 'window-id': id, 'window-title': title, 'app-name': appName }) {
+  return {
+    kind: 'window',
+    id: String(id),
+    title,
+    appName,
+  };
+}

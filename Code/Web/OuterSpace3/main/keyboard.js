@@ -1,5 +1,3 @@
-import { expandToMap } from './utils.js';
-
 // KEY BINDINGS
 const keyBindings = expandToMap([
   [['ArrowUp', 'i', 'KeyI'], (tree) => tree?.previous()],
@@ -14,7 +12,7 @@ const keyBindings = expandToMap([
 
 let _keydownHandler;
 
-export const enableKeyboard = (tree) => {
+function enableKeyboard(tree) {
   if (!tree) return;
   _keydownHandler = replaceEventListener('keydown', _keydownHandler, (e) => {
     const action = keyBindings[e.altKey ? e.code : e.key];
@@ -23,15 +21,20 @@ export const enableKeyboard = (tree) => {
       action(tree);
     }
   });
-};
+}
 
-const replaceEventListener = (type, oldHandler, newHandler) => {
-  document.removeEventListener(type, oldHandler);
+function replaceEventListener(type, oldHandler, newHandler) {
+  if (oldHandler) document.removeEventListener(type, oldHandler);
   document.addEventListener(type, newHandler);
   return newHandler;
-};
+}
 
-const focusSelectedNode = (tree) => {
+function focusSelectedNode(tree) {
   const node = tree?.useCursor();
   // if (node) focusNode(node);
-};
+}
+
+// expands [['a','b'], value] into {a: value, b: value}
+function expandToMap(pairs) {
+  return Object.fromEntries(pairs.flatMap(([keys, value]) => keys.map((k) => [k, value])));
+}

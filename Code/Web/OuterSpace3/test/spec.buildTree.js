@@ -1,5 +1,3 @@
-import { buildTree } from '../main/buildTree.js';
-
 describe('buildTree', () => {
   const sampleItems = [
     { "app-name": "Chrome", "window-id": "1", "window-title": "Tab 1", "workspace": "task1", "workspace-is-focused": false },

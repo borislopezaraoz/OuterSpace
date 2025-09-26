@@ -1,6 +1,6 @@
 // Represents a tree with a root node, a cursor for navigation, and an optional renderer.
 // The cursor can move through the tree, and actions can be applied to the current cursor node.
-export default class Tree {
+class Tree {
   #root;
   #cursor;
   #renderer;
@@ -32,8 +32,9 @@ export default class Tree {
   // Throws if the node is not in the tree.
   setCursor(cursor) {
     if (!this.#cursor && !cursor) this.#cursor = this.#root?.selectedChild;
-    else if (!cursor || cursor === this.#root) { /* no-op */ }
-    else if (!this.#isInTree(cursor)) throw new Error('Cursor must be inside the tree.');
+    else if (!cursor || cursor === this.#root) {
+      /* no-op */
+    } else if (!this.#isInTree(cursor)) throw new Error('Cursor must be inside the tree.');
     else {
       this.#cursor = cursor;
       this.#cursor.select();

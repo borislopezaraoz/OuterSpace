@@ -1,9 +1,3 @@
-import { buildTree } from './buildTree.js';
-import { renderTree } from './renderTree.js';
-import { enableKeyboard } from './keyboard.js';
-import { log, show } from './messages.js'
-import { $ } from './utils.js';
-
 // RECEIVE MESSAGES
 window.receiveMessageFromSwift = (msg) => {
   try {
@@ -25,12 +19,11 @@ function handleMessageWindows({ windows, focusedWindowId }) {
   tree.render();
   enableKeyboard(tree);
   show();
-};
-
+}
 
 function renderNode(node) {
-  if (!node) return "<node is null>";
+  if (!node) return '<node is null>';
   const v = node.value;
-  if (!v) return "<value is null>";
+  if (!v) return '<value is null>';
   return v.kind === 'workspace' ? v.id : v.kind === 'window' ? v.title : `<wrong kind: ${v.kind}>`;
 }

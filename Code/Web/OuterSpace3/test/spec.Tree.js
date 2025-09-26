@@ -1,6 +1,3 @@
-import Node from '../main/Node.js';
-import Tree from '../main/Tree.js';
-
 describe('Tree', () => {
   let root, tree, c1, c2, c3;
 

@@ -4,7 +4,7 @@
  * @param {HTMLElement} container - the DOM element to render into
  * @param {function(Node): string} renderNode - optional function to render node content
  */
-export function renderTree(tree, container, renderNode = node => node.value.kind) {
+function renderTree(tree, container, renderNode = (node) => node.value.kind) {
   container.innerHTML = '';
 
   let node = tree.root;
@@ -25,7 +25,6 @@ export function renderTree(tree, container, renderNode = node => node.value.kind
     container.appendChild(levelEl);
     node = node.selectedChild; // go down to next level
   }
-
 }
 
 // --- helper ---

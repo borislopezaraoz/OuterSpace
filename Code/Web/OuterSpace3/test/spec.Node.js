@@ -1,5 +1,3 @@
-import Node from '../main/Node.js';
-
 describe('Node', () => {
   let root;
 
