@@ -27,8 +27,13 @@ merge Outerspaces to OuterSpace3:
 - from OuterSpace -> rename window
 - cleanup -> delete OuterSpace & OuterSpace2
 
-
 measure time from key press to HUD displayed
+
+keep 10 fixed workspaces: 12345 67890 || qwert yuiop
+rename workspaces and show them like:
+① task foo ② task bar ⓪ task bla
+etc https://symbl.cc/en/unicode/blocks/enclosed-alphanumerics/#subblock-2460
+
 
 toggle alt behaviour
 in JS: config map with global config
