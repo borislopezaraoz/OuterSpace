@@ -6,7 +6,7 @@
   <key>CFBundleName</key>
   <string>OuterSpace</string>
   <key>CFBundleIdentifier</key>
-  <string>com.outerspace.hud</string>
+  <string>OuterSpace</string>
   <key>CFBundleVersion</key>
   <string>1.0</string>
   <key>CFBundlePackageType</key>

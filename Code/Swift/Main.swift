@@ -1,3 +1,4 @@
+import os
 import Cocoa
 
 @main
@@ -15,8 +16,12 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let outerSpace3HTMLPath =
         webPath.appendingPathComponent("/\(OUTERSPACE3)/main/app.html")
 
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.yourname.OuterSpace"
+    static let log = Logger(subsystem: subsystem, category: "Main")
+
     static func main() {
-        print("OuterSpace starting...")
+        print(Bundle.main.bundleIdentifier)
+        log.info("\("OuterSpace XXXX...", privacy: .public)")
 
         do {
             try Utils.ensureFolder(iconsPath.path)
@@ -38,6 +43,6 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         OuterSpace2(Main.webPath, "OuterSpace2").start()
         OuterSpace3(Main.OUTERSPACE3, Main.outerSpace3HTMLPath).start()
-        print("OuterSpace is ready!")
+        Main.log.info("OuterSpace is ready!")
     }
 }
