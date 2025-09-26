@@ -1,4 +1,7 @@
+import os
 import Foundation
+
+private let log = Logger(subsystem: "OuterSpace", category: "SocketServer")
 
 /// A simple UNIX domain socket server that listens on a given path
 /// and passes received messages as strings to a callback.
@@ -18,7 +21,7 @@ public enum SocketServer {
         }
 
         listen(serverSocket, 10)
-        print("Server listening on \(path)")
+        log.info("Server listening on \(path)")
 
         acceptLoop(serverSocket, callback: callback)
     }

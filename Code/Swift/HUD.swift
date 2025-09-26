@@ -1,5 +1,8 @@
+import os
 import Cocoa
 import WebKit
+
+private let log = Logger(subsystem: "OuterSpace", category: "HUD")
 
 public class HUD: NSObject, WKScriptMessageHandler {
 
@@ -103,7 +106,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private static func loadPage(html: String, in webView: WKWebView) {
         let url = URL(fileURLWithPath: html)
         guard FileManager.default.fileExists(atPath: url.path) else {
-            print("Failed to load \(html)")
+            log.error("Failed to load \(html)")
             return
         }
         // allow reading one level above for app icons

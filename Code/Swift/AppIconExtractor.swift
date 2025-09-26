@@ -1,5 +1,8 @@
+import os
 import Foundation
 import AppKit
+
+private let log = Logger(subsystem: "OuterSpace", category: "AppIconExtractor")
 
 public struct AppIconExtractor {
 
@@ -135,7 +138,7 @@ public struct AppIconExtractor {
     }
 
     private static func fail(_ path: String, _ message: String) {
-        print("❌ \(path)")
-        print("    \(message)\n")
+        log.error("❌ \(path)")
+        log.error("    \(message)\n")
     }
 }

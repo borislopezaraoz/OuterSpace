@@ -1,4 +1,7 @@
+import os
 import Foundation
+
+private let log = Logger(subsystem: "OuterSpace", category: "CommandRunner")
 
 public struct CommandRunner {
     /// Executes a command string and returns the output
@@ -14,7 +17,7 @@ public struct CommandRunner {
             let error = readAndTrim(errorPipe)
 
             if process.terminationStatus != 0 || !error.isEmpty {
-                print("""
+                log.error("""
                 CommandRunner Error
                   Command : \(command)
                   Stderr  : \(error.isEmpty ? "<none>" : error)
@@ -26,7 +29,7 @@ public struct CommandRunner {
 
             return output
         } catch {
-            print("""
+            log.error("""
             CommandRunner Exception
               Command : \(command)
               Error   : \(error.localizedDescription)

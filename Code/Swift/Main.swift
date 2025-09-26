@@ -1,6 +1,8 @@
 import os
 import Cocoa
 
+private let log = Logger(subsystem: "OuterSpace", category: "Main")
+
 @main
 final class Main: NSObject, NSApplicationDelegate {
 
@@ -16,8 +18,6 @@ final class Main: NSObject, NSApplicationDelegate {
     private static let outerSpace3HTMLPath =
         webPath.appendingPathComponent("/\(OUTERSPACE3)/main/app.html")
 
-    static let log = Logger(subsystem: "OuterSpace", category: "Main")
-
     static func main() {
         log.info("OuterSpace starting...")
 
@@ -25,7 +25,7 @@ final class Main: NSObject, NSApplicationDelegate {
             try Utils.ensureFolder(iconsPath.path)
             try Utils.ensureFileExists(outerSpace3HTMLPath)
         } catch {
-            print("OuterSpace failed to start: \(error)")
+            log.error("OuterSpace failed to start: \(error)")
             exit(1)
         }
 
@@ -41,6 +41,6 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         OuterSpace2(Main.webPath, "OuterSpace2").start()
         OuterSpace3(Main.OUTERSPACE3, Main.outerSpace3HTMLPath).start()
-        Main.log.info("OuterSpace is ready!")
+        log.info("OuterSpace is ready!")
     }
 }

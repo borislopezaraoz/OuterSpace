@@ -1,4 +1,7 @@
+import os
 import Cocoa
+
+private let logger = Logger(subsystem: "OuterSpace", category: "OuterSpace3")
 
 public class OuterSpace3 {
 
@@ -21,11 +24,11 @@ public class OuterSpace3 {
 
     private func sendMessageToHUD(_ rawMsg: String?) {
         guard let rawMsg else {
-            print("No message to send")
+            logger.error("No message to send")
             return
         }
         guard let msg = Utils.jsonStringToDictionary(rawMsg) else {
-            print("Invalid JSON string: \(rawMsg)")
+            logger.error("Invalid JSON string: \(rawMsg)")
             return
         }
         self.hud.sendMessageToJS(msg)
@@ -37,7 +40,7 @@ public class OuterSpace3 {
         case "log": log(msg)
         case "exit": exit()
         case "focusNode": focusNode(msg)
-        default: print("Unknown action:", msg["action"] ?? "<nil>")
+        default: logger.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
     }
 
@@ -57,8 +60,7 @@ public class OuterSpace3 {
     }
 
     private func log(_ msg: [String: Any]) {
-        let text = msg["text"] ?? "<empty>"
-        print("JS: \(text)")
+        logger.info("JS: \(msg["text"] as? String ?? "<empty>")")
     }
 
     private func show(_ msg: [String: Any]) {
