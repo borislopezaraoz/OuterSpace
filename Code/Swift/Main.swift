@@ -1,7 +1,7 @@
 import os
 import Cocoa
 
-private let log = Logger(subsystem: "OuterSpace", category: "Main")
+private let log = PublicLogger(subsystem: "OuterSpace", category: "Main")
 
 @main
 final class Main: NSObject, NSApplicationDelegate {

@@ -7,10 +7,6 @@ ex. file open sublime
 
 # TODO
 
-- better logging? to file? swift standard logging?
-crashing! what happened?
-https://chatgpt.com/share/68d50c5b-026c-8005-8e55-621100bbb052
-
 fix bug: cursor never invisible
 when set cursor, select path to cursor
 https://chatgpt.com/share/68d50c96-f584-8005-bd88-546b7b376204

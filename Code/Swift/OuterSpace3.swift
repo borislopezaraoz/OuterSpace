@@ -1,7 +1,7 @@
 import os
 import Cocoa
 
-private let log = Logger(subsystem: "OuterSpace", category: "OuterSpace3")
+private let log = PublicLogger(subsystem: "OuterSpace", category: "OuterSpace3")
 
 public class OuterSpace3 {
 
