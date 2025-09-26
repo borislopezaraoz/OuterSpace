@@ -27,7 +27,8 @@ function renderTree(tree, container, renderNode = (node) => node.value.kind) {
   }
 }
 
-// --- helper ---
+// HELPERS
+
 function create(tag, className = '') {
   const el = document.createElement(tag);
   if (className) el.className = className;

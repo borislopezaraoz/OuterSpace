@@ -15,7 +15,7 @@ window.receiveMessageFromSwift = (msg) => {
 
 function handleMessageWindows({ windows, focusedWindowId }) {
   const tree = buildTree(windows, focusedWindowId);
-  tree.setRenderer((t) => renderTree(t, $('tree'), renderNode));
+  tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode));
   tree.render();
   enableKeyboard(tree);
   show();

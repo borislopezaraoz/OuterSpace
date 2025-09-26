@@ -27,7 +27,7 @@ function buildTree(items, focusedWindowID = null) {
   return new Tree(root, focusedNode);
 }
 
-// --- Helper creators ---
+// --- HELPERS ---
 
 function createWorkspace(workspace) {
   return { kind: 'workspace', id: workspace };
