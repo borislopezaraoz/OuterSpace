@@ -112,7 +112,6 @@ $(WEB_INSTALLED): $(WEB_FILES)
 	@mkdir -p "$(USER_WEB_DIR)"
 	# Sync files, keeping unrelated folders untouched
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/"
-	@esbuild $(USER_WEB_DIR)/OuterSpace3/main/app.js --bundle --outfile=$(USER_WEB_DIR)/OuterSpace3/main/app.bundle.js --format=iife --sourcemap || true
 	@touch $@
 
 # Compile Swift sources
