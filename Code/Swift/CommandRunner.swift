@@ -36,14 +36,13 @@ public struct CommandRunner {
         }
     }
 
-
     private static func createProcess(_ command: String, _ outputPipe: Pipe, _ errorPipe: Pipe) -> Process {
-        let p = Process()
-        p.launchPath = "/bin/sh"
-        p.arguments = ["-c", command]
-        p.standardOutput = outputPipe
-        p.standardError = errorPipe
-        return p
+        let process = Process()
+        process.launchPath = "/bin/sh"
+        process.arguments = ["-c", command]
+        process.standardOutput = outputPipe
+        process.standardError = errorPipe
+        return process
     }
 
     private static func readAndTrim(_ pipe: Pipe) -> String {

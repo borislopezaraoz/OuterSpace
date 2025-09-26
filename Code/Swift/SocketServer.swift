@@ -48,8 +48,13 @@ public enum SocketServer {
                 var buffer = [UInt8](repeating: 0, count: 1024 * 1024)
                 let bytesRead = read(clientFD, &buffer, buffer.count)
                 if bytesRead > 0 {
-                    let message = String(decoding: buffer.prefix(bytesRead), as: UTF8.self)
-                    callback(message)
+                    let bytes = buffer.prefix(bytesRead)
+                    if let message = String(data: Data(bytes), encoding: .utf8) {
+                        callback(message)
+                    } else {
+                        let hex = bytes.map { String(format: "%02X", $0) }.joined(separator: " ")
+                        print("❌ Invalid UTF-8 received (\(bytesRead) bytes): [\(hex)]")
+                    }
                 }
 
                 close(clientFD)

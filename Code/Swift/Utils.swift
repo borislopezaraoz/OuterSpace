@@ -14,9 +14,9 @@ struct Utils {
 
     /// Ensures a folder exists at the given path, creating it if necessary.
     static func ensureFolder(_ path: String) throws {
-        let fm = FileManager.default
-        if !fm.fileExists(atPath: path) {
-            try fm.createDirectory(atPath: path, withIntermediateDirectories: true)
+        let fileManager = FileManager.default
+        if !fileManager.fileExists(atPath: path) {
+            try fileManager.createDirectory(atPath: path, withIntermediateDirectories: true)
         }
     }
 

@@ -33,11 +33,11 @@ public class OuterSpace3 {
 
     private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
-            case "show": show(msg)
-            case "log": log(msg)
-            case "exit": exit()
-            case "focusNode": focusNode(msg)
-            default: print("Unknown action:", msg["action"] ?? "<nil>")
+        case "show": show(msg)
+        case "log": log(msg)
+        case "exit": exit()
+        case "focusNode": focusNode(msg)
+        default: print("Unknown action:", msg["action"] ?? "<nil>")
         }
     }
 
@@ -46,9 +46,9 @@ public class OuterSpace3 {
         guard let id = node["id"] as? String else { return }
         exit()
         switch node["kind"] as? String {
-            case "window": Aerospace.focusWindow(id)
-            case "workspace": Aerospace.focusWorkspace(id)
-            default: break
+        case "window": Aerospace.focusWindow(id)
+        case "workspace": Aerospace.focusWorkspace(id)
+        default: break
         }
     }
 

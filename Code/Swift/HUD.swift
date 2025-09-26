@@ -23,7 +23,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     /// Show the HUD panel with optional height adjustment
     public func show(_ height: Int?) {
-        if let h = height { changeHeight(to: CGFloat(h)) }
+        if let height = height { changeHeight(to: CGFloat(height)) }
         Aerospace.mode("O")
         panel.makeKeyAndOrderFront(nil)
         visible = true
@@ -48,7 +48,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     // MARK: - WKScriptMessageHandler
 
-    public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+    public func userContentController(_ userContentController: WKUserContentController,
+                                      didReceive message: WKScriptMessage) {
         guard let messageObject = message.body as? [String: Any] else { return }
         processMessageFromJS(messageObject)
     }
