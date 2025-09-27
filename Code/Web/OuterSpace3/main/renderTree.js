@@ -6,31 +6,31 @@
  */
 function renderTree(tree, container, renderNode = (node) => node.value.kind) {
   container.innerHTML = '';
-
   let node = tree.root;
-
   while (node && node.children.length > 0) {
-    const levelEl = create('div', 'level');
-
-    node.children.forEach((child, idx) => {
-      const nodeEl = create('div', 'node');
-      nodeEl.innerHTML = renderNode(child);
-
-      if (node.selected === idx) nodeEl.classList.add('selected');
-      if (child === tree.cursor) nodeEl.classList.add('cursor');
-
-      levelEl.appendChild(nodeEl);
+    const levelElement = createElement('level');
+    container.appendChild(levelElement);
+    node.children.forEach((child) => {
+      levelElement.appendChild(
+        createNodeElement(child, renderNode, node.selectedChild === child, child === tree.cursor),
+      );
     });
-
-    container.appendChild(levelEl);
-    node = node.selectedChild; // go down to next level
+    node = node.selectedChild;
   }
 }
 
 // HELPERS
 
-function create(tag, className = '') {
-  const el = document.createElement(tag);
+function createElement(className = '', innerHTML = '') {
+  const el = document.createElement('div');
   if (className) el.className = className;
+  if (innerHTML) el.innerHTML = innerHTML;
   return el;
+}
+
+function createNodeElement(node, renderNode, isSelected, isCursor) {
+  const div = createElement('node', renderNode(node));
+  div.classList.toggle('selected', isSelected);
+  div.classList.toggle('cursor', isCursor);
+  return div;
 }
