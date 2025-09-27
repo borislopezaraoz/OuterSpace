@@ -9,7 +9,7 @@ ex. file open sublime
 
 merge Outerspaces to OuterSpace3:
 - from OuterSpace2 -> organize JS modules, keyboard, messages, MRU, CSS!
-- from OuterSpace -> rename window
+- from OuterSpace -> rename & close window
 - cleanup -> delete OuterSpace & OuterSpace2
 
 measure time from key press to HUD displayed
