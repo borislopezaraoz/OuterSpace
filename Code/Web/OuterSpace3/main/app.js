@@ -25,5 +25,13 @@ function renderNode(node) {
   if (!node) return '<node is null>';
   const v = node.value;
   if (!v) return '<value is null>';
-  return v.kind === 'workspace' ? v.id : v.kind === 'window' ? v.title : `<wrong kind: ${v.kind}>`;
+  return v.kind === 'workspace' ? v.id : v.kind === 'window' ? renderWindow(v) : `<wrong kind: ${v.kind}>`;
+}
+
+
+function renderWindow(win) {
+  return `
+    <img src="../../AppIcons/${encodeURIComponent(win?.appName)}.png">
+    <span>${win?.title || win?.appName}</span>
+  `;
 }
