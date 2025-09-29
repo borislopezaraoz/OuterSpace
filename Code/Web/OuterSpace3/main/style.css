@@ -8,12 +8,24 @@
   --tree-cursor-text-color: #000000;
   --tree-font-family: "Share Tech Mono", monospace;
 
+  /* Font & spacing */
   --tree-font-size: 3vh;
   --tree-gap: 1vh;
+
+  /* Node dimensions */
   --tree-node-min-height: 4vh;
-  --tree-icon-size: 4vh;
-  --tree-padding: 2vh;
+  --tree-node-padding-vertical: 0.8vh;
+  --tree-node-padding-horizontal: 1.2vh;
   --tree-node-border-thickness: 0.1vh;
+
+  /* Level border */
+  --tree-level-border-thickness: 0.3vh;
+
+  /* Icon size */
+  --tree-icon-size: 4vh;
+
+  /* Tree padding */
+  --tree-padding: 2vh;
 }
 
 body {
@@ -26,7 +38,6 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
 }
 
 .tree {
@@ -44,13 +55,14 @@ body {
   flex-direction: column;
   flex: 1 1 0;
   min-width: 0;
+  border: var(--tree-level-border-thickness) solid var(--tree-border-color);
 }
 
 .node {
   display: flex;
   align-items: center;
   gap: var(--tree-gap);
-  padding: 0.8vh 1.2vh;
+  padding: var(--tree-node-padding-vertical) var(--tree-node-padding-horizontal);
   min-height: var(--tree-node-min-height);
   white-space: nowrap;
   overflow: hidden;
@@ -67,7 +79,7 @@ body {
 
 .node .title {
   flex: 1 1 0;
-  min-width: 0; /* critical for ellipsis */
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
