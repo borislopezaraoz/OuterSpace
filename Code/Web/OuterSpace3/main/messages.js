@@ -9,9 +9,8 @@ function log(value) {
    send({ action: 'log', text: toLogString(value) });
 }
 
-// TODO rename hide
-function exit() {
-   send({ action: 'exit' });
+function hide() {
+   send({ action: 'hide' });
 }
 
 function focus(node) {

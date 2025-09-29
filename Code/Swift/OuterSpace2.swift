@@ -38,7 +38,7 @@ public class OuterSpace2 {
         switch msg["action"] as? String {
         case "show": show(msg)
         case "log": log(msg)
-        case "exit": exit()
+        case "hide": hide()
         case "focusNode": focusNode(msg)
         default: print("Unknown action:", msg["action"] ?? "<nil>")
         }
@@ -47,7 +47,7 @@ public class OuterSpace2 {
     private func focusNode(_ msg: [String: Any]) {
         guard let node = msg["node"] as? [String: Any] else { return }
         guard let id = node["id"] as? String else { return }
-        exit()
+        hide()
         switch node["kind"] as? String {
         case "window": Aerospace.focusWindow(id)
         case "workspace": Aerospace.focusWorkspace(id)
@@ -55,8 +55,8 @@ public class OuterSpace2 {
         }
     }
 
-    private func exit() {
-        hud.exit()
+    private func hide() {
+        hud.hide()
     }
 
     private func log(_ msg: [String: Any]) {

@@ -32,8 +32,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
         visible = true
     }
 
-    /// exit the HUD panel
-    public func exit() {
+    /// hide the HUD panel
+    public func hide() {
         Aerospace.mainMode()
         panel.orderOut(nil)
         visible = false
@@ -121,9 +121,9 @@ private class KeyPanel: NSPanel {
     override var canBecomeKey: Bool { true }
 }
 
-// this makes HUD exit when it loses focus
+// this makes HUD hide when it loses focus
 extension HUD: NSWindowDelegate {
     public func windowDidResignKey(_ notification: Notification) {
-        exit()
+        hide()
     }
 }

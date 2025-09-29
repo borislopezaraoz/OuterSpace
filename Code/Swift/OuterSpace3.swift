@@ -40,7 +40,7 @@ public class OuterSpace3 {
         switch msg["action"] as? String {
         case "show": hud.show(msg["height"] as? Int)
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
-        case "exit": hud.exit()
+        case "hide": hud.hide()
         case "focus": focus(msg)
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
@@ -49,7 +49,7 @@ public class OuterSpace3 {
     private func focus(_ msg: [String: Any]) {
         guard let value = msg["value"] as? [String: Any] else { return }
         guard let id = value["id"] as? String else { return }
-        hud.exit()
+        hud.hide()
         switch value["kind"] as? String {
         case "window": Aerospace.focusWindow(id)
         case "workspace": Aerospace.focusWorkspace(id)

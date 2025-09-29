@@ -1,7 +1,7 @@
 // KEY BINDINGS
 const keyBindings = expandToMap([
   // Global
-  [['Escape', 'h', 'KeyH', 'Slash', '/'], () => exit()],
+  [['Escape', 'h', 'KeyH', 'Slash', '/'], () => hide()],
   // Navigation (require tree)
   [['ArrowUp', 'i', 'KeyI'], (tree) => tree?.previous()],
   [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
@@ -41,6 +41,7 @@ function replaceEventListener(type, oldHandler, newHandler) {
 function focusCursor(tree) {
   const node = tree?.useCursor();
   if (node) focus(node);
+  // TODO MRU use
 }
 
 // expands [['a','b'], value] into {a: value, b: value}
