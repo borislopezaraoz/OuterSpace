@@ -42,6 +42,10 @@ class Tree {
     this.render();
   }
 
+  isCursor(node) {
+    return this.cursor === node;
+  }
+
   // Calls the renderer callback, if any.
   render() {
     if (this.#renderer) this.#renderer(this);

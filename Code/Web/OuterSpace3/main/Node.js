@@ -35,6 +35,10 @@ class Node {
     return this.#children[this.selected] || null;
   }
 
+  get isSelected() {
+    return this.parent.selectedChild === this;
+  }
+
   addChild(value, makeSelected = false) {
     if (value && value.constructor === Node) {
       throw new Error('addChild expects a raw value, not a Node instance.');
