@@ -110,7 +110,6 @@ install-web: $(WEB_INSTALLED)
 $(WEB_INSTALLED): $(WEB_FILES)
 	@echo "🔁 Syncing web files to $(USER_WEB_DIR)..."
 	@mkdir -p "$(USER_WEB_DIR)"
-	# Sync files, keeping unrelated folders untouched
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/"
 	@touch $@
 
