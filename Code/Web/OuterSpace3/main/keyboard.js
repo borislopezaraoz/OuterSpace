@@ -40,7 +40,7 @@ function replaceEventListener(type, oldHandler, newHandler) {
 
 function focusSelectedNode(tree) {
   const node = tree?.useCursor();
-  if (node) focusNode(node);
+  if (node) focus(node);
 }
 
 // expands [['a','b'], value] into {a: value, b: value}

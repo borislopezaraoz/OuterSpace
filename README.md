@@ -7,8 +7,12 @@ ex. file open sublime
 
 # TODO
 
+MRU
+resize window height
+themes
+
 merge Outerspaces to OuterSpace3:
-- from OuterSpace2 -> keyboard, messages, MRU, themes
+- from OuterSpace2 -> MRU, themes
 - from OuterSpace -> rename & close window
 - cleanup -> delete OuterSpace & OuterSpace2
 
