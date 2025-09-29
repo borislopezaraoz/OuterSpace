@@ -13,8 +13,8 @@ function hide() {
    send({ action: 'hide' });
 }
 
-function focus(node) {
-   send({ action: 'focus', value: node.value });
+function focus(value) {
+   send({ action: 'focus', value });
 }
 
 // HELPERS

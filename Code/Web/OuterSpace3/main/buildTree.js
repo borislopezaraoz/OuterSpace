@@ -24,7 +24,10 @@ function buildTree(items, focusedWindowID = null) {
     const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
     if (isFocusedWindow) focusedNode = winNode;
   }
-  // TODO sort by MRU
+
+  // ✅ sort all branches by MRU
+  mru.sortNodes(root);
+
   return new Tree(root, focusedNode);
 }
 
