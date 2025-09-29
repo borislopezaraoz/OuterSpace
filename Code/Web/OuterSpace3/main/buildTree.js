@@ -20,9 +20,9 @@ function buildTree(items, focusedWindowID = null) {
     }
 
     // Window node
-    const winNode = wsNode.addChild(createWindow(item), winID === focusedWindowID);
-
-    if (winID === focusedWindowID) focusedNode = winNode;
+    const isFocusedWindow = String(winID) === focusedWindowID;
+    const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
+    if (isFocusedWindow) focusedNode = winNode;
   }
   return new Tree(root, focusedNode);
 }
