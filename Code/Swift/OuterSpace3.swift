@@ -6,17 +6,19 @@ private let log = PublicLogger(subsystem: "OuterSpace", category: "OuterSpace3")
 public class OuterSpace3 {
 
     private let name: String
-    private let htmlPath: URL
+    private let html: URL
+    private let accessURL: URL
 
     private var hud: HUD!
 
-    public init(_ name: String, _ htmlPath: URL) {
+    public init(name: String, html: URL, allowingReadAccessTo accessURL: URL) {
         self.name = name
-        self.htmlPath = htmlPath
+        self.html = html
+        self.accessURL = accessURL
     }
 
     public func start() {
-        self.hud = HUD(html: htmlPath, callback: receiveMessageFromHUD)
+        self.hud = HUD(html: html, allowingReadAccessTo: accessURL, callback: receiveMessageFromHUD)
         SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToHUD)
     }
 

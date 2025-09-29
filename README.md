@@ -8,7 +8,7 @@ ex. file open sublime
 # TODO
 
 merge Outerspaces to OuterSpace3:
-- from OuterSpace2 -> organize JS modules, keyboard, messages, MRU, CSS!
+- from OuterSpace2 -> keyboard, messages, MRU
 - from OuterSpace -> rename & close window
 - cleanup -> delete OuterSpace & OuterSpace2
 

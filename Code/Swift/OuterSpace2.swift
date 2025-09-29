@@ -14,7 +14,9 @@ public class OuterSpace2 {
     }
 
     public func start() {
-        self.hud = HUD(html: htmlPath, callback: receiveMessageFromHUD)
+        self.hud = HUD(html: htmlPath,
+                       allowingReadAccessTo: htmlPath.deletingLastPathComponent().deletingLastPathComponent(),
+                       callback: receiveMessageFromHUD)
         SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToHUD)
     }
 

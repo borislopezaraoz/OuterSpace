@@ -15,10 +15,10 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     // MARK: - Public API
 
-    public init(html: URL, callback: @escaping ([String: Any]) -> Void) {
+    public init(html: URL, allowingReadAccessTo accessURL: URL, callback: @escaping ([String: Any]) -> Void) {
         self.processMessageFromJS = callback
         self.panel = Self.createPanel()
-        self.webView = Self.createWebView(html: html.path, attachedTo: panel)
+        self.webView = Self.createWebView(html: html.path, attachedTo: panel, allowingReadAccessTo: accessURL)
         super.init()
         panel.delegate = self
         webView.configuration.userContentController.add(self, name: "sendMessageToSwift")
@@ -94,22 +94,24 @@ public class HUD: NSObject, WKScriptMessageHandler {
         return panel
     }
 
-    private static func createWebView(html: String, attachedTo panel: NSPanel) -> WKWebView {
-        let webView = WKWebView(frame: panel.contentView?.bounds ?? .zero, configuration: WKWebViewConfiguration())
+    private static func createWebView(html: String, attachedTo panel: NSPanel,
+                                      allowingReadAccessTo accessURL: URL) -> WKWebView {
+        let webView = WKWebView(frame: panel.contentView?.bounds ?? .zero,
+                                configuration: WKWebViewConfiguration())
         webView.autoresizingMask = [.width, .height]
         panel.contentView?.addSubview(webView)
-        loadPage(html: html, in: webView)
+        loadPage(html: html, in: webView, allowingReadAccessTo: accessURL)
         return webView
     }
 
-    private static func loadPage(html: String, in webView: WKWebView) {
+    private static func loadPage(html: String, in webView: WKWebView,
+                                 allowingReadAccessTo accessURL: URL) {
         let url = URL(fileURLWithPath: html)
         guard FileManager.default.fileExists(atPath: url.path) else {
             log.error("Failed to load \(html)")
             return
         }
-        // allow reading one level above for app icons
-        webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent().deletingLastPathComponent())
+        webView.loadFileURL(url, allowingReadAccessTo: accessURL)
     }
 
 }
