@@ -13,7 +13,7 @@ const keyBindings = expandToMap([
 // TODO fix bug: why cmd-v cmd-c cmd-l don't work?
 // TODO themes, rename/close window
 
-let _keydownHandler;
+let _keydownHandler, _keyupHandler;
 
 function enableKeyboard(tree) {
   if (!tree) return;
@@ -22,6 +22,12 @@ function enableKeyboard(tree) {
     if (action) {
       e.preventDefault();
       action(tree);
+    }
+  });
+  _keyupHandler = replaceEventListener('keyup', _keyupHandler, (e) => {
+    if (e.key === 'Alt') {
+      e.preventDefault();
+      focusSelectedNode(tree);
     }
   });
 }
