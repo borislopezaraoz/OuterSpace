@@ -9,18 +9,16 @@ body {
 .tree {
   display: flex;
   height: 100vh;
+  width: 100vw;
   flex-direction: row;
-  border-left: 0.25em solid var(--tn-border);
   overflow: hidden;
 }
 
 .level {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  flex-shrink: 0;
+  border-left: 0.25em solid var(--tn-border);
 }
 
 .node {
@@ -30,12 +28,23 @@ body {
   min-height: 2em;
   padding: 0.25em 0.5em;
   margin: 0.125em 0;
+  width: 100%;
+  box-sizing: border-box;
   color: var(--tn-text);
   background: var(--tn-bg);
   font-family: var(--tn-font, "Share Tech Mono", monospace);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Fixed widths by kind */
+.level.workspace {
+  flex: 0 0 50%;
+}
+
+.level.window {
+  flex: 0 0 50%;
 }
 
 .selected {
