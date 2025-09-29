@@ -1,62 +1,56 @@
-/* Container for the tree */
-.tree {
-  display: flex;
-  flex-direction: row;
-  gap: 40px; /* space between levels */
-  background-color: black;
-  padding: 20px;
-  font-family: 'Courier New', monospace;
-  color: #00ff00;
-  min-height: 100vh;
+body {
+  background: var(--tn-bg);
+  font-family: var(--tn-font, "Share Tech Mono", monospace);
+  color: var(--tn-text);
+  margin: 0;
+  font-size: 3vh;
 }
 
-/* Each level in the tree */
+.tree {
+  display: flex;
+  height: 100vh;
+  flex-direction: row;
+  border-left: 0.25em solid var(--tn-border);
+  overflow: hidden;
+}
+
 .level {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px; /* space between nodes */
+  flex: 1 1 auto;
 }
 
-/* Individual node */
 .node {
-  padding: 6px 12px;
-  border-left: 2px solid #00ff00;
-  transition: all 0.2s ease;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2em;
+  padding: 0.25em 0.5em;
+  margin: 0.125em 0;
+  color: var(--tn-text);
+  background: var(--tn-bg);
+  font-family: var(--tn-font, "Share Tech Mono", monospace);
   white-space: nowrap;
-  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Add glowing effect for Matrix feel */
-.node::before {
-  content: '';
-  position: absolute;
-  left: -2px;
-  top: 0;
-  height: 100%;
-  width: 2px;
-  background: linear-gradient(to bottom, #00ff00, transparent);
-}
-
-/* Highlight selected node */
 .selected {
-  background-color: rgba(0, 255, 0, 0.1);
-  box-shadow: 0 0 10px #00ff00;
+  color: var(--tn-selected-text);
+  background: var(--tn-selected-bg);
 }
 
-/* Highlight cursor */
 .cursor {
-  background-color: rgba(0, 255, 0, 0.25);
-  box-shadow: 0 0 20px #00ff00;
+  background: var(--tn-cursor-bg);
+  color: var(--tn-cursor-text);
+  font-weight: bold;
 }
 
-/* Optional hover glow */
-.node:hover {
-  background-color: rgba(0, 255, 0, 0.15);
-  box-shadow: 0 0 5px #00ff00;
-}
-
-/* Smooth scrolling if tree overflows horizontally */
-.tree {
-  overflow-x: auto;
+.icon img {
+  height: 2em;
+  width: 2em;
+  object-fit: contain;
 }
