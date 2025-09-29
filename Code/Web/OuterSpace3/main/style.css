@@ -10,10 +10,10 @@
 
   /* Font & spacing */
   --tree-font-size: 3vh;
-  --tree-gap: 1vh;
+  --tree-gap: vh;
 
   /* Node dimensions */
-  --tree-node-min-height: 4vh;
+  --tree-node-min-height: 8vh;
   --tree-node-padding-vertical: 1vh;
   --tree-node-padding-horizontal: 1.5vh;
   --tree-node-border-thickness: 0.1vh;
@@ -53,7 +53,8 @@ body {
 .level {
   display: flex;
   flex-direction: column;
-  flex: 1 1 0;
+  flex-grow: 1;
+  flex-shrink: 0;
   min-width: 0;
   box-sizing: border-box;
   border: var(--tree-level-border-thickness) solid var(--tree-border-color);
@@ -78,6 +79,7 @@ body {
   height: var(--tree-icon-size);
   object-fit: contain;
   flex-shrink: 0;
+  display: inline-block;
   background: transparent;
 }
 

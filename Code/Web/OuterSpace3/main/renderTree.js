@@ -3,16 +3,16 @@
  * @param {Tree} tree - the Tree instance
  * @param {HTMLElement} container - the DOM element to render into
  * @param {function(Node): string} nodeRenderer - function to render node content
+ * @param {Array<Object>} [levelStyles] - optional array of custom styles for each level
  */
-function renderTree(tree, container, nodeRenderer) {
-
-  function renderSelectedPath(parent) {
+function renderTree(tree, container, nodeRenderer, levelStyles = []) {
+  function renderSelectedPath(parent, depth = 0) {
     if (!parent || parent.children.length === 0) return;
-    const level = _createElement('level');
+    const level = createLevel(depth, levelStyles);
     container.appendChild(level);
     for (const child of parent.children) {
       level.appendChild(_getNodeElement(child, nodeRenderer, tree.isCursor(child)));
-      if (child.isSelected) renderSelectedPath(child);
+      if (child.isSelected) renderSelectedPath(child, depth + 1);
     }
   }
 
@@ -30,6 +30,12 @@ function _getNodeElement(node, nodeRenderer, isCursor) {
   element.classList.toggle('cursor', isCursor);
   // element.classList.add(node.value.kind);
   return element;
+}
+
+function createLevel(depth, levelStyles) {
+  const level = _createElement('level');
+  if (levelStyles && levelStyles[depth]) Object.assign(level.style, levelStyles[depth]);
+  return level;
 }
 
 function _createElement(className = null, innerHTML = null) {
