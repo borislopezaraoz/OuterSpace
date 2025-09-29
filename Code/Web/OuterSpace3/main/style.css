@@ -1,15 +1,40 @@
+:root {
+  --tree-bg-color: #0b0b0b;
+  --tree-text-color: #00ff00;
+  --tree-border-color: #008800;
+  --tree-selected-bg-color: rgba(0,255,0,0.2);
+  --tree-selected-text-color: #ffffff;
+  --tree-cursor-bg-color: #00ff00;
+  --tree-cursor-text-color: #000000;
+  --tree-font-family: "Share Tech Mono", monospace;
+
+  --tree-font-size: 3vh;
+  --tree-gap: 0.5vh;
+  --tree-node-min-height: 3.5vh;
+  --tree-icon-size: 2.5vh;
+  --tree-padding: 1vh;
+  --tree-level-border-thickness: 0.5vh;
+  --tree-node-border-thickness: 0.1vh;
+  --tree-round-corner: 1vh;
+}
+
 body {
-  background: var(--tn-bg);
-  font-family: var(--tn-font, "Share Tech Mono", monospace);
-  color: var(--tn-text);
   margin: 0;
-  font-size: 3vh;
+  background: var(--tree-bg-color);
+  color: var(--tree-text-color);
+  font-family: var(--tree-font-family);
+  font-size: var(--tree-font-size);
+  overflow: hidden;
 }
 
 .tree {
   display: flex;
-  height: 100vh;
   width: 100vw;
+  height: 100vh;
+  padding: var(--tree-padding);
+  box-sizing: border-box;
+  border: var(--tree-level-border-thickness) solid var(--tree-border-color);
+  border-radius: var(--tree-round-corner);
   flex-direction: row;
   overflow: hidden;
 }
@@ -17,49 +42,39 @@ body {
 .level {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  border-left: 0.25em solid var(--tn-border);
+  flex: 1 1 0;
+  min-width: 0;
+  border: var(--tree-level-border-thickness) solid var(--tree-border-color);
+  box-sizing: border-box;
 }
 
 .node {
   display: flex;
   align-items: center;
-  gap: 0.5em;
-  min-height: 2em;
-  padding: 0.25em 0.5em;
-  margin: 0.125em 0;
-  width: 100%;
-  box-sizing: border-box;
-  color: var(--tn-text);
-  background: var(--tn-bg);
-  font-family: var(--tn-font, "Share Tech Mono", monospace);
+  gap: var(--tree-gap);
+  padding: 0.3vh 0.6vh;
+  min-height: var(--tree-node-min-height);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  border-bottom: var(--tree-node-border-thickness) solid var(--tree-border-color);
+  flex-shrink: 0;
 }
 
-/* Fixed widths by kind */
-.level.workspace {
-  flex: 0 0 50%;
-}
-
-.level.window {
-  flex: 0 0 50%;
+.node img {
+  width: var(--tree-icon-size);
+  height: var(--tree-icon-size);
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .selected {
-  color: var(--tn-selected-text);
-  background: var(--tn-selected-bg);
+  color: var(--tree-selected-text-color);
+  background: var(--tree-selected-bg-color);
 }
 
 .cursor {
-  background: var(--tn-cursor-bg);
-  color: var(--tn-cursor-text);
+  background: var(--tree-cursor-bg-color);
+  color: var(--tree-cursor-text-color);
   font-weight: bold;
-}
-
-.icon img {
-  height: 2em;
-  width: 2em;
-  object-fit: contain;
 }
