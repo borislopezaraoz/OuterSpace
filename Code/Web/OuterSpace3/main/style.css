@@ -14,15 +14,15 @@
 
   /* Node dimensions */
   --tree-node-min-height: 4vh;
-  --tree-node-padding-vertical: 0.8vh;
-  --tree-node-padding-horizontal: 1.2vh;
+  --tree-node-padding-vertical: 1vh;
+  --tree-node-padding-horizontal: 1.5vh;
   --tree-node-border-thickness: 0.1vh;
 
   /* Level border */
   --tree-level-border-thickness: 0.3vh;
 
   /* Icon size */
-  --tree-icon-size: 4vh;
+  --tree-icon-size: 4.5vh;
 
   /* Tree padding */
   --tree-padding: 2vh;
@@ -55,6 +55,7 @@ body {
   flex-direction: column;
   flex: 1 1 0;
   min-width: 0;
+  box-sizing: border-box;
   border: var(--tree-level-border-thickness) solid var(--tree-border-color);
 }
 
@@ -64,15 +65,17 @@ body {
   gap: var(--tree-gap);
   padding: var(--tree-node-padding-vertical) var(--tree-node-padding-horizontal);
   min-height: var(--tree-node-min-height);
+  height: var(--tree-node-min-height);
   white-space: nowrap;
   overflow: hidden;
   border: var(--tree-node-border-thickness) solid var(--tree-border-color);
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .node img {
   width: var(--tree-icon-size);
-  height: var(--tree-icon-size);
+  max-height: 100%;
   object-fit: contain;
   flex-shrink: 0;
 }
