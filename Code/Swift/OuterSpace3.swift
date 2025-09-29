@@ -41,16 +41,16 @@ public class OuterSpace3 {
         case "show": hud.show(msg["height"] as? Int)
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
         case "exit": hud.exit()
-        case "focusNode": focusNode(msg)
+        case "focus": focus(msg)
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
     }
 
-    private func focusNode(_ msg: [String: Any]) {
-        guard let node = msg["node"] as? [String: Any] else { return }
-        guard let id = node["id"] as? String else { return }
+    private func focus(_ msg: [String: Any]) {
+        guard let value = msg["value"] as? [String: Any] else { return }
+        guard let id = value["id"] as? String else { return }
         hud.exit()
-        switch node["kind"] as? String {
+        switch value["kind"] as? String {
         case "window": Aerospace.focusWindow(id)
         case "workspace": Aerospace.focusWorkspace(id)
         default: break

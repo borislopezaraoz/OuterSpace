@@ -14,7 +14,7 @@ function exit() {
 }
 
 function focusNode(node) {
-   send({ action: 'focusNode', node });
+   send({ action: 'focus', value: node.value });
 }
 
 // HELPERS
