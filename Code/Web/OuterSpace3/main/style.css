@@ -75,9 +75,10 @@ body {
 
 .node img {
   width: var(--tree-icon-size);
-  max-height: 100%;
+  height: var(--tree-icon-size);
   object-fit: contain;
   flex-shrink: 0;
+  background: transparent;
 }
 
 .node .title {
