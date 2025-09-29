@@ -7,7 +7,7 @@ const keyBindings = expandToMap([
   [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
   [['ArrowLeft', 'j', 'KeyJ'], (tree) => tree?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
-  [[' ', 'Enter'], (tree) => focusSelectedNode(tree)],
+  [[' ', 'Enter'], (tree) => focusCursor(tree)],
 ]);
 
 // TODO fix bug: why cmd-v cmd-c cmd-l don't work?
@@ -27,7 +27,7 @@ function enableKeyboard(tree) {
   _keyupHandler = replaceEventListener('keyup', _keyupHandler, (e) => {
     if (e.key === 'Alt') {
       e.preventDefault();
-      focusSelectedNode(tree);
+      focusCursor(tree);
     }
   });
 }
@@ -38,7 +38,7 @@ function replaceEventListener(type, oldHandler, newHandler) {
   return newHandler;
 }
 
-function focusSelectedNode(tree) {
+function focusCursor(tree) {
   const node = tree?.useCursor();
   if (node) focus(node);
 }
