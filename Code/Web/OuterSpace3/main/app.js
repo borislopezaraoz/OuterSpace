@@ -32,6 +32,6 @@ function renderNode(node) {
 function renderWindow(win) {
   return `
     <img src="../../AppIcons/${encodeURIComponent(win?.appName)}.png">
-    <span>${win?.title || win?.appName}</span>
+    ${win?.title || win?.appName}
   `;
 }
