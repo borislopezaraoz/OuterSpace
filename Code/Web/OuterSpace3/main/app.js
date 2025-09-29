@@ -22,16 +22,25 @@ function handleMessageWindows({ windows, focusedWindowId }) {
 }
 
 function renderNode(node) {
-  if (!node) return '<node is null>';
-  const v = node.value;
-  if (!v) return '<value is null>';
-  return v.kind === 'workspace' ? v.id : v.kind === 'window' ? renderWindow(v) : `<wrong kind: ${v.kind}>`;
+  if (!node) return renderTitle('<node is null>');
+  const value = node.value;
+  if (!value) return renderTitle('<value is null>');
+
+  switch (value.kind) {
+    case 'workspace':
+      return renderTitle(value.id);
+
+    case 'window':
+      return `
+        <img src="../../AppIcons/${encodeURIComponent(value.appName)}.png">
+        ${renderTitle(value.title || value.appName)}
+      `;
+
+    default:
+      return renderTitle(`<wrong kind: ${value.kind}>`);
+  }
 }
 
-
-function renderWindow(win) {
-  return `
-    <img src="../../AppIcons/${encodeURIComponent(win?.appName)}.png">
-    ${win?.title || win?.appName}
-  `;
+function renderTitle(text) {
+  return `<span class="title">${text}</span>`;
 }

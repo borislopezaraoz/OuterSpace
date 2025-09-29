@@ -9,9 +9,9 @@
   --tree-font-family: "Share Tech Mono", monospace;
 
   --tree-font-size: 3vh;
-  --tree-gap: 0.5vh;
-  --tree-node-min-height: 3.5vh;
-  --tree-icon-size: 2.5vh;
+  --tree-gap: 1vh;
+  --tree-node-min-height: 4vh;
+  --tree-icon-size: 4vh;
   --tree-padding: 2vh;
   --tree-node-border-thickness: 0.1vh;
 }
@@ -31,8 +31,8 @@ body {
 
 .tree {
   display: flex;
-  width: calc(100vw - 4 * var(--tree-padding));
-  height: calc(100vh - 4 * var(--tree-padding));
+  width: 100%;
+  height: 100%;
   padding: var(--tree-padding);
   box-sizing: border-box;
   flex-direction: row;
@@ -50,12 +50,10 @@ body {
   display: flex;
   align-items: center;
   gap: var(--tree-gap);
-  padding: 0.3vh 0.6vh;
+  padding: 0.8vh 1.2vh;
   min-height: var(--tree-node-min-height);
   white-space: nowrap;
   overflow: hidden;
-  display: inline-block;
-  text-overflow: ellipsis;
   border: var(--tree-node-border-thickness) solid var(--tree-border-color);
   flex-shrink: 0;
 }
@@ -65,6 +63,14 @@ body {
   height: var(--tree-icon-size);
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.node .title {
+  flex: 1 1 0;
+  min-width: 0; /* critical for ellipsis */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .selected {
