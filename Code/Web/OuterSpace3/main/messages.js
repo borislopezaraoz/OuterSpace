@@ -32,7 +32,7 @@ function toLogString(value) {
          return {
             message: val.message,
             name: val.name,
-            stack: val.stack,
+            stack: val.stack, // TODO print nicer stack, replace `134\n`
             ...val,
          };
       return val;
