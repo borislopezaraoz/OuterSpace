@@ -7,6 +7,15 @@ ex. file open sublime
 
 # TODO
 
+not HUD! just normal window (ignored by outerspace)
+keyboard shortcut just open outerspace
+we can now select from dock with mouse
+instead of shortcut -> send JSON to outerspace
+shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
+get rid of socket?
+
+fix mouse cursor, focus with click
+
 MRU
 resize window height
 themes

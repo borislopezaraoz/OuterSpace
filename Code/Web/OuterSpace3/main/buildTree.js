@@ -25,7 +25,6 @@ function buildTree(items, focusedWindowID = null) {
     if (isFocusedWindow) cursor = winNode;
   }
 
-  // TODO bug: sort is breaking selected index!
   mru.sortNodes(root);
 
   return new Tree(root, cursor);

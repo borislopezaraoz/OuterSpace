@@ -5,7 +5,6 @@ function show() {
 }
 
 function log(value) {
-   console.log(value);
    send({ action: 'log', text: toLogString(value) });
 }
 

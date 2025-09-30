@@ -75,6 +75,9 @@ class Node {
     const p = this.#parent;
     if (!p || p.selected === null) return;
 
+    // TODO fix ugly hidden dependency, pass mru?
+    mru?.use(this.value);
+
     const siblings = p.#children;
     const i = p.selected;
 

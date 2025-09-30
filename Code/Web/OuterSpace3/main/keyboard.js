@@ -40,10 +40,7 @@ function replaceEventListener(type, oldHandler, newHandler) {
 
 function focusCursor(tree) {
   const value = tree?.useCursor()?.value;
-  if (value) {
-    focus(value);
-    mru.use(value);
-  }
+  if (value) focus(value);
 }
 
 // expands [['a','b'], value] into {a: value, b: value}
