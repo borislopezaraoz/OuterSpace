@@ -25,7 +25,8 @@ function buildTree(items, focusedWindowID = null) {
     if (isFocusedWindow) cursor = winNode;
   }
 
-  mru.sortNodes(root);
+  cursor?.use();
+  mru?.sortNodes(root);
 
   return new Tree(root, cursor);
 }
