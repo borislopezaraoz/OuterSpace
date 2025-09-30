@@ -10,7 +10,7 @@ ex. file open sublime
 not HUD! just normal window (ignored by outerspace)
 keyboard shortcut just open outerspace
 we can now select from dock with mouse
-instead of shortcut -> send JSON to outerspace
+instead of: shortcut -> send JSON to outerspace
 shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
 get rid of socket?
 
@@ -39,7 +39,7 @@ on startup restore, how?
 toggle alt behaviour
 in JS: config map with global config
 from swift send message set config key=value
-ex. set config select on alt relese = true|false
+ex. set config select on alt release = true|false
 
 another shortcut -> focus level 0 workspaces?
 
