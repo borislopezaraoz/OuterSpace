@@ -2,12 +2,12 @@
  * Build a Tree: root -> workspaces -> windows
  * @param {Array} items - list of window objects
  * @param {number|null} focusedWindowID - optional focused window id
- * @returns {Tree} tree with cursor
+ * @returns {Tree} tree with cursor in focused window
  */
 function buildTree(items, focusedWindowID = null) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
-  let focusedNode = null;
+  let cursor = null;
 
   for (const item of items) {
     const { workspace: wsID, 'workspace-is-focused': wsFocused, 'window-id': winID } = item;
@@ -22,13 +22,13 @@ function buildTree(items, focusedWindowID = null) {
     // Window node
     const isFocusedWindow = String(winID) === focusedWindowID;
     const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
-    if (isFocusedWindow) focusedNode = winNode;
+    if (isFocusedWindow) cursor = winNode;
   }
 
-  // ✅ sort all branches by MRU
+  // TODO bug: sort is breaking selected index!
   mru.sortNodes(root);
 
-  return new Tree(root, focusedNode);
+  return new Tree(root, cursor);
 }
 
 // --- HELPERS ---
