@@ -1,44 +1,37 @@
+// Tracks most recently used items and sorts by usage
 class MRU {
   ranking = new Map();
   counter = 0;
 
-  constructor(makeKey = (item) => `${item.kind}#${item.id}`) {
-    this.makeKey = makeKey;
-  }
-
+  // record usage
   use(item) {
     if (!item) return;
     const key = this.makeKey(item);
-    if (!key) return;
-    this.ranking.set(key, this.counter++);
+    if (key) this.ranking.set(key, this.counter++);
   }
 
-  sort(items) {
-    if (!Array.isArray(items) || !items.length) return;
-    items.sort((a, b) => {
-      const rankA = this.ranking.get(this.makeKey(a));
-      const rankB = this.ranking.get(this.makeKey(b));
-      if (rankA !== undefined && rankB !== undefined) return rankB - rankA;
-      if (rankA !== undefined) return -1;
-      if (rankB !== undefined) return 1;
-      return 0;
-    });
-  }
-
-  // Recursively sort nodes by MRU (based on node.value)
+  // sort children recursively
   sortNodes(node) {
     if (!node || !node.children) return;
-    node.children.sort((a, b) => {
-      const rankA = this.ranking.get(this.makeKey(a.value));
-      const rankB = this.ranking.get(this.makeKey(b.value));
-      if (rankA !== undefined && rankB !== undefined) return rankB - rankA;
-      if (rankA !== undefined) return -1;
-      if (rankB !== undefined) return 1;
-      return 0;
-    });
+    node.children.sort((a, b) => this.#compare(a, b, (x) => x.value));
     for (const child of node.children) {
       this.sortNodes(child);
     }
+  }
+
+  // generate key
+  makeKey(item) {
+    return item ? `${item.kind}#${item.id}` : undefined;
+  }
+
+  // compare by rank
+  #compare(a, b, extract = (x) => x) {
+    const rankA = this.ranking.get(this.makeKey(extract(a)));
+    const rankB = this.ranking.get(this.makeKey(extract(b)));
+    if (rankA !== undefined && rankB !== undefined) return rankB - rankA;
+    if (rankA !== undefined) return -1;
+    if (rankB !== undefined) return 1;
+    return 0;
   }
 }
 
