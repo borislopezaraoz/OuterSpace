@@ -67,24 +67,11 @@ class Node {
     p.#selected = p.#children.indexOf(this);
   }
 
-  /**
-   * Moves the selected child to the first position in the parent.
-   * Updates the selection and propagates the action recursively up the tree.
-   */
   use(mru) {
-    const p = this.#parent;
-    if (!p || p.selected === null) return;
-
-    // TODO fix ugly hidden dependency, pass mru?
+    // register this node as recently used so it shows up first next time
     mru?.use(this.value);
-
-    const siblings = p.#children;
-    const i = p.selected;
-
-    siblings.unshift(siblings.splice(i, 1)[0]);
-    p.#selected = 0;
-
-    p.use(mru);
+    // and all the parents from this node to root recursively
+    this.#parent?.use(mru);
   }
 
   // Private helpers
