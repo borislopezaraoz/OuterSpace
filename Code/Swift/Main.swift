@@ -41,4 +41,11 @@ final class Main: NSObject, NSApplicationDelegate {
                     allowingReadAccessTo: Main.webPath).start()
         log.info("OuterSpace is ready!")
     }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication,
+                                       hasVisibleWindows flag: Bool) -> Bool {
+        log.info("OuterSpace reopened (via open -a or Dock)")
+        return true
+    }
+
 }
