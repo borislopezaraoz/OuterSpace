@@ -10,8 +10,6 @@ ex. file open sublime
 check activity monitor
 are we leaving processes open?
 
-measure time from key press to HUD displayed
-
 not HUD! just normal window (ignored by outerspace)
 keyboard shortcut just open outerspace, or click on dock
 instead of: shortcut -> send JSON to outerspace
