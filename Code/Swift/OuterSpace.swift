@@ -1,9 +1,9 @@
 import os
 import Cocoa
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "OuterSpace3")
+private let log = PublicLogger(subsystem: "OuterSpace", category: "OuterSpace")
 
-public class OuterSpace3 {
+public class OuterSpace {
 
     private let name: String
     private let html: URL
