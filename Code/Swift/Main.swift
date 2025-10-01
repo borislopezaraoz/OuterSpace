@@ -46,6 +46,7 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication,
                                        hasVisibleWindows flag: Bool) -> Bool {
         log.info("OuterSpace reopened (via open -a or Dock)")
+        log.info("\(Aerospace.listWindows())")
         return true
     }
 

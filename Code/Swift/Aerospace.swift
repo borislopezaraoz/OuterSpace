@@ -2,6 +2,11 @@ import Foundation
 
 public enum Aerospace {
 
+    public static func listWindows() -> [[String: Any]] {
+        let cmd = "aerospace list-windows --monitor focused --json --format '%{workspace} %{workspace-is-focused} %{app-name} %{window-id} %{window-title}'"
+        return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray) ?? []
+    }
+
     public static func focusWindow(_ windowId: String) {
         _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }

@@ -7,8 +7,7 @@ ex. file open sublime
 
 # TODO
 
-check activity monitor
-are we leaving processes open?
+check activity monitor. are we leaving processes open?
 
 not HUD! just normal window (ignored by outerspace)
 keyboard shortcut just open outerspace, or click on dock
@@ -39,14 +38,12 @@ mouse:
 - select with click
 - drag & drop window to workspace
 
-resize window height
-themes
-
 merge Outerspaces to OuterSpace3:
-- from OuterSpace2 -> MRU, themes
-- from OuterSpace -> rename/restore & close window
+- from alpha -> rename/restore & close window, resize window height
+
+- from beta -> themes
 - rename: fallback to sort windows is title, rename will override title
-- cleanup -> delete OuterSpace & OuterSpace2
+- cleanup -> delete alpha & beta
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
 rename workspaces and show them like:
