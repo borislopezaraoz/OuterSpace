@@ -1,7 +1,7 @@
 // MESSAGES TO SWIFT
 
-function show() {
-   send({ action: 'show' });
+function show(start) {
+   send({ action: 'show', start });
 }
 
 function log(value) {

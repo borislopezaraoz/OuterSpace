@@ -13,6 +13,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private var visible = false
     private let processMessageFromJS: ([String: Any]) -> Void
 
+    private static let defaultAlpha: CGFloat = 0.8
+
     // MARK: - Public API
 
     public init(html: URL, allowingReadAccessTo accessURL: URL, callback: @escaping ([String: Any]) -> Void) {
@@ -22,6 +24,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
         super.init()
         panel.delegate = self
         webView.configuration.userContentController.add(self, name: "sendMessageToSwift")
+
+        // --- Prime HUD to avoid first-call delay ---
+        panel.alphaValue = 0.0
+        show(nil)
+        hide()
+        panel.alphaValue = Self.defaultAlpha
     }
 
     /// Show the HUD panel with optional height adjustment
@@ -88,7 +96,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         )
         panel.level = .popUpMenu
         panel.backgroundColor = .clear
-        panel.alphaValue = 0.8
+        panel.alphaValue = Self.defaultAlpha
         panel.contentView?.wantsLayer = true
         panel.contentView?.layer?.cornerRadius = 8
         return panel

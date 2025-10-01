@@ -38,11 +38,22 @@ public class OuterSpace3 {
 
     private func receiveMessageFromHUD(_ msg: [String: Any]) {
         switch msg["action"] as? String {
-        case "show": hud.show(msg["height"] as? Int)
+        case "show": show(msg)
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
         case "hide": hud.hide()
         case "focus": focus(msg)
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
+        }
+    }
+
+    private func show(_ msg: [String: Any]) {
+        let height = msg["height"] as? Int
+        hud.show(height)
+
+        if let start = msg["start"] as? Int {
+            let end = Int(Date().timeIntervalSince1970 * 1000)
+            let delay = end - start
+            log.info("HUD delay: \(delay) ms")
         }
     }
 

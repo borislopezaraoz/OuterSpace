@@ -15,13 +15,13 @@ window.receiveMessageFromSwift = (msg) => {
 
 const mru = new MRU();
 
-function handleMessageWindows({ windows, focusedWindowId }) {
+function handleMessageWindows({ windows, focusedWindowId, start }) {
   const tree = buildTree(windows, focusedWindowId, mru);
   const customLevelStyles = [{ width: '20%' }, { width: '80%' }];
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();
   enableKeyboard(tree);
-  show();
+  show(start);
 }
 
 function renderNode(node) {
