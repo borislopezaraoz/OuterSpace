@@ -47,14 +47,14 @@ public class OuterSpace3 {
     }
 
     private func show(_ msg: [String: Any]) {
-        let height = msg["height"] as? Int
-        hud.show(height)
+        hud.show(msg["height"] as? Int)
+        printDelay(msg["start"] as? Int)
+    }
 
-        if let start = msg["start"] as? Int {
-            let end = Int(Date().timeIntervalSince1970 * 1000)
-            let delay = end - start
-            log.info("HUD delay: \(delay) ms")
-        }
+    private func printDelay(_ start: Int?) {
+        guard let start = start else { return }
+        let end = Int(Date().timeIntervalSince1970 * 1000)
+        log.info("HUD delay: \(end - start) ms")
     }
 
     private func focus(_ msg: [String: Any]) {
