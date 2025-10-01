@@ -10,7 +10,7 @@
 
   /* Font & spacing */
   --tree-font-size: 3vh;
-  --tree-gap: vh;
+  --tree-gap: 1vh;
 
   /* Node dimensions */
   --tree-node-min-height: 8vh;
