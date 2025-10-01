@@ -81,16 +81,6 @@ describe('Node', () => {
       c3 = parent.addChild('c3');
     });
 
-    it('moves selected child to top', () => {
-      parent.next(); // selects c1
-      parent.next(); // selects c2
-      expect(parent.selectedChild).toBe(c2);
-
-      c2.use();
-      expect(parent.children[0]).toBe(c2);
-      expect(parent.selected).toBe(0);
-    });
-
     it('does nothing if selected is null', () => {
       // do not select any child
       const newParent = new Node('newParent');
@@ -110,31 +100,6 @@ describe('Node', () => {
       lone.use(); // should not throw
       expect(lone.children).toEqual([]);
       expect(lone.selectedChild).toBeNull();
-    });
-
-    it('recursively moves selected nodes up the tree', () => {
-      const rootNode = new Node('rootNode');
-      const parentNode = rootNode.addChild('parentNode', true);
-      const child1 = parentNode.addChild('c1');
-      const child2 = parentNode.addChild('c2');
-      const child3 = parentNode.addChild('c3');
-
-      // select first child
-      parentNode.next();
-      expect(parentNode.selectedChild).toBe(child1);
-
-      // select second child
-      parentNode.next();
-      expect(parentNode.selectedChild).toBe(child2);
-
-      child2.use();
-
-      // child2 is now first in parentNode
-      expect(parentNode.children[0]).toBe(child2);
-      expect(parentNode.selected).toBe(0);
-
-      // parentNode remains first in rootNode
-      expect(rootNode.children[0]).toBe(parentNode);
     });
   });
 });

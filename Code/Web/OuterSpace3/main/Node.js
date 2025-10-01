@@ -83,12 +83,8 @@ class Node {
   #moveSelection(step) {
     const n = this.#children.length;
     if (n === 0) return;
-
-    if (this.#selected === null) {
-      this.#selected = step > 0 ? 0 : n - 1;
-    } else {
-      this.#selected = (this.#selected + step + n) % n;
-    }
+    if (this.#selected === null) this.#selected = step > 0 ? 0 : n - 1;
+    else this.#selected = (this.#selected + step + n) % n;
   }
 
   #inBounds(index) {

@@ -16,6 +16,9 @@ instead of: shortcut -> send JSON to outerspace
 shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
 we can get rid of socket
 
+persist tree of workspaces and windows (both with custom names) when?
+on startup restore, how?
+also save/restore MRU
 
 alt-t -> go to mru terminal window in focused workspace or open new terminal window in current workspace
 alt-b -> same for browser
@@ -50,9 +53,6 @@ rename workspaces and show them like:
 ① task foo ② task bar ⓪ task bla
 etc https://symbl.cc/en/unicode/blocks/enclosed-alphanumerics/#subblock-2460
 alt-X focus workspace X and shows HUD
-
-persist tree of workspaces and windows (both with custom names) when?
-on startup restore, how?
 
 toggle alt behaviour
 in JS: config map with global config

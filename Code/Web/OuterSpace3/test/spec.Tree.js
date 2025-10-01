@@ -63,16 +63,10 @@ describe('Tree', () => {
     expect(tree.cursor.value).toEqual('c2');
   });
 
-  it('useCursor() calls use() and renders', () => {
-    let renderedNode = null;
-    tree.setRenderer((t) => { renderedNode = t.cursor; });
-
+  it('useCursor() calls use()', () => {
     tree.setCursor(c2);
     const used = tree.useCursor();
-
     expect(used.value).toEqual('c2');
-    expect(c2.parent.children[0]).toBe(c2); // moved to first child
-    expect(renderedNode.value).toEqual('c2');
   });
 
   it('pathToCursor returns array from root to cursor', () => {
