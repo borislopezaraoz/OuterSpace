@@ -4,10 +4,12 @@ class Tree {
   #root;
   #cursor;
   #renderer;
+  #mru;
 
-  constructor(root, cursor = null) {
+  constructor(root, cursor, mru) {
     this.#root = root;
     this.setCursor(cursor);
+    this.#mru = mru;
   }
 
   // Public API
@@ -73,7 +75,7 @@ class Tree {
 
   // Calls `use()` on the current cursor node, applies changes, and renders.
   useCursor() {
-    this.#cursor.use();
+    this.#cursor.use(this.#mru);
     this.render();
     return this.#cursor;
   }

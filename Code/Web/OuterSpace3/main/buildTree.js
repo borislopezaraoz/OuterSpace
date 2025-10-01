@@ -4,7 +4,7 @@
  * @param {number|null} focusedWindowID - optional focused window id
  * @returns {Tree} tree with cursor in focused window
  */
-function buildTree(items, focusedWindowID = null) {
+function buildTree(items, focusedWindowID, mru) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
   let cursor = null;
@@ -25,10 +25,10 @@ function buildTree(items, focusedWindowID = null) {
     if (isFocusedWindow) cursor = winNode;
   }
 
-  cursor?.use();
+  cursor?.use(mru);
   mru?.sortNodes(root);
 
-  return new Tree(root, cursor);
+  return new Tree(root, cursor, mru);
 }
 
 // --- HELPERS ---

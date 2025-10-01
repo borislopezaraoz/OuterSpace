@@ -71,7 +71,7 @@ class Node {
    * Moves the selected child to the first position in the parent.
    * Updates the selection and propagates the action recursively up the tree.
    */
-  use() {
+  use(mru) {
     const p = this.#parent;
     if (!p || p.selected === null) return;
 
@@ -84,7 +84,7 @@ class Node {
     siblings.unshift(siblings.splice(i, 1)[0]);
     p.#selected = 0;
 
-    p.use();
+    p.use(mru);
   }
 
   // Private helpers

@@ -34,6 +34,3 @@ class MRU {
     return 0;
   }
 }
-
-// global instance
-const mru = new MRU();
