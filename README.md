@@ -7,6 +7,7 @@ ex. file open sublime
 
 # TODO
 
+scroll bars
 
 window title is app name if title is empty
 this logic is in render now, should it be in buildTree?

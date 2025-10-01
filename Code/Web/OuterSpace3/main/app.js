@@ -36,7 +36,7 @@ function renderNode(node) {
     case 'window':
       return `
         <img src="../../AppIcons/${encodeURIComponent(value.appName)}.png">
-        ${renderTitle(value.title || value.appName)}
+        ${renderTitle(value.title)}
       `;
 
     default:

@@ -41,7 +41,7 @@ function createWindow({ 'window-id': id, 'window-title': title, 'app-name': appN
   return {
     kind: 'window',
     id: String(id),
-    title,
+    title: title || appName,
     appName,
   };
 }
