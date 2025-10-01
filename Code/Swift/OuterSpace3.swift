@@ -60,7 +60,6 @@ public class OuterSpace3 {
     private func focus(_ msg: [String: Any]) {
         guard let value = msg["value"] as? [String: Any] else { return }
         guard let id = value["id"] as? String else { return }
-        hud.hide()
         switch value["kind"] as? String {
         case "window": Aerospace.focusWindow(id)
         case "workspace": Aerospace.focusWorkspace(id)
