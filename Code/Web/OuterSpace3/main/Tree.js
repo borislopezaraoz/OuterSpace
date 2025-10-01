@@ -75,10 +75,8 @@ class Tree {
     this.setCursor(this.#cursor?.parent?.previous());
   }
 
-  // Calls `use()` on the current cursor node, applies changes, and renders.
   useCursor() {
     this.#cursor.use(this.#mru);
-    this.render();
     return this.#cursor;
   }
 
