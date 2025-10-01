@@ -7,7 +7,19 @@ ex. file open sublime
 
 # TODO
 
-not HUD! just normal window (ignored by outerspace)
+
+window title is app name if title is empty
+this logic is in render now, should it be in buildTree?
+same when we rename windows -> override only when rendering?
+we also want to restore original title. we need another property?
+
+bug: when workspace is empty -> shows another workspace focused
+outerspace pull in parallel: workspaces & windows
+
+alt-t -> go to mru terminal window in current workspace or open new terminal window in current workspace
+alt-b -> same for browser
+
+not HUD! just normal window (ignored by outerspace?)
 keyboard shortcut just open outerspace
 we can now select from dock with mouse
 instead of: shortcut -> send JSON to outerspace
