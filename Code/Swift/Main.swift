@@ -16,6 +16,7 @@ final class Main: NSObject, NSApplicationDelegate {
         webPath.appendingPathComponent("/\(OUTERSPACE3)/main/app.html")
 
     static func main() {
+        log.info("======================")
         log.info("OuterSpace starting...")
 
         do {
