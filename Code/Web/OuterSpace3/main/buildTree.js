@@ -24,10 +24,6 @@ function buildTree(items, focusedWindowID, mru) {
     const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
     if (isFocusedWindow) cursor = winNode;
   }
-
-  cursor?.use(mru);
-  mru?.sortNodes(root);
-
   return new Tree(root, cursor, mru);
 }
 

@@ -7,6 +7,8 @@ class Tree {
   #mru;
 
   constructor(root, cursor, mru) {
+    cursor?.use(mru);
+    mru?.sortNodes(root);
     this.#root = root;
     this.setCursor(cursor);
     this.#mru = mru;
