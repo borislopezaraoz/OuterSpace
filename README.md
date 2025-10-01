@@ -7,38 +7,45 @@ ex. file open sublime
 
 # TODO
 
-scroll bars
+check activity monitor
+are we leaving processes open?
 
-window title is app name if title is empty
-this logic is in render now, should it be in buildTree?
-same when we rename windows -> override only when rendering?
-we also want to restore original title. we need another property?
+measure time from key press to HUD displayed
+
+not HUD! just normal window (ignored by outerspace)
+keyboard shortcut just open outerspace, or click on dock
+instead of: shortcut -> send JSON to outerspace
+shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
+we can get rid of socket
+
+
+alt-t -> go to mru terminal window in focused workspace or open new terminal window in current workspace
+alt-b -> same for browser
+
+MRU knows too much?
+receive makeKey & fallbackSortKey from app.js
+MRU just returns a compare function -> Tree should do the actual sorting
+
+scroll bars: one or per level?
+
+show how many windows next to workspace name
 
 bug: when workspace is empty -> shows another workspace focused
 outerspace pull in parallel: workspaces & windows
 
-alt-t -> go to mru terminal window in current workspace or open new terminal window in current workspace
-alt-b -> same for browser
+mouse:
+- cursor hand or arrow? no text cursor, no text selection
+- select with click
+- drag & drop window to workspace
 
-not HUD! just normal window (ignored by outerspace?)
-keyboard shortcut just open outerspace
-we can now select from dock with mouse
-instead of: shortcut -> send JSON to outerspace
-shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
-get rid of socket?
-
-fix mouse cursor, focus with click
-
-MRU
 resize window height
 themes
 
 merge Outerspaces to OuterSpace3:
 - from OuterSpace2 -> MRU, themes
-- from OuterSpace -> rename & close window
+- from OuterSpace -> rename/restore & close window
+- rename: fallback to sort windows is title, rename will override title
 - cleanup -> delete OuterSpace & OuterSpace2
-
-measure time from key press to HUD displayed
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
 rename workspaces and show them like:
