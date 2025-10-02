@@ -50,6 +50,12 @@ body {
   overflow: hidden;
 }
 
+.tree, .tree * {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .level {
   display: flex;
   flex-direction: column;
