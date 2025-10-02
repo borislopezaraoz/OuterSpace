@@ -8,6 +8,7 @@ const keyBindings = expandToMap([
   [['ArrowLeft', 'j', 'KeyJ'], (tree) => tree?.parent()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into()],
   [[' ', 'Enter'], (tree) => focusCursor(tree)],
+  [['n', 'KeyN'], (tree) => renameCursor(tree)],
 ]);
 
 let _keydownHandler, _keyupHandler;
@@ -39,6 +40,12 @@ function replaceEventListener(type, oldHandler, newHandler) {
 function focusCursor(tree) {
   const value = tree?.useCursor()?.value;
   if (value) focus(value);
+}
+
+function renameCursor(tree) {
+  // disable global keyboard handler
+  log("renameCursor");
+  log(tree.cursor.value);
 }
 
 // expands [['a','b'], value] into {a: value, b: value}
