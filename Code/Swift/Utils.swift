@@ -39,4 +39,26 @@ struct Utils {
     static func timestamp() -> Int {
         return Int(Date().timeIntervalSince1970 * 1000)
     }
+
+    static func resolveDictParallel(_ dictionary: [String: () -> Any], completion: @escaping ([String: Any]) -> Void) {
+        let group = DispatchGroup()
+        var result = [String: Any]()
+        let lock = NSLock()
+
+        for (key, closure) in dictionary {
+            group.enter()
+            DispatchQueue.global().async {
+                let value = closure()
+                lock.lock()
+                result[key] = value
+                lock.unlock()
+                group.leave()
+            }
+        }
+
+        group.notify(queue: .main) {
+            completion(result)
+        }
+    }
+
 }

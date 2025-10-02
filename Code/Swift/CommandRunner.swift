@@ -41,13 +41,10 @@ public struct CommandRunner {
 
     private static func createProcess(_ command: String, _ outputPipe: Pipe, _ errorPipe: Pipe) -> Process {
         let process = Process()
-        
         let components = command.split(separator: " ").map(String.init)
         guard let executable = components.first else { return process }
-        
         process.executableURL = URL(fileURLWithPath: executable)
         process.arguments = Array(components.dropFirst())
-        
         process.standardOutput = outputPipe
         process.standardError = errorPipe
         return process

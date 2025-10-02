@@ -23,32 +23,12 @@ public class Switcher {
     }
 
     public func activate(start: Int) {
-        let group = DispatchGroup()
-        var windows: [[String: Any]]?
-        var focusedWindowId: String?
-
-        // Run listWindows() in background
-        group.enter()
-        DispatchQueue.global().async {
-            windows = AeroSpace.listWindows()
-            group.leave()
-        }
-
-        // Run getFocusedWindowId() in background
-        group.enter()
-        DispatchQueue.global().async {
-            focusedWindowId = AeroSpace.getFocusedWindowId()
-            group.leave()
-        }
-
-        // Wait for both tasks to finish
-        group.notify(queue: .main) {
-            let msg: [String: Any] = [
-                "action": "windows",
-                "windows": windows ?? [],
-                "focusedWindowId": focusedWindowId ?? "",
-                "start": start
-            ]
+        Utils.resolveDictParallel([
+            "action": { "windows" },
+            "windows": { AeroSpace.listWindows() },
+            "focusedWindowId": { AeroSpace.getFocusedWindowId() },
+            "start": { start }
+        ]) { msg in
             self.hud.sendMessageToJS(msg)
         }
     }
