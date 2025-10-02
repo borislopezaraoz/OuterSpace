@@ -7,6 +7,11 @@ ex. file open sublime
 
 # TODO
 
+TODO we can only activate not send a payload
+Use Apple Events / open with a URL
+open "outerspace://activate?mode=special"
+https://chatgpt.com/share/68ddce29-b1b8-8005-ac63-f5db3f75a6e3
+
 check activity monitor. are we leaving processes open?
 
 not HUD! just normal window (ignored by outerspace)
