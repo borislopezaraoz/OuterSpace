@@ -72,7 +72,7 @@ class Node {
 
   use(mru) {
     // register this node as recently used so it shows up first next time
-    mru?.use(this.value);
+    mru?.use(this.value.key);
     // and all the parents from this node to root recursively
     this.#parent?.use(mru);
   }
