@@ -20,6 +20,7 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   const customLevelStyles = [{ width: '20%' }, { width: '80%' }];
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();
+  resetMouseMovedFlag();
   enableKeyboard(tree);
   show(start);
 }

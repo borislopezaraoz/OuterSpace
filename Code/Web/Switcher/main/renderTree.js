@@ -1,3 +1,16 @@
+// Mouse tracking
+let hasMouseMoved = false;
+
+// Global mousemove listener
+document.addEventListener('mousemove', () => {
+  hasMouseMoved = true;
+});
+
+// Call this whenever HUD opens
+function resetMouseMovedFlag() {
+  hasMouseMoved = false;
+}
+
 /**
  * Render a Tree into a container (only the selected path)
  * @param {Tree} tree - the Tree instance
@@ -28,7 +41,9 @@ function _getNodeElement(tree, node, nodeRenderer) {
   const element = node._element || (node._element = _createElement('node', nodeRenderer(node)));
   element.classList.toggle('selected', node.isSelected);
   element.classList.toggle('cursor', tree.isCursor(node));
-  element.onmouseenter = () => tree?.setCursor(node);
+  element.onmouseenter = () => {
+    if (hasMouseMoved) tree?.setCursor(node);
+  };
   element.onclick = () => focusCursor(tree);
   return element;
 }

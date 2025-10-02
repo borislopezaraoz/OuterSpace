@@ -8,8 +8,6 @@ ex. file open sublime
 # TODO
 
 mouse:
-- cursor follows mouse
-- select with click
 - cursor hand or arrow? no text cursor, no text selection
 - drag & drop window to workspace
 
@@ -40,7 +38,6 @@ outerspace pull in parallel: workspaces & windows
 
 merge Outerspaces to OuterSpace3:
 - from alpha -> rename/restore & close window, resize window height
-
 - from beta -> themes
 - rename: fallback to sort windows is title, rename will override title
 - cleanup -> delete alpha & beta
