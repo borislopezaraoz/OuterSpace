@@ -29,6 +29,7 @@ function _getNodeElement(tree, node, nodeRenderer) {
   element.classList.toggle('selected', node.isSelected);
   element.classList.toggle('cursor', tree.isCursor(node));
   element.onmouseenter = () => tree?.setCursor(node);
+  element.onclick = () => focusCursor(tree);
   return element;
 }
 
