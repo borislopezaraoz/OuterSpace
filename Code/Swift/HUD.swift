@@ -37,10 +37,12 @@ public class HUD: NSObject, WKScriptMessageHandler {
         if let height = height { changeHeight(to: CGFloat(height)) }
         panel.makeKeyAndOrderFront(nil)
         visible = true
+        AeroSpace.modeOuterSpace()
     }
 
     /// hide the HUD panel
     public func hide() {
+        AeroSpace.modeMain()
         panel.orderOut(nil)
         visible = false
     }
