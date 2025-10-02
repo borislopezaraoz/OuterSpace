@@ -61,14 +61,14 @@ function focusCursor(tree) {
 
 function renameCursor(tree) {
   disableKeyboardListeners();
-  // TODO edit tree.cursor._element.title
-  editElement(tree.cursor._element).then((text) => {
+  const element = tree.cursor._element;
+  const title = element.querySelector(':scope > .title');
+  editElement(title).then((text) => {
     enableKeyboardListeners(tree)
     if (text === null) return;
-    // windowTitleOverrides[selectedWindowId()] = text;
+    log(text);
     tree.render();
   });
-
 }
 
 // HELPERS
@@ -106,8 +106,8 @@ const editElement = (element) => {
     const finishEdit = (e, value) => {
       e.preventDefault();
       e.stopPropagation();
-      element.textContent = value ?? text;
-      input.removeEventListener('keydown', onKey);
+      // element.textContent = value ?? text;
+      // input.removeEventListener('keydown', onKey);
       resolve(value ?? null);
     };
 

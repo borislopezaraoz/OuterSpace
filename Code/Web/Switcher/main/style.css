@@ -107,3 +107,15 @@ body {
   color: var(--tree-cursor-text-color);
   font-weight: bold;
 }
+
+.prompt-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--tree-font-family);
+  font-size: var(--tree-font-size);
+  color: var(--tree-text-color);
+  background: var(--tree-bg-color);
+  border: var(--tree-node-border-thickness) solid var(--tree-border-color);
+  padding: var(--tree-node-padding-vertical) var(--tree-node-padding-horizontal);
+  caret-color: var(--tree-text-color);
+}
