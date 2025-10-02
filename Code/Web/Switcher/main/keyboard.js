@@ -10,14 +10,12 @@ const keyBindings = expandToMap([
   [[' ', 'Enter'], (tree) => focusCursor(tree)],
 ]);
 
-// TODO fix bug: why cmd-v cmd-c cmd-l don't work?
-// TODO themes, rename/close window
-
 let _keydownHandler, _keyupHandler;
 
 function enableKeyboard(tree) {
   if (!tree) return;
   _keydownHandler = replaceEventListener('keydown', _keydownHandler, (e) => {
+    if (e.metaKey || e.ctrlKey) return;
     const action = keyBindings[e.altKey ? e.code : e.key];
     if (action) {
       e.preventDefault();
