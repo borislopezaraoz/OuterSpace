@@ -59,7 +59,6 @@ ex. set config select on alt release = true|false
 another shortcut -> focus level 0 workspaces?
 
 new UI:
-- fix round borders
 - fix sizes, test long list of windows, scrollbars?
 - focus -> or window preview in 3rd level?!
 - close window -> hide immediately and rename append `...closing` (in case is slow to close)
@@ -116,13 +115,9 @@ manage apps??? how?
 5 fixed workspaces, good enough?
 leader key + key -> any number of workspaces
 
-- rename organize ~/bin scripts
 - hide mode names in Aerospace.swift: mode names hardcoded in JS & HUD -> no good
 - rename Aerospace.swift -> AeroSpace.swift
 - make default browser, copy URL to clipboard and open HUD
-- refactor CSS -> themes
-- refactor JS -> modules?
-- refactor JS -> better keyboard events handling
 
 - productionize: install with homebrew
 
