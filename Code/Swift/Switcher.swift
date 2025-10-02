@@ -1,25 +1,25 @@
 import os
 import Cocoa
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "OuterSpace")
+private let SWITCHER = "Switcher"
+private let log = PublicLogger(subsystem: OUTERSPACE, category: SWITCHER)
 
-public class OuterSpace {
+public class Switcher {
 
-    private let name: String
+    private let webPath: URL
     private let html: URL
-    private let accessURL: URL
 
     private var hud: HUD!
 
-    public init(name: String, html: URL, allowingReadAccessTo accessURL: URL) {
-        self.name = name
-        self.html = html
-        self.accessURL = accessURL
+    public init(_ webPath: URL) throws {
+        self.webPath = webPath
+        self.html = webPath.appendingPathComponent("/\(SWITCHER)/main/app.html")
+        try Utils.ensureFileExists(self.html)
     }
 
     public func start() {
-        self.hud = HUD(html: html, allowingReadAccessTo: accessURL, callback: receiveMessageFromHUD)
-        SocketServer.start(path: "/tmp/\(name).sock", callback: self.sendMessageToHUD)
+        self.hud = HUD(html: html, allowingReadAccessTo: webPath, callback: receiveMessageFromHUD)
+        SocketServer.start(path: "/tmp/\(SWITCHER).sock", callback: self.sendMessageToHUD)
     }
 
     // MARK: - Message Handling
