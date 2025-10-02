@@ -33,7 +33,8 @@ function renderNode(node) {
 
   switch (value.kind) {
     case 'workspace':
-      return renderTitle(titleOverrides[value.key] || value.id);
+      const title = titleOverrides[value.key] || value.id;
+      return renderTitle(`${title} (${node.children.length})`);
 
     case 'window':
       return `
