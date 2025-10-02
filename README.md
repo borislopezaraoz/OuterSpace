@@ -7,7 +7,27 @@ ex. file open sublime
 
 # TODO
 
+merge alpha/beta to Switcher:
+- from alpha -> rename/restore & close window, resize window height
+- from beta -> themes
+- rename: fallback to sort windows is title, rename will override title
+  - the title the user sees does not match the order
+- cleanup -> delete alpha & beta
+
 persist everything: tree and title overrides
+when to save:
+- on load
+- on node rename
+- on window moved?
+how to save?
+- in the background
+- pass tree object from JS to Swift and save as JSON file
+how to restore?
+- merge current state from aerospace with desired state from JSON file
+- move windows to their workspaces according to JSON file
+- some window ids may not exist anymore
+
+
 rename nodes: persist, save & restore
 
 use arrows: <- exit -> focus window
@@ -52,12 +72,6 @@ show how many windows next to workspace name
 
 bug: when workspace is empty -> shows another workspace focused
 outerspace pull in parallel: workspaces & windows
-
-merge Outerspaces to OuterSpace3:
-- from alpha -> rename/restore & close window, resize window height
-- from beta -> themes
-- rename: fallback to sort windows is title, rename will override title
-- cleanup -> delete alpha & beta
 
 toggle alt behaviour
 in JS: config map with global config
