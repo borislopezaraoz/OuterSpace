@@ -14,7 +14,7 @@ use miller columns for everything:
   - alarms/reminders
   - todos/tasks
   - journal
-  - integrate with other commands/tools, linux principle
+  - integrate with other commands/tools, linux principle, pipe in|out???
 
 # TODO
 
@@ -29,18 +29,18 @@ alt J -> focus workspaces level, release alt -> focus
 alt K -> focus windows level, release alt -> focus
 alt L -> Lead key -> pinned mode -> release alt -> nothing
 
-persist everything: tree and title overrides
+persist everything: tree and title overrides (2 files)
 when to save:
-- on load
-- on node rename
+- on load save input from aerospace
+- on node rename save title overrides
 - on window moved?
 how to save?
 - in the background
-- pass tree object from JS to Swift and save as JSON file
+- swift can save list of window to a file on receive from aerospace
 how to restore?
-- merge current state from aerospace with desired state from JSON file
+- automatically or user action? "do you want to restore status from <date>" show preview
 - move windows to their workspaces according to JSON file
-- some window ids may not exist anymore
+- some window ids may not exist anymore -> ignore
 
 
 rename nodes: persist, save & restore
