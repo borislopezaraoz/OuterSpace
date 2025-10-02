@@ -16,14 +16,14 @@ final class Main: NSObject, NSApplicationDelegate {
     private static var switcher: Switcher!
 
     static func main() {
-        log.info("===== OuterSpace starting...")
+        log.info("===== \(OUTERSPACE) starting...")
 
         do {
-            try Utils.ensureFolder(webPath.path)
-            try Utils.ensureFolder(iconsPath.path)
+            try Utils.ensureFolder(webPath)
+            try Utils.ensureFolder(iconsPath)
             switcher = try Switcher(webPath)
         } catch {
-            log.error("OuterSpace failed to start: \(error)")
+            log.error("\(OUTERSPACE) failed to start: \(error)")
             exit(1)
         }
 
@@ -38,7 +38,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.switcher.start()
-        log.info("===== OuterSpace is ready!")
+        log.info("===== \(OUTERSPACE) is ready!")
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
