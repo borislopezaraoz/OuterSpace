@@ -7,18 +7,18 @@ ex. file open sublime
 
 # TODO
 
+mouse:
+- cursor follows mouse
+- select with click
+- cursor hand or arrow? no text cursor, no text selection
+- drag & drop window to workspace
+
 TODO we can only activate not send a payload
 Use Apple Events / open with a URL
 open "outerspace://activate?mode=special"
 https://chatgpt.com/share/68ddce29-b1b8-8005-ac63-f5db3f75a6e3
 
 check activity monitor. are we leaving processes open?
-
-not HUD! just normal window (ignored by outerspace)
-keyboard shortcut just open outerspace, or click on dock
-instead of: shortcut -> send JSON to outerspace
-shortcut -> open aerospace -> aerospace pulls JSON (measure time to show)
-we can get rid of socket
 
 persist tree of workspaces and windows (both with custom names) when?
 on startup restore, how?
@@ -37,11 +37,6 @@ show how many windows next to workspace name
 
 bug: when workspace is empty -> shows another workspace focused
 outerspace pull in parallel: workspaces & windows
-
-mouse:
-- cursor hand or arrow? no text cursor, no text selection
-- select with click
-- drag & drop window to workspace
 
 merge Outerspaces to OuterSpace3:
 - from alpha -> rename/restore & close window, resize window height
