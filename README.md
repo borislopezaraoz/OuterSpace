@@ -7,11 +7,13 @@ ex. file open sublime
 
 # TODO
 
-fix logs: strings or objects? list? pretty print anything in swift
+persist everything: tree and title overrides
+rename nodes: persist, save & restore
 
 use arrows: <- exit -> focus window
 
-rename nodes: persist, save & restore
+fix logs: strings or objects? list? pretty print anything in swift
+
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
 rename workspaces and show them like:
