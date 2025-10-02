@@ -53,6 +53,7 @@ function keyUpHandler(tree) {
 }
 
 // EVENT HANDLERS
+// TODO this file is too big and contains many unrelated things
 
 function focusCursor(tree) {
   const value = tree?.useCursor()?.value;
