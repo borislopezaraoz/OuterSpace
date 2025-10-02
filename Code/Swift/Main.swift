@@ -43,8 +43,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
                                        hasVisibleWindows flag: Bool) -> Bool {
-        log.info("===== OuterSpace activated")
-        log.info("\(Aerospace.listWindows())")
+        Self.switcher.activate()
         return true
     }
 

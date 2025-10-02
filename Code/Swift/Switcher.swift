@@ -22,6 +22,10 @@ public class Switcher {
         SocketServer.start(path: "/tmp/\(SWITCHER).sock", callback: self.sendMessageToHUD)
     }
 
+    public func activate() {
+        log.info("\(Aerospace.listWindows())")
+    }
+
     // MARK: - Message Handling
 
     private func sendMessageToHUD(_ rawMsg: String?) {
