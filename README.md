@@ -7,8 +7,16 @@ ex. file open sublime
 
 # TODO
 
+rename nodes
+save & restore
+
+keep 10 fixed workspaces: 12345 67890 || qwert yuiop
+rename workspaces and show them like:
+① task foo ② task bar ⓪ task bla
+etc https://symbl.cc/en/unicode/blocks/enclosed-alphanumerics/#subblock-2460
+alt-X focus workspace X and shows HUD
+
 mouse:
-- cursor hand or arrow? no text cursor, no text selection
 - drag & drop window to workspace
 
 TODO we can only activate not send a payload
@@ -41,12 +49,6 @@ merge Outerspaces to OuterSpace3:
 - from beta -> themes
 - rename: fallback to sort windows is title, rename will override title
 - cleanup -> delete alpha & beta
-
-keep 10 fixed workspaces: 12345 67890 || qwert yuiop
-rename workspaces and show them like:
-① task foo ② task bar ⓪ task bla
-etc https://symbl.cc/en/unicode/blocks/enclosed-alphanumerics/#subblock-2460
-alt-X focus workspace X and shows HUD
 
 toggle alt behaviour
 in JS: config map with global config
