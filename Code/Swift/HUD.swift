@@ -35,14 +35,14 @@ public class HUD: NSObject, WKScriptMessageHandler {
     /// Show the HUD panel with optional height adjustment
     public func show(_ height: Int?) {
         if let height = height { changeHeight(to: CGFloat(height)) }
-        Aerospace.mode("O")
+        AeroSpace.mode("O")
         panel.makeKeyAndOrderFront(nil)
         visible = true
     }
 
     /// hide the HUD panel
     public func hide() {
-        Aerospace.mainMode()
+        AeroSpace.mainMode()
         panel.orderOut(nil)
         visible = false
     }

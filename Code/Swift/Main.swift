@@ -28,7 +28,7 @@ final class Main: NSObject, NSApplicationDelegate {
         }
 
         AppIconExtractor.startExtraction(
-            appListProvider: Aerospace.listApps, to: iconsPath)
+            appListProvider: AeroSpace.listApps, to: iconsPath)
 
         let app = NSApplication.shared
         let delegate = Main()

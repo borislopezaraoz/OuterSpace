@@ -23,7 +23,7 @@ public class Switcher {
     }
 
     public func activate() {
-        log.info("\(Aerospace.listWindows())")
+        log.info("\(AeroSpace.listWindows())")
     }
 
     // MARK: - Message Handling
@@ -66,8 +66,8 @@ public class Switcher {
         guard let id = value["id"] as? String else { return }
         hud.hide()
         switch value["kind"] as? String {
-        case "window": Aerospace.focusWindow(id)
-        case "workspace": Aerospace.focusWorkspace(id)
+        case "window": AeroSpace.focusWindow(id)
+        case "workspace": AeroSpace.focusWorkspace(id)
         default: break
         }
     }
