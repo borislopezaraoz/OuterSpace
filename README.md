@@ -7,18 +7,20 @@ ex. file open sublime
 
 # TODO
 
-fix logs: strings or objects? list?
+fix logs: strings or objects? list? pretty print anything in swift
 
 use arrows: <- exit -> focus window
 
-rename nodes
-save & restore
+rename nodes: persist, save & restore
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
 rename workspaces and show them like:
 ① task foo ② task bar ⓪ task bla
 etc https://symbl.cc/en/unicode/blocks/enclosed-alphanumerics/#subblock-2460
 alt-X focus workspace X and shows HUD
+
+define our own hotkeys when HUD is visible
+lead key -> open HUD, then 1 key -> go to workspace
 
 mouse:
 - drag & drop window to workspace
