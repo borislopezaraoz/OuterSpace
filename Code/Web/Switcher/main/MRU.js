@@ -6,7 +6,7 @@ class MRU {
   // record usage (newest = highest tick)
   use(value) {
     if (!value) return;
-    this.ranks.set(this.makeKey(value), this.tick++);
+    this.ranks.set(value.key, this.tick++);
   }
 
   // sort children recursively
@@ -16,11 +16,6 @@ class MRU {
     node.children.forEach((child) => this.sortNodes(child));
   }
 
-  // unique key for MRU tracking
-  makeKey(value) {
-    return `${value.kind}#${value.id}`;
-  }
-
   // fallback key for stable sorting
   sortKey(value) {
     return value?.kind === 'window' ? value.title ?? '' : value?.id ?? '';
@@ -28,8 +23,8 @@ class MRU {
 
   // compare by rank (newest first), fallback to key (A–Z)
   #compare(a, b) {
-    const rankA = this.ranks.get(this.makeKey(a));
-    const rankB = this.ranks.get(this.makeKey(b));
+    const rankA = this.ranks.get(a.key);
+    const rankB = this.ranks.get(b.key);
 
     if (rankA !== rankB) return (rankB ?? -1) - (rankA ?? -1);
     return this.sortKey(a).localeCompare(this.sortKey(b));
