@@ -71,4 +71,6 @@ const msg = {
   focusedWindowId: 23414,
 };
 
-window.receiveMessageFromSwift(msg);
+function test() {
+  window.receiveMessageFromSwift(msg);  
+}
