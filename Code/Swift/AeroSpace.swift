@@ -41,8 +41,7 @@ public enum AeroSpace {
         mode("OuterSpace")
     }
 
-    private static func mode(_ mode: String?) {
-        guard let mode else { return }
+    private static func mode(_ mode: String) {
         _ = run("mode \(mode)")
     }
 
