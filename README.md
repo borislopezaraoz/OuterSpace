@@ -30,8 +30,9 @@ persist tree of workspaces and windows (both with custom names) when?
 on startup restore, how?
 also save/restore MRU
 
-alt-t -> go to mru terminal window in focused workspace or open new terminal window in current workspace
-alt-b -> same for browser
+alt-b -> go to mru browser window in focused workspace (first window? or show HUD with only browser windows)
+if none open new browser window in current workspace
+alt-t -> same for terminal & others...?s
 
 MRU knows too much?
 receive makeKey & fallbackSortKey from app.js
