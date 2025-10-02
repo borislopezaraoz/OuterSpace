@@ -3,7 +3,8 @@ import Foundation
 public enum Aerospace {
 
     public static func listWindows() -> [[String: Any]] {
-        let cmd = "aerospace list-windows --monitor focused --json --format '%{workspace} %{workspace-is-focused} %{app-name} %{window-id} %{window-title}'"
+        let format = "%{workspace} %{workspace-is-focused} %{app-name} %{window-id} %{window-title}"
+        let cmd = "aerospace list-windows --monitor focused --json --format '\(format)'"
         return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray) ?? []
     }
 
