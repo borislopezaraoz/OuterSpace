@@ -8,6 +8,11 @@ public enum AeroSpace {
         return CommandRunner.run(cmd).flatMap(Utils.jsonStringToArray) ?? []
     }
 
+    public static func getFocusedWindowId() -> String {
+        let cmd = "aerospace list-windows --focused --format '%{window-id}'"
+        return CommandRunner.run(cmd) ?? ""
+    }
+
     public static func focusWindow(_ windowId: String) {
         _ = CommandRunner.run("aerospace focus --window-id \(windowId)")
     }

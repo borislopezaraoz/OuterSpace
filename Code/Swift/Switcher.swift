@@ -23,8 +23,13 @@ public class Switcher {
     }
 
     public func activate(start: Int) {
-        log.info("\(AeroSpace.listWindows())")
-        printDelay(start)
+        let msg: [String: Any] = [
+            "action": "windows",
+            "windows": AeroSpace.listWindows(),
+            "focusedWindowId": AeroSpace.getFocusedWindowId(),
+            "start": start
+        ]
+        self.hud.sendMessageToJS(msg)
     }
 
     // MARK: - Message Handling
