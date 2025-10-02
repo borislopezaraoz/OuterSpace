@@ -11,31 +11,48 @@ const keyBindings = expandToMap([
   [['n', 'KeyN'], (tree) => renameCursor(tree)],
 ]);
 
-let _keydownHandler, _keyupHandler;
+// KEYBOARD LISTENERS
 
-function enableKeyboard(tree) {
+let _keyListeners = [];
+
+function enableKeyboardListeners(tree) {
   if (!tree) return;
-  _keydownHandler = replaceEventListener('keydown', _keydownHandler, (e) => {
+  disableKeyboardListeners();
+
+  _keyListeners = [
+    { type: 'keydown', handler: keyDownHandler(tree) },
+    { type: 'keyup', handler: keyUpHandler(tree) },
+  ];
+
+  _keyListeners.forEach(({ type, handler }) => document.addEventListener(type, handler));
+}
+
+function disableKeyboardListeners() {
+  _keyListeners.forEach(({ type, handler }) => document.removeEventListener(type, handler));
+  _keyListeners = [];
+}
+
+function keyDownHandler(tree) {
+  return (e) => {
     if (e.metaKey || e.ctrlKey) return;
     const action = keyBindings[e.altKey ? e.code : e.key];
     if (action) {
       e.preventDefault();
       action(tree);
     }
-  });
-  _keyupHandler = replaceEventListener('keyup', _keyupHandler, (e) => {
+  };
+}
+
+function keyUpHandler(tree) {
+  return (e) => {
     if (e.key === 'Alt') {
       e.preventDefault();
       focusCursor(tree);
     }
-  });
+  };
 }
 
-function replaceEventListener(type, oldHandler, newHandler) {
-  if (oldHandler) document.removeEventListener(type, oldHandler);
-  document.addEventListener(type, newHandler);
-  return newHandler;
-}
+// EVENT HANDLERS
 
 function focusCursor(tree) {
   const value = tree?.useCursor()?.value;
@@ -43,10 +60,12 @@ function focusCursor(tree) {
 }
 
 function renameCursor(tree) {
-  // disable global keyboard handler
-  log("renameCursor");
-  log(tree.cursor.value);
+  disableKeyboardListeners();
+  // TODO edit tree.cursor._element
+  enableKeyboardListeners(tree)
 }
+
+// HELPERS
 
 // expands [['a','b'], value] into {a: value, b: value}
 function expandToMap(pairs) {

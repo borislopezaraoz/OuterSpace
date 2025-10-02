@@ -7,6 +7,10 @@ ex. file open sublime
 
 # TODO
 
+fix logs: strings or objects? list?
+
+use arrows: <- exit -> focus window
+
 rename nodes
 save & restore
 

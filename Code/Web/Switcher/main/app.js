@@ -21,7 +21,7 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();
   mouseTracker.reset();
-  enableKeyboard(tree);
+  enableKeyboardListeners(tree);
   show(start);
 }
 
