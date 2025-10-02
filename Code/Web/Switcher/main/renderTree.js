@@ -11,7 +11,7 @@ function renderTree(tree, container, nodeRenderer, levelStyles = []) {
     const level = createLevel(depth, levelStyles);
     container.appendChild(level);
     for (const child of parent.children) {
-      level.appendChild(_getNodeElement(child, nodeRenderer, tree.isCursor(child)));
+      level.appendChild(_getNodeElement(tree, child, nodeRenderer));
       if (child.isSelected) renderSelectedPath(child, depth + 1);
     }
   }
@@ -24,11 +24,11 @@ function renderTree(tree, container, nodeRenderer, levelStyles = []) {
 
 // --- HELPERS ---
 
-function _getNodeElement(node, nodeRenderer, isCursor) {
+function _getNodeElement(tree, node, nodeRenderer) {
   const element = node._element || (node._element = _createElement('node', nodeRenderer(node)));
   element.classList.toggle('selected', node.isSelected);
-  element.classList.toggle('cursor', isCursor);
-  // element.classList.add(node.value.kind);
+  element.classList.toggle('cursor', tree.isCursor(node));
+  element.onmouseenter = () => tree?.setCursor(node);
   return element;
 }
 
