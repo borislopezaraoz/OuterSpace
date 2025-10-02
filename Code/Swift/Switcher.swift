@@ -29,6 +29,7 @@ public class Switcher {
                 "focusedWindowId": { AeroSpace.getFocusedWindowId() },
                 "start": { start }
             ])
+            printLatency(from: start, "Data fetch")
             await self.hud.sendMessageToJS(msg)
         }
     }
@@ -59,13 +60,14 @@ public class Switcher {
 
     private func show(_ msg: [String: Any]) {
         hud.show(msg["height"] as? Int)
-        printDelay(msg["start"] as? Int)
+        if let start = msg["start"] as? Int {
+            printLatency(from: start, "HUD display")
+        }
     }
 
-    private func printDelay(_ start: Int?) {
-        guard let start = start else { return }
-        let end = Utils.timestamp()
-        log.info("HUD delay: \(end - start) ms")
+    private func printLatency(from start: Int, _ label: String) {
+        let now = Utils.timestamp()
+        log.info("\(label): \(now - start) ms")
     }
 
     private func focus(_ msg: [String: Any]) {
