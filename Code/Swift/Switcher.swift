@@ -23,13 +23,14 @@ public class Switcher {
     }
 
     public func activate(start: Int) {
-        Utils.resolveDictParallel([
-            "action": { "windows" },
-            "windows": { AeroSpace.listWindows() },
-            "focusedWindowId": { AeroSpace.getFocusedWindowId() },
-            "start": { start }
-        ]) { msg in
-            self.hud.sendMessageToJS(msg)
+        Task {
+            let msg = await Utils.concurrentDict([
+                "action": { "windows" },
+                "windows": { AeroSpace.listWindows() },
+                "focusedWindowId": { AeroSpace.getFocusedWindowId() },
+                "start": { start }
+            ])
+            await self.hud.sendMessageToJS(msg)
         }
     }
 
@@ -44,7 +45,7 @@ public class Switcher {
             log.error("Invalid JSON string: \(rawMsg)")
             return
         }
-        self.hud.sendMessageToJS(msg)
+        Task { await self.hud.sendMessageToJS(msg) }
     }
 
     private func receiveMessageFromHUD(_ msg: [String: Any]) {

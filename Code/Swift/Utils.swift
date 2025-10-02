@@ -40,25 +40,22 @@ struct Utils {
         return Int(Date().timeIntervalSince1970 * 1000)
     }
 
-    static func resolveDictParallel(_ dictionary: [String: () -> Any], completion: @escaping ([String: Any]) -> Void) {
-        let group = DispatchGroup()
+    /// Resolves a dictionary of closures concurrently and returns the result.
+    /// Synchronous closures run in parallel on background threads.
+    static func concurrentDict(_ dictionary: [String: () -> Any]) async -> [String: Any] {
         var result = [String: Any]()
-        let lock = NSLock()
-
-        for (key, closure) in dictionary {
-            group.enter()
-            DispatchQueue.global().async {
-                let value = closure()
-                lock.lock()
+        await withTaskGroup(of: (String, Any).self) { group in
+            for (key, closure) in dictionary {
+                group.addTask {
+                    // run closure in parallel
+                    return (key, closure())
+                }
+            }
+            for await (key, value) in group {
                 result[key] = value
-                lock.unlock()
-                group.leave()
             }
         }
-
-        group.notify(queue: .main) {
-            completion(result)
-        }
+        return result
     }
 
 }
