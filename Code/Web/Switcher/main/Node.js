@@ -43,6 +43,9 @@ class Node {
     if (value && value.constructor === Node) {
       throw new Error('addChild expects a raw value, not a Node instance.');
     }
+    // TODO validate values always have kind and id?
+    // TODO flag to disable validations to run faster?
+    value.key = `${value.kind}#${value.id}`;
 
     const child = new Node(value);
     child.#parent = this;

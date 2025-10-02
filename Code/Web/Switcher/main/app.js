@@ -32,12 +32,12 @@ function renderNode(node) {
 
   switch (value.kind) {
     case 'workspace':
-      return renderTitle(value.id);
+      return renderTitle(titleOverrides[value.key] || value.id);
 
     case 'window':
       return `
         <img src="../../AppIcons/${encodeURIComponent(value.appName)}.png">
-        ${renderTitle(titleOverrides[value.id] || value.title)}
+        ${renderTitle(titleOverrides[value.key] || value.title)}
       `;
 
     default:

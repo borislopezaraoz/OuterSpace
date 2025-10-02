@@ -69,7 +69,8 @@ function renameCursor(tree) {
     enableKeyboardListeners(tree)
     if (text === null) return;
     // TODO all nodes/values? should have key=kind#id ?
-    titleOverrides[tree.cursor.value.id] = text;
+    titleOverrides[tree.cursor.value.key] = text;
+    log(titleOverrides);
     // TODO ugly
     tree.cursor._element = null;
     tree.render();
