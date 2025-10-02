@@ -2,7 +2,7 @@ import os
 import Foundation
 import AppKit
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "AppIconExtractor")
+private let log = PublicLogger(subsystem: OUTERSPACE, category: "AppIconExtractor")
 
 public struct AppIconExtractor {
 

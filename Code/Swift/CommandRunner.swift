@@ -1,7 +1,7 @@
 import os
 import Foundation
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "CommandRunner")
+private let log = PublicLogger(subsystem: OUTERSPACE, category: "CommandRunner")
 
 public struct CommandRunner {
     /// Executes a command string and returns the output

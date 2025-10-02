@@ -1,7 +1,7 @@
 import os
 import Foundation
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "SocketServer")
+private let log = PublicLogger(subsystem: OUTERSPACE, category: "SocketServer")
 
 /// A simple UNIX domain socket server that listens on a given path
 /// and passes received messages as strings to a callback.

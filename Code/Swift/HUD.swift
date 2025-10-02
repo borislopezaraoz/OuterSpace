@@ -2,7 +2,7 @@ import os
 import Cocoa
 import WebKit
 
-private let log = PublicLogger(subsystem: "OuterSpace", category: "HUD")
+private let log = PublicLogger(subsystem: OUTERSPACE, category: "HUD")
 
 public class HUD: NSObject, WKScriptMessageHandler {
 
