@@ -59,6 +59,8 @@ function focusCursor(tree) {
   if (value) focus(value);
 }
 
+const titleOverrides = {};
+
 function renameCursor(tree) {
   disableKeyboardListeners();
   const element = tree.cursor._element;
@@ -66,7 +68,10 @@ function renameCursor(tree) {
   editElement(title).then((text) => {
     enableKeyboardListeners(tree)
     if (text === null) return;
-    log(text);
+    // TODO all nodes/values? should have key=kind#id ?
+    titleOverrides[tree.cursor.value.id] = text;
+    // TODO ugly
+    tree.cursor._element = null;
     tree.render();
   });
 }
@@ -106,8 +111,6 @@ const editElement = (element) => {
     const finishEdit = (e, value) => {
       e.preventDefault();
       e.stopPropagation();
-      // element.textContent = value ?? text;
-      // input.removeEventListener('keydown', onKey);
       resolve(value ?? null);
     };
 
