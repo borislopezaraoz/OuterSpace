@@ -14,6 +14,10 @@ merge alpha/beta to Switcher:
   - the title the user sees does not match the order
 - cleanup -> delete alpha & beta
 
+alt J -> focus workspaces level, release alt -> focus
+alt K -> focus windows level, release alt -> focus
+¬alt L -> Lead key -> pinned mode -> release alt -> nothing
+
 persist everything: tree and title overrides
 when to save:
 - on load
