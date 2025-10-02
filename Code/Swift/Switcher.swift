@@ -19,7 +19,6 @@ public class Switcher {
 
     public func start() {
         self.hud = HUD(html: html, allowingReadAccessTo: webPath, callback: receiveMessageFromHUD)
-        SocketServer.start(path: "/tmp/\(SWITCHER).sock", callback: self.sendMessageToHUD)
     }
 
     public func activate(start: Int) {
