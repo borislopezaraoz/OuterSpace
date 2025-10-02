@@ -63,10 +63,12 @@ function focusCursor(tree) {
 const titleOverrides = {};
 
 function renameCursor(tree) {
+  // TODO aerospace mode main
   disableKeyboardListeners();
   const element = tree.cursor._element;
   const title = element.querySelector(':scope > .title');
   editElement(title).then((text) => {
+    // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
     if (text === null) return;
     // TODO all nodes/values? should have key=kind#id ?
