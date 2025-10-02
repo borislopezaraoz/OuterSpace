@@ -19,10 +19,12 @@ final class Main: NSObject, NSApplicationDelegate {
         log.info("===== \(OUTERSPACE) starting...")
 
         do {
+            try Utils.ensureFolder(osHome)
             try Utils.ensureFolder(webPath)
             try Utils.ensureFolder(iconsPath)
             switcher = try Switcher(webPath)
         } catch {
+            print("\(OUTERSPACE) failed to start: \(error)")
             log.error("\(OUTERSPACE) failed to start: \(error)")
             exit(1)
         }
