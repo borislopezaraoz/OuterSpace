@@ -67,7 +67,7 @@ function renameCursor(tree) {
   const element = tree.cursor._element;
   const title = element.querySelector(':scope > .title');
   editElement(title).then((text) => {
-    enableKeyboardListeners(tree)
+    enableKeyboardListeners(tree);
     if (text === null) return;
     // TODO all nodes/values? should have key=kind#id ?
     titleOverrides[tree.cursor.value.key] = text;
@@ -99,28 +99,23 @@ class MouseTracker {
   }
 }
 
+// TODO this should not be here, rename keyboard.js to to userEvents.js?
 const mouseTracker = new MouseTracker();
 
 // EDITING
-const editElement = (element) => {
-  return new Promise((resolve) => {
-    const text = element.textContent;
-    element.innerHTML = `<input type="text" class="prompt-input" value="${text}">`;
-    const input = element.querySelector('input');
-    input.focus();
-    input.select();
-
-    const finishEdit = (e, value) => {
+// TODO why cmd-c cmd-v cmd-x don't work in the text box?
+// TODO why esc closes HUD? should only exit edit go back to HUD
+function editElement(el) {
+  el.innerHTML = `<input type="text" class="prompt-input" value="${el.textContent}">`;
+  const input = el.querySelector('input');
+  input.focus();
+  input.select();
+  return new Promise((res) => {
+    input.addEventListener('keydown', (e) => {
+      let value = e.key === 'Enter' ? input.value : e.key === 'Escape' ? null : undefined;
+      if (value === undefined) return;
       e.preventDefault();
-      e.stopPropagation();
-      resolve(value ?? null);
-    };
-
-    const onKey = (e) => {
-      if (e.key === 'Enter') finishEdit(e, input.value);
-      else if (e.key === 'Escape') finishEdit(e, null);
-    };
-
-    input.addEventListener('keydown', onKey);
+      res(value);
+    });
   });
-};
+}
