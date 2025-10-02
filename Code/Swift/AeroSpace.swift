@@ -1,6 +1,6 @@
 import Foundation
 
-public enum Aerospace {
+public enum AeroSpace {
 
     public static func listWindows() -> [[String: Any]] {
         let format = "%{workspace} %{workspace-is-focused} %{app-name} %{window-id} %{window-title}"
@@ -14,15 +14,6 @@ public enum Aerospace {
 
     public static func focusWorkspace(_ workspace: String) {
         _ = CommandRunner.run("aerospace workspace --fail-if-noop \(workspace)")
-    }
-
-    public static func mainMode() {
-        mode("main")
-    }
-
-    public static func mode(_ mode: String?) {
-        guard let mode else { return }
-        _ = CommandRunner.run("aerospace mode \(mode)")
     }
 
     public static func listApps() -> [[String: Any]] {
