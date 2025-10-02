@@ -5,6 +5,17 @@ find | fzf loop GUI
 object action (complement)
 ex. file open sublime
 
+use miller columns for everything:
+- file browser -> actions -> open in terminal/sublime/copy/move -> then select target etc
+  - / -> fzf filter, implement as part of tree generic & reusable
+- settings cmd-, -> change themes / load backup / change other settings
+- other goodies:
+  - calculator
+  - alarms/reminders
+  - todos/tasks
+  - journal
+  - integrate with other commands/tools, linux principle
+
 # TODO
 
 merge alpha/beta to Switcher:
@@ -16,7 +27,7 @@ merge alpha/beta to Switcher:
 
 alt J -> focus workspaces level, release alt -> focus
 alt K -> focus windows level, release alt -> focus
-¬alt L -> Lead key -> pinned mode -> release alt -> nothing
+alt L -> Lead key -> pinned mode -> release alt -> nothing
 
 persist everything: tree and title overrides
 when to save:
