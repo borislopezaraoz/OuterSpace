@@ -43,19 +43,14 @@ struct Utils {
     /// Resolves a dictionary of closures concurrently and returns the result.
     /// Synchronous closures run in parallel on background threads.
     static func concurrentDict(_ dictionary: [String: () -> Any]) async -> [String: Any] {
-        var result = [String: Any]()
         await withTaskGroup(of: (String, Any).self) { group in
             for (key, closure) in dictionary {
-                group.addTask {
-                    // run closure in parallel
-                    return (key, closure())
-                }
+                group.addTask { (key, closure()) }
             }
-            for await (key, value) in group {
-                result[key] = value
-            }
+            var result = [String: Any]()
+            for await (key, value) in group { result[key] = value }
+            return result
         }
-        return result
     }
 
 }
