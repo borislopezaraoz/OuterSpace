@@ -45,3 +45,19 @@ function focusCursor(tree) {
 function expandToMap(pairs) {
   return Object.fromEntries(pairs.flatMap(([keys, value]) => keys.map((k) => [k, value])));
 }
+
+// this is to avoid the mouse moving the cursor on HUD show
+class MouseTracker {
+  #moved = false;
+  constructor() {
+    document.addEventListener('mousemove', () => (this.#moved = true));
+  }
+  reset() {
+    this.#moved = false;
+  }
+  get moved() {
+    return this.#moved;
+  }
+}
+
+const mouseTracker = new MouseTracker();
