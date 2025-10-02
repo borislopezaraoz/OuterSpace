@@ -43,7 +43,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
                                        hasVisibleWindows flag: Bool) -> Bool {
-        Self.switcher.activate()
+        Self.switcher.activate(start: Utils.timestamp())
         return true
     }
 

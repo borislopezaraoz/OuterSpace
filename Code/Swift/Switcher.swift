@@ -22,8 +22,9 @@ public class Switcher {
         SocketServer.start(path: "/tmp/\(SWITCHER).sock", callback: self.sendMessageToHUD)
     }
 
-    public func activate() {
+    public func activate(start: Int) {
         log.info("\(AeroSpace.listWindows())")
+        printDelay(start)
     }
 
     // MARK: - Message Handling
@@ -57,7 +58,7 @@ public class Switcher {
 
     private func printDelay(_ start: Int?) {
         guard let start = start else { return }
-        let end = Int(Date().timeIntervalSince1970 * 1000)
+        let end = Utils.timestamp()
         log.info("HUD delay: \(end - start) ms")
     }
 

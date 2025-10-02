@@ -36,4 +36,7 @@ struct Utils {
         }
     }
 
+    static func timestamp() -> Int {
+        return Int(Date().timeIntervalSince1970 * 1000)
+    }
 }
