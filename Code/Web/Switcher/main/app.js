@@ -13,10 +13,15 @@ window.receiveMessageFromSwift = (msg) => {
   }
 };
 
-const mru = new MRU();
+const mru = MRU();
 
 function handleMessageWindows({ windows, focusedWindowId, start }) {
-  const tree = buildTree(windows, focusedWindowId, mru);
+  const tree = buildTree(windows, focusedWindowId);
+
+  // TODO if MRU is not set -> MRU is disabled only alphabetical
+  // TODO if MRU is set -> sort by MRU & alphabetical
+  tree.setMRU(mru);
+
   const customLevelStyles = [{ width: '20%' }, { width: '80%' }];
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();

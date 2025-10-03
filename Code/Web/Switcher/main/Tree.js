@@ -6,12 +6,9 @@ class Tree {
   #renderer;
   #mru;
 
-  constructor(root, cursor, mru) {
-    cursor?.use(mru);
-    mru?.sortNodes(root);
+  constructor(root, cursor) {
     this.#root = root;
     this.setCursor(cursor);
-    this.#mru = mru;
   }
 
   // Public API
@@ -22,6 +19,20 @@ class Tree {
 
   get cursor() {
     return this.#cursor;
+  }
+
+  setMRU(mru) {
+    this.#mru = mru;
+    this.useCursor();
+    this.#sortByMRU(this.#root);
+  }
+
+  // sort children recursively
+  // TODO optimization: sort only visible? when rendering?
+  #sortByMRU(node) {
+    if (!node?.children?.length) return;
+    node.children.sort((a, b) => this.#mru.comparator(a.value.key, b.value.key));
+    node.children.forEach((child) => this.#sortByMRU(child));
   }
 
   // Sets a renderer callback that will be called on every render.
@@ -76,7 +87,9 @@ class Tree {
   }
 
   useCursor() {
+    if (!this.#mru) return;
     this.#cursor.use(this.#mru);
+    log(this.#mru.ranks);
     return this.#cursor;
   }
 
