@@ -26,12 +26,22 @@ IS_RUNNING    = pgrep -x "$(APP_NAME)" >/dev/null
 # HELPER FUNCTIONS
 # ===============================================================
 
+# Timestamped log with milliseconds
 define log
-	echo "[$(shell date '+%H:%M:%S')] $1"
+	printf "[%s] %s\n" "$$(date '+%H:%M:%S.%3N')" "$1"
 endef
 
-define say_msg
-	/usr/bin/say "$1"
+# Audible notifications
+define say_success
+	afplay /System/Library/Sounds/Glass.aiff
+endef
+
+define say_fail
+	afplay /System/Library/Sounds/Basso.aiff
+endef
+
+define say_change
+	afplay /System/Library/Sounds/Funk.aiff
 endef
 
 # ===============================================================
@@ -40,15 +50,15 @@ endef
 
 all: build install-web
 
-build: $(EXECUTABLE) copy-info-plist
-	@$(call log,✅ Build finished)
+build: $(EXECUTABLE)
 
 install-web:
-	@$(call log,🔁 Syncing web files to $(USER_WEB_DIR)...)
+	@$(call log,🔁 Sync web files started...)
 	@mkdir -p "$(USER_WEB_DIR)"
-	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/"
+	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
+		$(call log,✅ Sync web files succeeded) || { $(call log,❌ Sync web files failed); exit 1; }
 
-start: all
+start:
 	@if $(IS_RUNNING); then \
 		$(call log,🟢 $(APP_NAME) is already running.); \
 	else \
@@ -85,13 +95,15 @@ release: clean
 watch:
 	@command -v entr >/dev/null || { $(call log,❌ entr not found. Install with 'brew install entr'.); exit 1; }
 	@$(call log,👀 Watching for Code changes...)
-	@find $(CODE_DIR) -type f | entr -d sh -c '\
+	@find $(CODE_DIR) -type f | entr -c sh -c '\
 		$(call log,🛑 Change detected); \
-		$(call say_msg,"Change detected"); \
+		$(call say_change); \
 		if make restart; then \
-			$(call say_msg,"App restarted"); \
+			$(call log,✅ App restarted successfully); \
+			$(call say_success); \
 		else \
-			$(call say_msg,"Error"); \
+			$(call log,❌ App restart failed); \
+			$(call say_fail); \
 		fi'
 
 # ===============================================================
@@ -103,10 +115,10 @@ copy-info-plist: $(INFO_PLIST)
 	@cp $(INFO_PLIST) $(APP_BUNDLE)/Contents/Info.plist
 
 $(EXECUTABLE):
-	@$(call log,🔧 Compiling Swift sources...)
+	@$(call log,🔧 Swift compilation started...)
 	@mkdir -p $(MACOS_DIR)
 	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $(shell find $(SWIFT_DIR) -name '*.swift') && \
-		$(call log,✅ Compilation succeeded.) || { $(call log,❌ Compilation failed.); exit 1; }
+		$(call log,✅ Swift compilation succeeded) || { $(call log,❌ Swift compilation failed); exit 1; }
 
 launch-app: all
 	@$(call log,▶️ Launching $(APP_NAME).app...)
