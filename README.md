@@ -18,6 +18,25 @@ use miller columns for everything:
 
 # TODO
 
+disable MRU, user reorders windows with drag & drop
+or alt-arrows
+drag & drop to move windows around
+shift-arrows to select also comma to select
+then alt-arrows to move windows around
+
+show latency in HUD, time to first render, time to render
+how to optimize rendering
+never recreate elements, more agressive caching
+input box on top of existing element, no replace
+
+try to re-render only what changed, not everything
+only thing that changes is cursor
+premature optimization? probablye YES
+
+bug in MRU? i see windows not used above windows MRU
+
+cursor hand on node
+
 merge alpha/beta to Switcher:
 - from alpha -> rename/restore & close window, resize window height
 - from beta -> themes
@@ -25,9 +44,16 @@ merge alpha/beta to Switcher:
   - the title the user sees does not match the order
 - cleanup -> delete alpha & beta
 
+rename nodes: persist, save & restore
+use arrows: <- exit -> focus window
+fix logs: strings or objects? list? pretty print anything in swift
+
 alt J -> focus workspaces level, release alt -> focus
 alt K -> focus windows level, release alt -> focus
 alt L -> Lead key -> pinned mode -> release alt -> nothing
+
+show how many windos in a workspace: number, dots, little squares?
+vimium mode? focus quickly any node
 
 persist everything: tree and title overrides (2 files)
 when to save:
@@ -41,13 +67,6 @@ how to restore?
 - automatically or user action? "do you want to restore status from <date>" show preview
 - move windows to their workspaces according to JSON file
 - some window ids may not exist anymore -> ignore
-
-
-rename nodes: persist, save & restore
-
-use arrows: <- exit -> focus window
-
-fix logs: strings or objects? list? pretty print anything in swift
 
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
