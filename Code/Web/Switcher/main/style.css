@@ -48,9 +48,6 @@ body {
   box-sizing: border-box;
   flex-direction: row;
   overflow: hidden;
-}
-
-.tree, .tree * {
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
@@ -78,6 +75,7 @@ body {
   border: var(--tree-node-border-thickness) solid var(--tree-border-color);
   flex-shrink: 0;
   box-sizing: border-box;
+  cursor: pointer;
 }
 
 .node img {
