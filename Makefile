@@ -59,7 +59,7 @@ install-web:
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
 		$(call log,✅ Sync web files succeeded) || { $(call log,❌ Sync web files failed); exit 1; }
 
-start:
+start: all
 	@if $(IS_RUNNING); then \
 		$(call log,🟢 $(APP_NAME) is already running.); \
 	else \
@@ -69,7 +69,7 @@ start:
 restart:
 	@$(call log,🔄 Restarting $(APP_NAME)...)
 	@if $(IS_RUNNING); then $(MAKE) stop; fi
-	@$(MAKE) launch-app
+	@$(MAKE) start
 
 stop:
 	@if $(IS_RUNNING); then \
@@ -99,11 +99,11 @@ watch:
 	@find $(CODE_DIR) -type f | entr -c sh -c '\
 		$(call log,🛑 Change detected); \
 		$(call say_change); \
-		if make restart; then \
-			$(call log,✅ App restarted successfully); \
+		if make all; then \
+			$(MAKE) restart; \
 			$(call say_success); \
 		else \
-			$(call log,❌ App restart failed); \
+			$(call log,❌ Build failed, app not restarted); \
 			$(call say_fail); \
 		fi'
 
@@ -121,7 +121,7 @@ $(EXECUTABLE): $(SWIFT_SOURCES)
 	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $(SWIFT_SOURCES) && \
 		$(call log,✅ Swift compilation succeeded) || { $(call log,❌ Swift compilation failed); exit 1; }
 
-launch-app: all
+launch-app:
 	@$(call log,▶️ Launching $(APP_NAME).app...)
 	@open --background $(APP_BUNDLE)
 	@$(MAKE) status
