@@ -22,7 +22,6 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   tree.render();
   mouseTracker.reset();
   enableKeyboardListeners(tree);
-  log(tree);
   show(start);
 }
 
