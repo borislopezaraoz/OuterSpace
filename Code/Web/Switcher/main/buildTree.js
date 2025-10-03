@@ -1,7 +1,8 @@
 /**
  * Build a Tree: root -> workspaces -> windows
  * @param {Array} items - list of window objects
- * @param {number|null} focusedWindowID - optional focused window id
+ * @param {String|null} focusedWindowID - optional focused window id
+ * @param most recently used algoo impl
  * @returns {Tree} tree with cursor in focused window
  */
 function buildTree(items, focusedWindowID, mru) {
@@ -27,16 +28,24 @@ function buildTree(items, focusedWindowID, mru) {
   return new Tree(root, cursor, mru);
 }
 
-// --- HELPERS ---
+// HELPERS
+
+// All values that go to tree nodes must have: kind, id, key, title
 
 function createWorkspace(workspace) {
-  return { kind: 'workspace', id: workspace };
+  return {
+    kind: 'workspace',
+    id: workspace,
+    key: `workspace#${workspace}`,
+    title: workspace,
+  };
 }
 
 function createWindow({ 'window-id': id, 'window-title': title, 'app-name': appName }) {
   return {
     kind: 'window',
     id: String(id),
+    key: `window#${id}`,
     title: title || appName,
     appName,
   };
