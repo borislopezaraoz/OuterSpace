@@ -2,6 +2,7 @@ import Foundation
 
 public enum AeroSpace {
 
+
     private static let aerospace = "/opt/homebrew/bin/aerospace"
 
     public static func listWindows() -> [[String: Any]] {

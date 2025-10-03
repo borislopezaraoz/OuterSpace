@@ -1,7 +1,7 @@
 # Makefile for OuterSpace macOS app
 APP_NAME      = OuterSpace
 
-# Directories
+# Source code
 CODE_DIR      = Code
 SWIFT_DIR     = $(CODE_DIR)/Swift
 SWIFT_SOURCES := $(shell find $(SWIFT_DIR) -name '*.swift')
@@ -15,7 +15,9 @@ MACOS_DIR     = $(APP_BUNDLE)/Contents/MacOS
 EXECUTABLE    = $(MACOS_DIR)/$(APP_NAME)
 
 # User web install dir
-USER_WEB_DIR  = $(HOME)/OuterSpace/web
+APP_INSTALL_DIR  = $(HOME)/$(APP_NAME)
+USER_WEB_DIR  = $(APP_INSTALL_DIR)/web
+WEB_INSTALLED := $(USER_WEB_DIR)/.web_installed
 
 # Swift compilation flags
 SWIFTFLAGS    ?= -Onone -g
@@ -53,11 +55,7 @@ all: build install-web
 
 build: $(EXECUTABLE)
 
-install-web:
-	@$(call log,🔁 Sync web files started...)
-	@mkdir -p "$(USER_WEB_DIR)"
-	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
-		$(call log,✅ Sync web files succeeded) || { $(call log,❌ Sync web files failed); exit 1; }
+install-web: $(WEB_INSTALLED)
 
 start: all
 	@if $(IS_RUNNING); then \
@@ -89,6 +87,7 @@ status:
 clean:
 	@$(call log,🧹 Cleaning build artifacts...)
 	@rm -rf $(BUILD_DIR)
+	@rm -rf $(APP_INSTALL_DIR)
 
 release: clean
 	$(MAKE) SWIFTFLAGS=-O all
@@ -110,6 +109,13 @@ watch:
 # ===============================================================
 # INTERNAL TARGETS
 # ===============================================================
+
+$(WEB_INSTALLED):
+	@$(call log,🔁 Sync web files started...)
+	@mkdir -p "$(USER_WEB_DIR)"
+	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
+		$(call log,✅ Sync web files succeeded) || { $(call log,❌ Sync web files failed); exit 1; }
+	@touch $@
 
 copy-info-plist: $(INFO_PLIST)
 	@mkdir -p $(APP_BUNDLE)/Contents
