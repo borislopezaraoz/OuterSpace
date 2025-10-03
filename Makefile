@@ -38,9 +38,16 @@ USER_WEB_DIR    = $(HOME)/OuterSpace/web
 
 IS_RUNNING      = pgrep -x "$(APP_NAME)" >/dev/null
 
-WATCH_FILES     := $(SWIFT_SOURCES) $(INFO_PLIST) $(WEB_FILES)
-
 SWIFTFLAGS      ?= -Onone -g
+
+# ===============================================================
+# HELPER FUNCTIONS
+# ===============================================================
+
+# Timestamped log helper (works in normal recipes and sh -c)
+define log
+	echo "[$(shell date '+%H:%M:%S')] $1"
+endef
 
 # ===============================================================
 # USER-FACING COMMANDS
@@ -57,11 +64,15 @@ install-web: $(WEB_INSTALLED)
 
 # Build and start the app if not running
 start: all
-	@$(IS_RUNNING) && echo "🟢 $(APP_NAME) is already running." || $(MAKE) launch-app
+	@if $(IS_RUNNING); then \
+		$(call log,🟢 $(APP_NAME) is already running.); \
+	else \
+		$(MAKE) launch-app; \
+	fi
 
 # Rebuild app (if needed) and restart
 restart: build install-web
-	@echo "🔄 Restarting $(APP_NAME) after successful build..."
+	@$(call log,🔄 Restarting $(APP_NAME) after successful build...)
 	@if $(IS_RUNNING); then \
 		$(MAKE) stop; \
 	fi
@@ -69,41 +80,50 @@ restart: build install-web
 
 # Stop app and run binary directly (with logs)
 run: all
-	@$(MAKE) stop
-	@echo "🚀 Running $(APP_NAME) binary directly (logs visible in terminal)..."
+	$(MAKE) stop
+	@$(call log,🚀 Running $(APP_NAME) binary directly (logs visible in terminal)...)
 	@$(EXECUTABLE)
 
 # Stop the app if running
 stop:
 	@if $(IS_RUNNING); then \
-		echo "🛑 Stopping $(APP_NAME)..."; \
+		$(call log,🛑 Stopping $(APP_NAME)...); \
 		pkill -x "$(APP_NAME)"; \
 		while $(IS_RUNNING); do sleep 0.2; done; \
 	fi
-	@$(MAKE) status
+	$(MAKE) status
 
 # Show running status
 status:
 	@if $(IS_RUNNING); then \
-		echo "🟢 $(APP_NAME) is running."; \
+		$(call log,🟢 $(APP_NAME) is running.); \
 	else \
-		echo "🔴 $(APP_NAME) is not running."; \
+		$(call log,🔴 $(APP_NAME) is not running.); \
 	fi
 
 # Clean build artifacts and sentinels
 clean:
-	@echo "🧹 Cleaning build artifacts..."
+	@$(call log,🧹 Cleaning build artifacts...)
 	@rm -rf $(BUILD_DIR)
 
 # Build in release mode (clean first)
 release: clean
-	@$(MAKE) SWIFTFLAGS=-O all
+	$(MAKE) SWIFTFLAGS=-O all
 
-# Watch source files and restart after successful build
+# Watch source directories and restart after successful build
 watch:
-	@command -v entr >/dev/null || { echo "❌ entr not found. Install with 'brew install entr'."; exit 1; }
-	@echo "👀 Watching source files for changes..."
-	@printf '%s\n' $(WATCH_FILES) | entr -c $(MAKE) restart
+	@command -v entr >/dev/null || { $(call log,❌ entr not found. Install with 'brew install entr'.); exit 1; }
+	@$(call log,👀 Watching source directories for changes...)
+	@find $(SWIFT_DIR) $(WEB_DIR) -type f | entr -d sh -c '\
+		$(call log,👀 Change detected. Building...); \
+		if make build install-web; then \
+			$(call log,✅ Build passed. Restarting app...); \
+			say "Build passed"; \
+			make restart; \
+		else \
+			$(call log,❌ Build failed. App not restarted.); \
+			say "Build failed"; \
+		fi'
 
 # ===============================================================
 # INTERNAL TARGETS
@@ -111,7 +131,7 @@ watch:
 
 # Build app and mark as built
 $(STAMP_BUILD): $(EXECUTABLE) copy-info-plist
-	@echo "✅ Build successful."
+	@$(call log,✅ Build successful.)
 	@touch $@
 
 # Copy only Info.plist into the app bundle
@@ -121,32 +141,32 @@ copy-info-plist: $(INFO_PLIST)
 
 # Sync web files to the user's home directory
 $(WEB_INSTALLED): $(WEB_FILES)
-	@echo "🔁 Syncing web files to $(USER_WEB_DIR)..."
+	@$(call log,🔁 Syncing web files to $(USER_WEB_DIR)...)
 	@mkdir -p "$(USER_WEB_DIR)"
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/"
 	@touch $@
 
 # Compile Swift sources into app bundle
 $(EXECUTABLE): $(SWIFT_SOURCES)
-	@echo "🔧 Compiling Swift sources..."
+	@$(call log,🔧 Compiling Swift sources...)
 	@mkdir -p $(MACOS_DIR)
 	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $^ && \
-	  echo "✅ Compilation succeeded." || { echo "❌ Compilation failed. Build aborted."; exit 1; }
+		$(call log,✅ Compilation succeeded.) || { $(call log,❌ Compilation failed. Build aborted.); exit 1; }
 
 # Start the .app bundle (GUI mode)
 launch-app:
-	@echo "▶️ Launching $(APP_NAME).app..."
-	@open $(APP_BUNDLE)
-	@$(MAKE) status
+	@$(call log,▶️ Launching $(APP_NAME).app...)
+	@open --background $(APP_BUNDLE)
+	$(MAKE) status
 
 # Stream OuterSpace log live
 log-stream:
-	@echo "📜 Streaming $(APP_NAME) logs..."
+	@$(call log,📜 Streaming $(APP_NAME) logs...)
 	@log stream --predicate 'subsystem == "$(APP_NAME)"' --info --style compact
 
 # Last hour log
 log-last-hour:
-	@echo "📜 Showing last hour of $(APP_NAME) logs..."
+	@$(call log,📜 Showing last hour of $(APP_NAME) logs...)
 	@log show --predicate 'subsystem == "$(APP_NAME)"' --info --style compact --last 1h
 
 .PHONY: all build install-web start restart run stop status clean release launch-app copy-info-plist log-stream log-last-hour watch
