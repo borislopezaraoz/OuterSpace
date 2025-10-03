@@ -18,6 +18,12 @@ use miller columns for everything:
 
 # TODO
 
+show build timestamp in HUD, debug mode?
+show other metrics? render time?
+
+improve Makefile -> on code change rebuild and deploy and keep retrying
+fast feedback -> always activate after rebuilding
+
 disable MRU, user reorders windows with drag & drop
 or alt-arrows
 drag & drop to move windows around
