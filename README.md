@@ -22,7 +22,9 @@ show build timestamp in HUD, debug mode?
 show other metrics? render time?
 
 improve Makefile -> on code change rebuild and deploy and keep retrying
-fast feedback -> always activate after rebuilding
+fast feedback -> always activate after rebuilding, why not working sometimes?
+feedback -> notifications? sound?
+avoid too many changes -> builds
 
 disable MRU, user reorders windows with drag & drop
 or alt-arrows
