@@ -4,6 +4,7 @@ APP_NAME      = OuterSpace
 # Directories
 CODE_DIR      = Code
 SWIFT_DIR     = $(CODE_DIR)/Swift
+SWIFT_SOURCES := $(shell find $(SWIFT_DIR) -name '*.swift')
 WEB_DIR       = $(CODE_DIR)/Web
 INFO_PLIST    = $(CODE_DIR)/Info.plist
 
@@ -114,10 +115,10 @@ copy-info-plist: $(INFO_PLIST)
 	@mkdir -p $(APP_BUNDLE)/Contents
 	@cp $(INFO_PLIST) $(APP_BUNDLE)/Contents/Info.plist
 
-$(EXECUTABLE):
+$(EXECUTABLE): $(SWIFT_SOURCES)
 	@$(call log,🔧 Swift compilation started...)
 	@mkdir -p $(MACOS_DIR)
-	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $(shell find $(SWIFT_DIR) -name '*.swift') && \
+	@swiftc $(SWIFTFLAGS) -framework Cocoa -framework WebKit -o $@ $(SWIFT_SOURCES) && \
 		$(call log,✅ Swift compilation succeeded) || { $(call log,❌ Swift compilation failed); exit 1; }
 
 launch-app: all
