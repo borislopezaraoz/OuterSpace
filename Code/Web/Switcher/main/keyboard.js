@@ -66,16 +66,15 @@ function renameCursor(tree) {
   // TODO aerospace mode main
   disableKeyboardListeners();
   const element = tree.cursor._element;
+  // TODO ugly
+  tree.cursor._element = null;
   const title = element.querySelector(':scope > .title');
   editElement(title).then((text) => {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
-    if (text === null) return;
-    // TODO all nodes/values? should have key=kind#id ?
-    titleOverrides[tree.cursor.value.key] = text;
-    log(titleOverrides);
-    // TODO ugly
-    tree.cursor._element = null;
+    if (text) {
+      titleOverrides[tree.cursor.value.key] = text;
+    }
     tree.render();
   });
 }
@@ -117,6 +116,7 @@ function editElement(el) {
       let value = e.key === 'Enter' ? input.value : e.key === 'Escape' ? null : undefined;
       if (value === undefined) return;
       e.preventDefault();
+      e.stopPropagation();
       res(value);
     });
   });
