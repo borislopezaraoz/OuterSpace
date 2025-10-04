@@ -41,7 +41,6 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.switcher.start()
         log.info("===== \(OUTERSPACE) is ready!")
-        Self.switcher.activate(start: Utils.timestamp())
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
