@@ -5,8 +5,9 @@ APP_NAME      = OuterSpace
 CODE_DIR      = Code
 SWIFT_DIR     = $(CODE_DIR)/Swift
 SWIFT_SOURCES := $(shell find $(SWIFT_DIR) -name '*.swift')
-WEB_DIR       = $(CODE_DIR)/Web
 INFO_PLIST    = $(CODE_DIR)/Info.plist
+WEB_DIR       = $(CODE_DIR)/Web
+WEB_FILES := $(shell find $(WEB_DIR) -type f)
 
 # Build output
 BUILD_DIR     = build
@@ -110,7 +111,7 @@ watch:
 # INTERNAL TARGETS
 # ===============================================================
 
-$(WEB_INSTALLED):
+$(WEB_INSTALLED): $(WEB_FILES)
 	@$(call log,🔁 Sync web files started...)
 	@mkdir -p "$(USER_WEB_DIR)"
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
