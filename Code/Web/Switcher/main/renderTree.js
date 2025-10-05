@@ -22,16 +22,19 @@ function renderTree(tree, container, nodeRenderer, levelStyles = []) {
   renderSelectedPath(tree.root);
 }
 
-// --- HELPERS ---
+// HELPERS
 
 function _getNodeElement(tree, node, nodeRenderer) {
   const element = node._element || (node._element = _createElement('node', nodeRenderer(node)));
   element.classList.toggle('selected', node.isSelected);
   element.classList.toggle('cursor', tree.isCursor(node));
+
+  // TODO this does not belong here
   element.onmouseenter = () => {
     if (mouseTracker.moved) tree?.setCursor(node);
   };
   element.onclick = () => focusCursor(tree);
+
   return element;
 }
 
