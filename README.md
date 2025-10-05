@@ -18,6 +18,8 @@ use miller columns for everything:
 
 # TODO
 
+make file nuke target
+
 show build timestamp in HUD, debug mode?
 show other metrics? render time?
 
