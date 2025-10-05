@@ -30,6 +30,8 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   show(start);
 }
 
+// TODO instead this should be Node -> Element
+// and include mouse events
 function renderNode(node) {
   if (!node) return renderTitle('<node is null>');
   const value = node.value;

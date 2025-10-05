@@ -66,16 +66,11 @@ function renameCursor(tree) {
   // TODO aerospace mode main
   disableKeyboardListeners();
   const element = tree.cursor._element;
-  // TODO ugly
-  tree.cursor._element = null;
   const title = element.querySelector(':scope > .title');
   editElement(title).then((text) => {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
-    if (text) {
-      titleOverrides[tree.cursor.value.key] = text;
-    }
-    tree.render();
+    if (text) titleOverrides[tree.cursor.value.key] = text;
   });
 }
 
@@ -104,20 +99,33 @@ class MouseTracker {
 const mouseTracker = new MouseTracker();
 
 // EDITING
-// TODO why cmd-c cmd-v cmd-x don't work in the text box?
-// TODO why esc closes HUD? should only exit edit go back to HUD
+// TODO cmd-c cmd-v cmd-x don't work in the text box, webkit issue
 function editElement(el) {
-  el.innerHTML = `<input type="text" class="prompt-input" value="${el.textContent}">`;
-  const input = el.querySelector('input');
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'prompt-input';
+  input.value = el.textContent;
+
+  el.replaceWith(input);
   input.focus();
   input.select();
+
   return new Promise((res) => {
+    const finish = (value) => {
+      if (value !== null) el.textContent = value;
+      input.replaceWith(el);
+      res(value);
+    };
+
     input.addEventListener('keydown', (e) => {
-      let value = e.key === 'Enter' ? input.value : e.key === 'Escape' ? null : undefined;
+      const value = e.key === 'Enter' ? input.value : e.key === 'Escape' ? null : undefined;
       if (value === undefined) return;
       e.preventDefault();
       e.stopPropagation();
-      res(value);
+      finish(value);
     });
+
+    input.addEventListener('blur', () => finish(null), { once: true });
+    document.addEventListener('mousemove', () => finish(null), { once: true });
   });
 }
