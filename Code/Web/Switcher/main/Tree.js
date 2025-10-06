@@ -47,13 +47,14 @@ class Tree {
     if (!this.#cursor && !cursor) {
       this.#cursor = this.#root?.selectedChild;
     } else if (!cursor || cursor === this.#root) {
-      /* no-op */
+      return;
     } else if (!this.#isInTree(cursor)) {
       throw new Error('Cursor must be inside the tree.');
     } else {
       this.#cursor = cursor;
       this.#selectPathToRoot(cursor);
     }
+    // TODO we should not render here?
     this.render();
   }
 
