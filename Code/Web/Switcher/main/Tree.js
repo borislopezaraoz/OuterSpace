@@ -88,9 +88,7 @@ class Tree {
   }
 
   useCursor() {
-    if (!this.#mru) return;
-    this.#cursor.use(this.#mru);
-    log(this.#mru.ranks);
+    if (this.#mru) this.#cursor.use(this.#mru);
     return this.#cursor;
   }
 
