@@ -41,6 +41,12 @@ final class Main: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.switcher.start()
         log.info("===== \(OUTERSPACE) is ready!")
+        // TODO this doesn't work most of the times because swift is faster to send the JSON
+        // the web page is not loaded yet
+        // quick/ugly fix -> small delay here
+        // nice fix -> detect when web page is ready
+        // https://chatgpt.com/share/68e37205-795c-8005-afe4-2301b4dad39e
+        Self.switcher.activate(start: Utils.timestamp())
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
