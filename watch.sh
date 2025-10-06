@@ -1,6 +1,8 @@
 #!/bin/bash
 
-find Code | entr -dpc sh -c '
+make log-stream &
+
+find Code | entr -dpcc sh -c '
   afplay /System/Library/Sounds/Funk.aiff
   if make all; then
     afplay /System/Library/Sounds/Glass.aiff
