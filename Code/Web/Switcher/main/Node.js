@@ -72,10 +72,6 @@ class Node {
 
   // Private helpers
 
-  #selectIndex(index) {
-    this.#selected = this.#inBounds(index) ? index : null;
-  }
-
   #moveSelection(step) {
     const n = this.#children.length;
     if (n === 0) return;
@@ -83,7 +79,4 @@ class Node {
     else this.#selected = (this.#selected + step + n) % n;
   }
 
-  #inBounds(index) {
-    return index >= 0 && index < this.#children.length;
-  }
 }
