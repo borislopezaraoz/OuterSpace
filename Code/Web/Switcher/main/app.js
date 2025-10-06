@@ -18,7 +18,7 @@ const mru = MRU();
 function handleMessageWindows({ windows, focusedWindowId, start }) {
   const { root, cursor } = buildRoot(windows, focusedWindowId);
 
-  cursor.use();
+  cursor?.use();
   sortByMRU(root, mru);
 
   const tree = new Tree(root);
