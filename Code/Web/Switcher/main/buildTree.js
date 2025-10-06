@@ -5,7 +5,7 @@
  * @param most recently used algoo impl
  * @returns {Tree} tree with cursor in focused window
  */
-function buildTree(items, focusedWindowID) {
+function buildRoot(items, focusedWindowID) {
   const root = new Node({ kind: 'root' });
   const workspaceMap = new Map();
   let cursor = null;
@@ -25,7 +25,7 @@ function buildTree(items, focusedWindowID) {
     const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
     if (isFocusedWindow) cursor = winNode;
   }
-  return new Tree(root, cursor);
+  return { root, cursor };
 }
 
 // HELPERS

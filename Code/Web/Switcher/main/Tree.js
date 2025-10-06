@@ -23,16 +23,6 @@ class Tree {
 
   setMRU(mru) {
     this.#mru = mru;
-    this.useCursor();
-    this.#sortByMRU(this.#root);
-  }
-
-  // sort children recursively
-  // TODO optimization: sort only visible? when rendering?
-  #sortByMRU(node) {
-    if (!node?.children?.length) return;
-    node.children.sort((a, b) => this.#mru.comparator(a.value.key, b.value.key));
-    node.children.forEach((child) => this.#sortByMRU(child));
   }
 
   // Sets a renderer callback that will be called on every render.

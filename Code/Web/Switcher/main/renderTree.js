@@ -39,6 +39,7 @@ function _getNodeElement(tree, node, nodeRenderer) {
 }
 
 function createLevel(depth, levelStyles) {
+  // TODO cache levels? if we move windows we need to 
   const level = _createElement('level');
   if (levelStyles && levelStyles[depth]) Object.assign(level.style, levelStyles[depth]);
   return level;

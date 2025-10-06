@@ -16,7 +16,12 @@ window.receiveMessageFromSwift = (msg) => {
 const mru = MRU();
 
 function handleMessageWindows({ windows, focusedWindowId, start }) {
-  const tree = buildTree(windows, focusedWindowId);
+  const { root, cursor } = buildRoot(windows, focusedWindowId);
+
+  cursor.use();
+  sortByMRU(root, mru);
+
+  const tree = new Tree(root, cursor);
 
   // TODO if MRU is not set -> MRU is disabled only alphabetical
   // TODO if MRU is set -> sort by MRU & alphabetical
@@ -28,6 +33,12 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   mouseTracker.reset();
   enableKeyboardListeners(tree);
   show(start);
+}
+
+function sortByMRU(node, mru) {
+  if (!node?.children?.length) return;
+  node.children.sort((a, b) => mru.comparator(a.value.key, b.value.key));
+  node.children.forEach((child) => sortByMRU(child, mru));
 }
 
 // TODO instead this should be Node -> Element
