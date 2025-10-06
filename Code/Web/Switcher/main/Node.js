@@ -9,8 +9,9 @@ class Node {
   #selected = null;
   #parent = null;
 
-  constructor(value) {
+  constructor(value, parent) {
     this.#value = value;
+    this.#parent = parent;
   }
 
   // Public API
@@ -40,14 +41,7 @@ class Node {
   }
 
   addChild(value) {
-    // TODO flag to disable validations to run faster?
-    if (value && value.constructor === Node) {
-      throw new Error('addChild expects a raw value, not a Node instance.');
-    }
-
-    // TODO parent in constructor?
-    const child = new Node(value);
-    child.#parent = this;
+    const child = new Node(value, this);
     this.#children.push(child);
     return child;
   }
