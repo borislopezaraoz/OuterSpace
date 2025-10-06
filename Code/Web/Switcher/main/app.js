@@ -21,7 +21,8 @@ function handleMessageWindows({ windows, focusedWindowId, start }) {
   cursor.use();
   sortByMRU(root, mru);
 
-  const tree = new Tree(root, cursor);
+  const tree = new Tree(root);
+  tree.setCursor(cursor);
 
   // TODO if MRU is not set -> MRU is disabled only alphabetical
   // TODO if MRU is set -> sort by MRU & alphabetical

@@ -6,9 +6,8 @@ class Tree {
   #renderer;
   #mru;
 
-  constructor(root, cursor) {
+  constructor(root) {
     this.#root = root;
-    this.setCursor(cursor);
   }
 
   // Public API
