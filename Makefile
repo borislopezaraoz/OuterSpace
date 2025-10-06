@@ -80,6 +80,16 @@ clean:
 release: clean
 	$(MAKE) SWIFTFLAGS=-O all
 
+# Logs
+
+log-stream:
+	@$(call log,📜 Streaming $(APP_NAME) logs...)
+	@log stream --predicate 'subsystem == "$(APP_NAME)"' --info --style compact
+
+log-last-hour:
+	@$(call log,📜 Showing last hour of $(APP_NAME) logs...)
+	@log show --predicate 'subsystem == "$(APP_NAME)"' --info --style compact --last 1h
+
 # ===============================================================
 # INTERNAL TARGETS
 # ===============================================================
@@ -110,4 +120,4 @@ launch-app:
 # PHONY
 # ===============================================================
 
-.PHONY: all build install-web start restart stop status clean release watch copy-info-plist launch-app
+.PHONY: all build install-web start restart stop status clean release copy-info-plist launch-app log-stream log-last-hour
