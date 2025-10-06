@@ -39,16 +39,16 @@ class Node {
     return this.parent.selectedChild === this;
   }
 
-  addChild(value, makeSelected = false) {
+  addChild(value) {
     // TODO flag to disable validations to run faster?
     if (value && value.constructor === Node) {
       throw new Error('addChild expects a raw value, not a Node instance.');
     }
+
     // TODO parent in constructor?
     const child = new Node(value);
     child.#parent = this;
     this.#children.push(child);
-    if (makeSelected) this.#selectIndex(this.#children.length - 1);
     return child;
   }
 
