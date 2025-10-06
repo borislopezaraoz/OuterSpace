@@ -16,6 +16,10 @@ function focus(value) {
    send({ action: 'focus', value });
 }
 
+function save(data) {
+   send({ action: 'save', data });
+}
+
 // HELPERS
 
 function send(message) {

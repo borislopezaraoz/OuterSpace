@@ -53,4 +53,13 @@ struct Utils {
         }
     }
 
+    static func save(to url: URL, data: Any) throws {
+        let jsonData = try JSONSerialization.data(withJSONObject: data, options: [.prettyPrinted])
+        guard let jsonString = String(data: jsonData, encoding: .utf8) else {
+            throw NSError(domain: "EncodingError", code: -1)
+        }
+        let jsString = "const data = \(jsonString);\n"
+        try jsString.write(to: url, atomically: true, encoding: .utf8)
+    }
+
 }

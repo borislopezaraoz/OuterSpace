@@ -8,12 +8,14 @@ public class Switcher {
 
     private let webPath: URL
     private let html: URL
+    private let data: URL
 
     private var hud: HUD!
 
     public init(_ webPath: URL) throws {
         self.webPath = webPath
-        self.html = webPath.appendingPathComponent("/\(SWITCHER)/main/app.html")
+        self.html = webPath.appendingPathComponent("\(SWITCHER)/main/app.html")
+        self.data = webPath.appendingPathComponent("\(SWITCHER)/main/data.js")
         try Utils.ensureFileExists(self.html)
     }
 
@@ -54,6 +56,7 @@ public class Switcher {
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
         case "hide": hud.hide()
         case "focus": focus(msg)
+        case "save": save(msg)
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
     }
@@ -78,6 +81,15 @@ public class Switcher {
         case "window": AeroSpace.focusWindow(id)
         case "workspace": AeroSpace.focusWorkspace(id)
         default: break
+        }
+    }
+
+    private func save(_ msg: [String: Any]) {
+        guard let data = msg["data"] as? [String: Any] else { return }
+        do {
+            try Utils.save(to: self.data, data: data)
+        } catch {
+            print("❌ Failed to save data to \(self.data.path): \(error)")
         }
     }
 
