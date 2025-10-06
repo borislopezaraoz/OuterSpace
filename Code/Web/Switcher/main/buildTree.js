@@ -11,19 +11,18 @@ function buildRoot(items, focusedWindowID) {
   let cursor = null;
 
   for (const item of items) {
-    const { workspace: wsID, 'workspace-is-focused': wsFocused, 'window-id': winID } = item;
+    const { workspace: wsID, 'window-id': winID } = item;
 
     // Workspace node
     let wsNode = workspaceMap.get(wsID);
     if (!wsNode) {
-      wsNode = root.addChild(createWorkspace(wsID), wsFocused);
+      wsNode = root.addChild(createWorkspace(wsID));
       workspaceMap.set(wsID, wsNode);
     }
 
     // Window node
-    const isFocusedWindow = String(winID) === focusedWindowID;
-    const winNode = wsNode.addChild(createWindow(item), isFocusedWindow);
-    if (isFocusedWindow) cursor = winNode;
+    const winNode = wsNode.addChild(createWindow(item));
+    if (String(winID) === focusedWindowID) cursor = winNode;
   }
   return { root, cursor };
 }
