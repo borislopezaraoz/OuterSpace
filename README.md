@@ -23,6 +23,10 @@ make file nuke target
 show build timestamp in HUD, debug mode?
 show other metrics? render time?
 
+cmd-comma -> settings tree
+
+swift reloads html when changed no need to restart swift
+
 improve Makefile -> on code change rebuild and deploy and keep retrying
 fast feedback -> always activate after rebuilding, why not working sometimes?
 feedback -> notifications? sound?
