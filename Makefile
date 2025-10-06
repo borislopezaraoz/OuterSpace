@@ -35,19 +35,6 @@ define log
 	printf "[%s] %s\n" "$$(date '+%H:%M:%S.%3N')" "$1"
 endef
 
-# Audible notifications
-define say_success
-	afplay /System/Library/Sounds/Glass.aiff
-endef
-
-define say_fail
-	afplay /System/Library/Sounds/Basso.aiff
-endef
-
-define say_change
-	afplay /System/Library/Sounds/Funk.aiff
-endef
-
 # ===============================================================
 # USER-FACING TARGETS
 # ===============================================================
@@ -93,29 +80,15 @@ clean:
 release: clean
 	$(MAKE) SWIFTFLAGS=-O all
 
-watch:
-	@command -v entr >/dev/null || { $(call log,❌ entr not found. Install with 'brew install entr'.); exit 1; }
-	@$(call log,👀 Watching for Code changes...)
-	@find $(CODE_DIR) -type f | entr -c sh -c '\
-		$(call log,🛑 Change detected); \
-		$(call say_change); \
-		if make all; then \
-			$(MAKE) restart; \
-			$(call say_success); \
-		else \
-			$(call log,❌ Build failed, app not restarted); \
-			$(call say_fail); \
-		fi'
-
 # ===============================================================
 # INTERNAL TARGETS
 # ===============================================================
 
 $(WEB_INSTALLED): $(WEB_FILES)
-	@$(call log,🔁 Sync web files started...)
+	@$(call log,🔁 Install web files started...)
 	@mkdir -p "$(USER_WEB_DIR)"
 	@rsync -a --exclude='.DS_Store' $(WEB_DIR)/ "$(USER_WEB_DIR)/" && \
-		$(call log,✅ Sync web files succeeded) || { $(call log,❌ Sync web files failed); exit 1; }
+		$(call log,✅ Install web files succeeded) || { $(call log,❌ Install web files failed); exit 1; }
 	@touch $@
 
 copy-info-plist: $(INFO_PLIST)
