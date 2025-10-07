@@ -59,6 +59,7 @@ class Node {
   select() {
     const p = this.#parent;
     if (!p) return;
+    // TODO this is inefficient? what if indexOf returns -1?
     p.#selected = p.#children.indexOf(this);
   }
 
