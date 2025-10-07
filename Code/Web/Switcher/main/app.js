@@ -25,7 +25,7 @@ function handleMessageWindows({ windows, focusedWindowId, start, data: payload }
 
   const { root, cursor } = buildRoot(windows, focusedWindowId);
 
-  cursor?.use();
+  cursor?.use(mru);
   sortByMRU(root, mru);
 
   const tree = new Tree(root);
@@ -35,7 +35,7 @@ function handleMessageWindows({ windows, focusedWindowId, start, data: payload }
   // TODO if MRU is set -> sort by MRU & alphabetical
   tree.setMRU(mru);
 
-  const customLevelStyles = [{ width: '30%' }, { width: '70%' }];
+  const customLevelStyles = [{ width: '25%' }, { width: '75%' }];
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();
   mouseTracker.reset();
@@ -59,7 +59,7 @@ function renderNode(node) {
   const title = getTitle(value);
   switch (value.kind) {
     case 'workspace':
-      return renderTitle(`${title} (${node.children.length})`);
+      return renderTitle(title);
 
     case 'window':
       return `
