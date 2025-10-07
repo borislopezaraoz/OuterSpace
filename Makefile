@@ -75,7 +75,7 @@ status:
 clean:
 	@$(call log,🧹 Cleaning build artifacts...)
 	@rm -rf $(BUILD_DIR)
-	@rm -rf $(APP_INSTALL_DIR)
+	# @rm -rf $(APP_INSTALL_DIR)
 
 release: clean
 	$(MAKE) SWIFTFLAGS=-O all
