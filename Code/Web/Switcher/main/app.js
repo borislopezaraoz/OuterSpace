@@ -1,5 +1,5 @@
 // RECEIVE MESSAGES
-window.receiveMessageFromSwift = (msg) => {
+function receiveMessageFromSwift(msg) {
   try {
     switch (msg?.action) {
       case 'windows':
@@ -35,7 +35,7 @@ function handleMessageWindows({ windows, focusedWindowId, start, data: payload }
   // TODO if MRU is set -> sort by MRU & alphabetical
   tree.setMRU(mru);
 
-  const customLevelStyles = [{ width: '20%' }, { width: '80%' }];
+  const customLevelStyles = [{ width: '30%' }, { width: '70%' }];
   tree.setRenderer((t) => renderTree(t, document.getElementById('tree'), renderNode, customLevelStyles));
   tree.render();
   mouseTracker.reset();
