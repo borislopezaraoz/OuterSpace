@@ -60,8 +60,6 @@ function focusCursor(tree) {
   if (value) focus(value);
 }
 
-const titleOverrides = {};
-
 function renameCursor(tree) {
   // TODO aerospace mode main
   disableKeyboardListeners();
@@ -71,8 +69,8 @@ function renameCursor(tree) {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
     if (text) {
-      titleOverrides[tree.cursor.value.key] = text;
-      save({ titleOverrides });
+      data.titleOverrides[tree.cursor.value.key] = text;
+      save();
     }
   });
 }

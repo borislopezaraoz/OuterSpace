@@ -1,3 +1,7 @@
+let data = {
+   titleOverrides: {},
+};
+
 // MESSAGES TO SWIFT
 
 function show(start) {
@@ -16,7 +20,7 @@ function focus(value) {
    send({ action: 'focus', value });
 }
 
-function save(data) {
+function save() {
    send({ action: 'save', data });
 }
 

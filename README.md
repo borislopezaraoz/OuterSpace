@@ -1,3 +1,6 @@
+pgrep -lf "make log-stream"
+pkill -f "make log-stream"
+
 new project using Tree
 my own quicksilver
 browse file system
@@ -19,6 +22,8 @@ use miller columns for everything:
 # TODO
 
 make file nuke target
+
+shortcut to show only windows of the current app (current workspace)
 
 show build timestamp in HUD, debug mode?
 show other metrics? render time?
@@ -177,7 +182,6 @@ make OuterSpace a macos service (?), keep alive, autorestart on crash
   fix: better app icon refresh, aerospace callback
   https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
 
-
 manage apps??? how?
 - meta key
 - app shortcuts that respect workspaces?
@@ -191,17 +195,12 @@ leader key + key -> any number of workspaces
 
 - productionize: install with homebrew
 
-
-
-
 brew uninstall alt-tab
 brew uninstall spaceman
 brew uninstall rectangle
 karabiner-elements?
 
 demo keycastr
-
-
 
 got rid of modules
 only con: deps a bit confusing? pollute global namespace??

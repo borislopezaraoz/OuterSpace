@@ -15,7 +15,14 @@ window.receiveMessageFromSwift = (msg) => {
 
 const mru = MRU();
 
-function handleMessageWindows({ windows, focusedWindowId, start }) {
+function handleMessageWindows({ windows, focusedWindowId, start, data: payload }) {
+  if (payload) {
+    data = payload;
+    log("previous data loaded");
+  } else {
+    log("previous data not found");
+  }
+
   const { root, cursor } = buildRoot(windows, focusedWindowId);
 
   cursor?.use();
@@ -49,20 +56,24 @@ function renderNode(node) {
   const value = node.value;
   if (!value) return renderTitle('<value is null>');
 
+  const title = getTitle(value);
   switch (value.kind) {
     case 'workspace':
-      const title = titleOverrides[value.key] || value.id;
       return renderTitle(`${title} (${node.children.length})`);
 
     case 'window':
       return `
         <img src="../../AppIcons/${encodeURIComponent(value.appName)}.png">
-        ${renderTitle(titleOverrides[value.key] || value.title)}
+        ${renderTitle(title)}
       `;
 
     default:
       return renderTitle(`<wrong kind: ${value.kind}>`);
   }
+}
+
+function getTitle(value) {
+  return data?.titleOverrides?.[value.key] || value.title;
 }
 
 function renderTitle(text) {

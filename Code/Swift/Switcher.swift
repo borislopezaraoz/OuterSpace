@@ -8,15 +8,22 @@ public class Switcher {
 
     private let webPath: URL
     private let html: URL
-    private let data: URL
+    private let dataURL: URL
+    private let data: Any?
 
     private var hud: HUD!
 
     public init(_ webPath: URL) throws {
         self.webPath = webPath
         self.html = webPath.appendingPathComponent("\(SWITCHER)/main/app.html")
-        self.data = webPath.appendingPathComponent("\(SWITCHER)/main/data.js")
         try Utils.ensureFileExists(self.html)
+        self.dataURL = webPath.appendingPathComponent("\(SWITCHER)/data.json")
+        do {
+            self.data = try Utils.loadJSON(from: dataURL)
+        } catch {
+            self.data = nil
+            log.info("no previous data loaded")
+        }
     }
 
     public func start() {
@@ -29,7 +36,8 @@ public class Switcher {
                 "action": { "windows" },
                 "windows": { AeroSpace.listWindows() },
                 "focusedWindowId": { AeroSpace.getFocusedWindowId() },
-                "start": { start }
+                "start": { start },
+                "data": { self.data as Any }
             ])
             printLatency(from: start, "Data fetch")
             await self.hud.sendMessageToJS(msg)
@@ -85,11 +93,12 @@ public class Switcher {
     }
 
     private func save(_ msg: [String: Any]) {
-        guard let data = msg["data"] as? [String: Any] else { return }
+        guard let data = msg["data"] else { return }
         do {
-            try Utils.save(to: self.data, data: data)
+            try Utils.saveJSON(to: self.dataURL, data: data)
+            log.info("Data saved to \(self.dataURL.path)")
         } catch {
-            print("❌ Failed to save data to \(self.data.path): \(error)")
+            log.error("❌ Failed to save data to \(self.dataURL.path): \(error)")
         }
     }
 
