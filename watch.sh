@@ -1,39 +1,51 @@
 #!/bin/bash
 
-logger() {
-    printf "%s %s\n" "$(date '+%H:%M:%S.%3N')" "$1"
-}
-
+# Timestamped logger with emojis
+logger() { printf "%s %s\n" "$(date '+%H:%M:%S.%3N')" "$1"; }
 export -f logger
 
-# Start log stream with formatting
 logger "📜 Streaming OuterSpace logs..."
+
+# Stream logs with formatting in the background
 log stream --predicate 'subsystem == "OuterSpace"' --info --style compact | awk 'NR>2 {
     # extract timestamp
     time = $2
-    # extract level (I/E/D)
+
+    # extract level (I/E/D) and replace with emoji
     match($0, / [IED]  /)
-    level = substr($0, RSTART+1, 1)
+    level = substr($0,RSTART+1,1)
+    if(level=="I"){emoji="ℹ️"}
+    else if(level=="D"){emoji="🐛"}
+    else if(level=="E"){emoji="❌"}
+    else{emoji=level}
+
     # extract [OuterSpace:Category]
     match($0, /\[OuterSpace:[^]]+\]/)
-    tag = substr($0, RSTART, RLENGTH)
+    tag = substr($0,RSTART,RLENGTH)
+
     # extract message
-    msg = substr($0, RSTART + RLENGTH + 1)
+    msg = substr($0,RSTART+RLENGTH+1)
+
     # print formatted line
-    printf "%s %s %s %s\n", time, level, tag, msg
+    printf "%s %s %s %s\n", time, emoji, tag, msg
     fflush()
 }' &
 
-logger "Watching Code changes..."
+logger "👀 Watching Code changes..."
+
+# Cleanly kill background log stream on exit
+trap "kill 0" EXIT
 
 # Watch files and rebuild
 find Code | entr -dpcc bash -c '
-  logger "Change detected"
-  afplay /System/Library/Sounds/Funk.aiff
-  if make all; then
-    make restart
-    afplay /System/Library/Sounds/Glass.aiff
-  else
-    afplay /System/Library/Sounds/Basso.aiff
-  fi
+    logger "🔄 Change detected"
+    afplay /System/Library/Sounds/Funk.aiff
+    if make all; then
+        make restart
+        logger "✅ Build succeeded"
+        afplay /System/Library/Sounds/Glass.aiff
+    else
+        logger "❌ Build failed"
+        afplay /System/Library/Sounds/Basso.aiff
+    fi
 '
