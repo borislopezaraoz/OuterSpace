@@ -32,7 +32,7 @@ IS_RUNNING    = pgrep -x "$(APP_NAME)" >/dev/null
 
 # Timestamped log with milliseconds
 define log
-	printf "[%s] %s\n" "$$(date '+%H:%M:%S.%3N')" "$1"
+	printf "%s %s\n" "$$(date '+%H:%M:%S.%3N')" "$1"
 endef
 
 # ===============================================================
@@ -81,10 +81,6 @@ release: clean
 	$(MAKE) SWIFTFLAGS=-O all
 
 # Logs
-
-log-stream:
-	@$(call log,📜 Streaming $(APP_NAME) logs...)
-	@log stream --predicate 'subsystem == "$(APP_NAME)"' --info --style compact
 
 log-last-hour:
 	@$(call log,📜 Showing last hour of $(APP_NAME) logs...)
