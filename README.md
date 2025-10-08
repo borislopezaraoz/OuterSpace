@@ -21,17 +21,51 @@ use miller columns for everything:
 
 # TODO
 
+exit hook -> save state (title overrides, mru, settings, etc.)
+how to run something always on exit?
 
-whole refactor again
+open first time -> html loaded -> JS activate -> JS list windows
+open again -> activate -> JS activate
+
+
+whole refactor again? or only replace Aerospace.swift?
+generalize running any command from JS
 swift <-> contract API <-> JS
 
 API is a JSON file read by both swift & JS:
 {
-  "listWindows": {
-    kind: "command",
+  listWindows: {
+    kind: command,
     command: "aerospace list-windows ....",
     returns: "JSON"
   },
+  {
+    focusWindow: {
+    args: [
+      { name: "windowId", type: "String", required: true }
+    ]
+    actions: [
+      { kind: "internal", action: "hide" },
+      { kind: "command", command: "aerospace focus window..." }
+    ]
+  }
+  },
+  {
+    "focusWorkspace": {
+      args: [
+        { name: "workspace", type: "String", required: true }
+      ]
+    actions: [
+      { kind: "internal", action: "hide" },
+      { kind: "command", command: "aerospace focus workspace..." }
+    ]
+  }
+  },
+
+load state -> JSON
+save state
+
+// internal do we need to declare these?
   "hide": {
     kind: "native"
   }
@@ -49,7 +83,7 @@ save/load is done but not very pretty
 improve design / generalize saving/loading state
 include save/load MRU and other things?
 
-use more MRU patterns: function instead of class
+use this pattern more: function instead of class (like MRU)
 
 when to save:
 - on load save input from aerospace
