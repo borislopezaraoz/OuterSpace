@@ -65,6 +65,7 @@ public class Switcher {
         case "hide": hud.hide()
         case "focus": focus(msg)
         case "save": save(msg)
+        case "ready": activate(start: 0) // TODO measure time to start correctly
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
     }

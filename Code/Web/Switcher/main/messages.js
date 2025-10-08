@@ -4,6 +4,10 @@ let data = {
 
 // MESSAGES TO SWIFT
 
+function ready() {
+   send({ action: 'ready' });
+}
+
 function show(start) {
    send({ action: 'show', start });
 }

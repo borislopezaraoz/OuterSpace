@@ -1,3 +1,5 @@
+window.addEventListener('load', () => ready() );
+
 // RECEIVE MESSAGES
 function receiveMessageFromSwift(msg) {
   try {
