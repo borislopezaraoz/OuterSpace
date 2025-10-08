@@ -43,6 +43,10 @@ JS just sends messages
 Swift validates and executes
 data driven -> less code
 
+
+if returns=JSON -> convert and return
+if no returns -> don't wait???
+
 {
   listWindows: {
     kind: command,
