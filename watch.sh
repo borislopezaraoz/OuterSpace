@@ -7,7 +7,7 @@ export -f logger
 logger "📜 Streaming OuterSpace logs..."
 
 # Stream logs with formatting in the background
-log stream --predicate 'subsystem == "OuterSpace"' --info --style compact | awk 'NR>2 {
+log stream --predicate 'subsystem == "OuterSpace"' --debug --style compact | awk 'NR>2 {
     # extract timestamp
     time = $2
 
@@ -15,7 +15,7 @@ log stream --predicate 'subsystem == "OuterSpace"' --info --style compact | awk 
     match($0, / [IED]  /)
     level = substr($0,RSTART+1,1)
     if(level=="I"){emoji="ℹ️"}
-    else if(level=="D"){emoji="🐛"}
+    else if(level=="2"){emoji="🐛"}
     else if(level=="E"){emoji="❌"}
     else{emoji=level}
 
