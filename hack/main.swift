@@ -5,7 +5,7 @@ struct Main {
     static func main() async {
         let runner = CommandRunner()
 
-        let input: [String: CommandValue] = [
+        let input: [String: ValueOrCommand] = [
             "foo": "this is a plain value",
             "bar": .command("echo Hello"),
             "date": .command("date +%Y-%m-%d"),

@@ -1,38 +1,32 @@
 import Foundation
 
 // ---------------------------
-// CommandValue
+// ValueOrCommand
 // ---------------------------
-public enum CommandValue {
-    case value(Any)       // Can store String, Int, Bool, etc.
+public enum ValueOrCommand {
+    case value(Any)
     case command(String)
 }
 
-extension CommandValue: ExpressibleByStringLiteral {
-    public init(stringLiteral value: StringLiteralType) {
-        self = .value(value)
-    }
+extension ValueOrCommand: ExpressibleByStringLiteral {
+    public init(stringLiteral value: StringLiteralType) { self = .value(value) }
 }
-
-extension CommandValue: ExpressibleByIntegerLiteral {
-    public init(integerLiteral value: Int) {
-        self = .value(value)
-    }
+extension ValueOrCommand: ExpressibleByIntegerLiteral {
+    public init(integerLiteral value: Int) { self = .value(value) }
 }
-
-extension CommandValue: ExpressibleByBooleanLiteral {
-    public init(booleanLiteral value: Bool) {
-        self = .value(value)
-    }
+extension ValueOrCommand: ExpressibleByBooleanLiteral {
+    public init(booleanLiteral value: Bool) { self = .value(value) }
 }
 
 // ---------------------------
 // CommandRunner
 // ---------------------------
-public class CommandRunner {
+public final class CommandRunner {
+    private let pool = ProcessPool(size: 4)
+
     public init() {}
 
-    public func run(_ input: [String: CommandValue]) async -> [String: Any] {
+    public func run(_ input: [String: ValueOrCommand]) async -> [String: Any] {
         var results: [String: Any] = [:]
 
         await withTaskGroup(of: (String, Any?).self) { group in
@@ -42,25 +36,60 @@ public class CommandRunner {
                     results[key] = val
                 case .command(let cmd):
                     group.addTask {
-                        let output = CommandRunner.runCommand(cmd)
+                        let output = await self.pool.runCommand(cmd)
                         return (key, output)
                     }
                 }
             }
-
-            for await (key, output) in group {
-                results[key] = output
-            }
+            for await (key, output) in group { results[key] = output }
         }
-
         return results
     }
+}
 
-    private static func runCommand(_ command: String) -> String? {
+// ---------------------------
+// ProcessPool
+// ---------------------------
+private actor ProcessPool {
+    private let size: Int
+    private var ready: [PreSpawnedProcess] = []
+
+    init(size: Int) {
+        self.size = size
+        Task { await fillPool() }
+    }
+
+    func runCommand(_ cmd: String) async -> String? {
+        let process = await acquire()
+        let result = process.run(cmd)
+        await replace(process)
+        return result
+    }
+
+    // Get a process, waiting if none is ready
+    private func acquire() async -> PreSpawnedProcess {
+        while ready.isEmpty { try? await Task.sleep(nanoseconds: 10_000_000) }
+        return ready.removeFirst()
+    }
+
+    private func replace(_ old: PreSpawnedProcess) async {
+        let new = PreSpawnedProcess()
+        ready.append(new)
+    }
+
+    private func fillPool() async {
+        ready = (0..<size).map { _ in PreSpawnedProcess() }
+    }
+}
+
+// ---------------------------
+// PreSpawnedProcess
+// ---------------------------
+private struct PreSpawnedProcess {
+    func run(_ command: String) -> String? {
         let process = Process()
         let outputPipe = Pipe()
         let errorPipe = Pipe()
-
         process.executableURL = URL(fileURLWithPath: "/bin/bash")
         process.arguments = ["-c", command]
         process.standardOutput = outputPipe
@@ -69,20 +98,24 @@ public class CommandRunner {
         do {
             try process.run()
             process.waitUntilExit()
-
-            let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-            let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
-
-            let output = String(data: outputData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            let error = String(data: errorData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-
-            if process.terminationStatus != 0 || !error.isEmpty {
-                return nil
-            }
-
-            return output
+            return processResult(process, out: outputPipe, err: errorPipe)
         } catch {
             return nil
         }
+    }
+
+    private func processResult(_ process: Process, out: Pipe, err: Pipe) -> String? {
+        let output = out.read()
+        let error = err.read()
+        guard process.terminationStatus == 0, error.isEmpty else { return nil }
+        return output
+    }
+}
+
+private extension Pipe {
+    func read() -> String {
+        let data = fileHandleForReading.readDataToEndOfFile()
+        return String(data: data, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
 }
