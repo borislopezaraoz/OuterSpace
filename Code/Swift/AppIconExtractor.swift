@@ -29,6 +29,7 @@ public struct AppIconExtractor {
     public static func scheduleExtraction(appListProvider: @escaping () -> [[String: Any]],
                                           to outputDir: URL,
                                           interval: TimeInterval = 1.0) {
+        // TODO extract a generic scheduler
         scheduledTimer?.cancel()
 
         let timer = DispatchSource.makeTimerSource(queue: extractionQueue)
