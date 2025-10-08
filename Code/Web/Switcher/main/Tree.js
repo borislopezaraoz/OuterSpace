@@ -43,7 +43,6 @@ class Tree {
       this.#cursor = cursor;
       this.#selectPathToRoot(cursor);
     }
-    // TODO we should not render here?
     this.render();
   }
 
@@ -58,12 +57,16 @@ class Tree {
 
   // Moves the cursor to its parent node.
   parent() {
-    this.setCursor(this.#cursor?.parent);
+    const parent = this.#cursor?.parent;
+    if (parent === this.#root) hide();
+    else this.setCursor(parent);
   }
 
   // Moves the cursor into its selected child (or first child if none selected).
   into() {
-    this.setCursor(this.#cursor?.selectedChild);
+    const child = this.#cursor?.selectedChild;
+    if (!child) focusCursor(this);
+    else this.setCursor(child);
   }
 
   // Moves the cursor to the next sibling of its parent.
