@@ -40,13 +40,13 @@ how to save?
 how to restore?
 - automatically or user action? "do you want to restore status from <date>" show preview
 - move windows to their workspaces according to JSON file
-- some window ids may not exist anymore -> ignore
+- some window ids may not exist anymore -> delete and save again
 
 organize JS better again
 globalState.js ?
 it should be more clear what are independent "functions container modules"
 and what are interdependent modules and how they are connected
-somwhow...?
+HOW?
 
 use arrows: <- exit -> focus window
 
