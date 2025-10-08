@@ -1,7 +1,7 @@
 // KEY BINDINGS
 const keyBindings = expandToMap([
   // Global
-  [['Escape', 'h', 'KeyH', 'Slash', '/'], () => hide()],
+  [['Escape', 'Slash', '/'], () => hide()],
   // Navigation (require tree)
   [['ArrowUp', 'i', 'KeyI'], (tree) => tree?.previous()],
   [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
@@ -47,6 +47,7 @@ function keyUpHandler(tree) {
   return (e) => {
     if (e.key === 'Alt') {
       e.preventDefault();
+      e.stopPropagation();
       focusCursor(tree);
     }
   };
