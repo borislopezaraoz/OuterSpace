@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Clear screen + scrollback
+printf "\033c"
+
 # Timestamped logger with emojis
 logger() { printf "%s %s\n" "$(date '+%H:%M:%S.%3N')" "$1"; }
 export -f logger
