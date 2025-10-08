@@ -21,8 +21,14 @@ use miller columns for everything:
 
 # TODO
 
-exit hook -> save state (title overrides, mru, settings, etc.)
-how to run something always on exit?
+convention: each page has a state saved and loaded automatically
+ex: Web/Switcher/state.json
+
+exit hook -> save state: title overrides, mru, settings, etc. ex. toggle alt behaviour -> part of state
+also save every 3 seconds (extract generic task scheduler from app icon extractor)
+
+applicationDidFinishLaunching -> switcher.start -> load state -> send to JS
+JS does cleanup: delete window ids that don't exist, etc.
 
 open first time -> html loaded -> JS activate -> JS list windows
 open again -> activate -> JS activate
@@ -32,7 +38,11 @@ whole refactor again? or only replace Aerospace.swift?
 generalize running any command from JS
 swift <-> contract API <-> JS
 
-API is a JSON file read by both swift & JS:
+API is a JSON file read by swift
+JS just sends messages
+Swift validates and executes
+data driven -> less code
+
 {
   listWindows: {
     kind: command,
@@ -61,10 +71,8 @@ API is a JSON file read by both swift & JS:
     ]
   }
   },
-
 load state -> JSON
 save state
-
 // internal do we need to declare these?
   "hide": {
     kind: "native"
@@ -84,18 +92,6 @@ improve design / generalize saving/loading state
 include save/load MRU and other things?
 
 use this pattern more: function instead of class (like MRU)
-
-when to save:
-- on load save input from aerospace
-- on node rename save title overrides
-- on window moved?
-how to save?
-- in the background
-- swift can save list of window to a file on receive from aerospace
-how to restore?
-- automatically or user action? "do you want to restore status from <date>" show preview
-- move windows to their workspaces according to JSON file
-- some window ids may not exist anymore -> delete and save again
 
 organize JS better again
 globalState.js ?
@@ -161,6 +157,8 @@ Use Apple Events / open with a URL
 open "outerspace://activate?mode=special"
 https://chatgpt.com/share/68ddce29-b1b8-8005-ac63-f5db3f75a6e3
 
+another shortcut -> focus level 0 workspaces?
+
 check activity monitor. are we leaving processes open?
 
 persist tree of workspaces and windows (both with custom names) when?
@@ -182,12 +180,6 @@ show how many windows next to workspace name
 bug: when workspace is empty -> shows another workspace focused
 outerspace pull in parallel: workspaces & windows
 
-toggle alt behaviour
-in JS: config map with global config
-from swift send message set config key=value
-ex. set config select on alt release = true|false
-
-another shortcut -> focus level 0 workspaces?
 
 new UI:
 - fix sizes, test long list of windows, scrollbars?
@@ -214,14 +206,9 @@ make OuterSpace a macos service (?), keep alive, autorestart on crash
 
 - bug: cmd-v doesn't work when renaming window
 
-- feature: persist window title overrides & workspaces->windows
-
 manage apps??? how?
 - meta key
 - app shortcuts that respect workspaces?
-
-5 fixed workspaces, good enough?
-leader key + key -> any number of workspaces
 
 - make default browser, copy URL to clipboard and open HUD
 
