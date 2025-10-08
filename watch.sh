@@ -11,26 +11,29 @@ logger "📜 Streaming OuterSpace logs..."
 
 # Stream logs with formatting in the background
 log stream --predicate 'subsystem == "OuterSpace"' --debug --style compact | awk 'NR>2 {
-    # extract timestamp
+    # timestamp
     time = $2
 
-    # extract level (I/E/D) and replace with emoji
+    # log level → emoji
     match($0, / [IED]  /)
     level = substr($0,RSTART+1,1)
-    if(level=="I"){emoji="ℹ️"}
-    else if(level=="2"){emoji="🐛"}
-    else if(level=="E"){emoji="❌"}
-    else{emoji=level}
+    if(level=="I") level="ℹ️"
+    else if(level=="D") level="🐛"
+    else if(level=="E") level="❌"
 
-    # extract [OuterSpace:Category]
+    # extract [OuterSpace:Category] and format
     match($0, /\[OuterSpace:[^]]+\]/)
-    tag = substr($0,RSTART,RLENGTH)
+    category = substr($0, RSTART+1, RLENGTH-2)   # drop brackets
+    sub(/^[^:]+:/, "", category)                  # remove app prefix
+    maxlen = 10
+    if(length(category) > maxlen) category = substr(category,1,maxlen)
+    else category = sprintf("%-*s", maxlen, category)
 
-    # extract message
-    msg = substr($0,RSTART+RLENGTH+1)
+    # extract message starting right after the category
+    msg = substr($0, RSTART + RLENGTH + 1)
 
-    # print formatted line
-    printf "%s %s %s %s\n", time, emoji, tag, msg
+    # print nicely formatted line
+    printf "%s %s %s %s\n", time, level, category, msg
     fflush()
 }' &
 
