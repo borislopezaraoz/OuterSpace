@@ -22,6 +22,27 @@ use miller columns for everything:
 # TODO
 
 
+whole refactor again
+swift <-> contract API <-> JS
+
+API is a JSON file read by both swift & JS:
+{
+  "listWindows": {
+    kind: "command",
+    command: "aerospace list-windows ....",
+    returns: "JSON"
+  },
+  "hide": {
+    kind: "native"
+  }
+  "show": {
+    kind: "native"
+    height: int optional???
+  }
+}
+
+
+
 prioritize backlog according to impact
 
 save/load is done but not very pretty
@@ -47,8 +68,6 @@ globalState.js ?
 it should be more clear what are independent "functions container modules"
 and what are interdependent modules and how they are connected
 HOW?
-
-use arrows: <- exit -> focus window
 
 make file nuke target
 
