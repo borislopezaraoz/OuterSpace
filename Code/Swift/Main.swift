@@ -1,7 +1,7 @@
-import os
+import Foundation
 import Cocoa
 
-public  let OUTERSPACE = "OuterSpace"
+public let OUTERSPACE = "OuterSpace"
 
 private let userHome = FileManager.default.homeDirectoryForCurrentUser
 private let osHome = userHome.appendingPathComponent(OUTERSPACE)
@@ -14,6 +14,7 @@ private let log = PublicLogger(subsystem: OUTERSPACE, category: "Main")
 final class Main: NSObject, NSApplicationDelegate {
 
     private static var switcher: Switcher!
+    private static var isShuttingDown = false
 
     static func main() {
         log.info("===== \(OUTERSPACE) starting...")
@@ -32,6 +33,9 @@ final class Main: NSObject, NSApplicationDelegate {
         AppIconExtractor.startExtraction(
             appListProvider: AeroSpace.listApps, to: iconsPath)
 
+        // register SIGTERM handler
+        signal(SIGTERM, sigtermHandler)
+
         let app = NSApplication.shared
         let delegate = Main()
         app.delegate = delegate
@@ -44,7 +48,7 @@ final class Main: NSObject, NSApplicationDelegate {
         // TODO this doesn't work most of the times because swift is faster to send the JSON
         // the web page is not loaded yet
         // quick/ugly fix -> small delay here
-        // nice fix -> detect when web page is ready
+        // nice fix -> when web page is ready it pulls list of windows
         // https://chatgpt.com/share/68e37205-795c-8005-afe4-2301b4dad39e
         Self.switcher.activate(start: Utils.timestamp())
     }
@@ -55,4 +59,21 @@ final class Main: NSObject, NSApplicationDelegate {
         return true
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        Self.cleanupAndExit()
+    }
+
+    static func cleanupAndExit() {
+        guard !isShuttingDown else { return }
+        isShuttingDown = true
+        log.info("\(OUTERSPACE) exiting...")
+        // TODO switcher needs a public method saveState
+        // switcher?.saveState()
+    }
+}
+
+// --- global C-compatible SIGTERM handler ---
+let sigtermHandler: @convention(c) (Int32) -> Void = { _ in
+    Main.cleanupAndExit()
+    exit(0)
 }
