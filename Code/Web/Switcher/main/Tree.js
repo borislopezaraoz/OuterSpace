@@ -36,7 +36,7 @@ class Tree {
     if (!this.#cursor && !cursor) {
       this.#cursor = this.#root?.selectedChild;
     } else if (!cursor || cursor === this.#root) {
-      return;
+      return false;
     } else if (!this.#isInTree(cursor)) {
       throw new Error('Cursor must be inside the tree.');
     } else {
@@ -44,6 +44,7 @@ class Tree {
       this.#selectPathToRoot(cursor);
     }
     this.render();
+    return true;
   }
 
   isCursor(node) {
@@ -57,26 +58,22 @@ class Tree {
 
   // Moves the cursor to its parent node.
   parent() {
-    const parent = this.#cursor?.parent;
-    if (parent === this.#root) hide();
-    else this.setCursor(parent);
+    return this.setCursor(this.#cursor?.parent);
   }
 
   // Moves the cursor into its selected child (or first child if none selected).
   into() {
-    const child = this.#cursor?.selectedChild;
-    if (!child) focusCursor(this);
-    else this.setCursor(child);
+    return this.setCursor(this.#cursor?.selectedChild);
   }
 
   // Moves the cursor to the next sibling of its parent.
   next() {
-    this.setCursor(this.#cursor?.parent?.next());
+    return this.setCursor(this.#cursor?.parent?.next());
   }
 
   // Moves the cursor to the previous sibling of its parent.
   previous() {
-    this.setCursor(this.#cursor?.parent?.previous());
+    return this.setCursor(this.#cursor?.parent?.previous());
   }
 
   useCursor() {
