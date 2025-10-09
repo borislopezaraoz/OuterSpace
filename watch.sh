@@ -55,7 +55,7 @@ start_log_stream() {
 
 # Watch files and rebuild/restart on changes
 start_file_watcher() {
-    find Code | entr -dpcc bash -c '
+    find Code | entr -dcc bash -c '
         logger "🔄 Change detected"
         afplay /System/Library/Sounds/Funk.aiff
         if make all; then

@@ -35,7 +35,8 @@ because switcher loads the file on start and then sends it to JS
 review and redesign the whole state.json life cycle
 
 convention: each page has a state saved and loaded automatically
-ex: Web/Switcher/state.json
+- Web/Switcher/default.json <- default initial state in repo
+- Web/Switcher/state.json <- current state saved/loaded by the app
 
 exit hook -> save state: title overrides, mru, settings, etc. ex. toggle alt behaviour -> part of state
 also save every 3 seconds (extract generic task scheduler from app icon extractor)
