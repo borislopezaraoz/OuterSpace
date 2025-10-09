@@ -21,6 +21,15 @@ use miller columns for everything:
 
 # TODO
 
+use the new command runner with pool of processes
+combine with Utils.concurrentDict
+
+let x = {
+  foo: "plain value",
+  bar: { lambda calling command runner or anything }
+}
+
+
 bug: rename window -> hide -> show again -> we load the old name
 because switcher loads the file on start and then sends it to JS
 review and redesign the whole state.json life cycle
