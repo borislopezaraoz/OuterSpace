@@ -29,6 +29,15 @@ let x = {
   bar: { lambda calling command runner or anything }
 }
 
+- only send state to JS when opening for the first time (ready)
+  - read state.json if none or error read default.json
+- when activating (not first time) -> don't send any state
+  - JS owns the state after first load
+- create centralized State in JS
+- every time state is updated send from JS to Swift
+- swift Switcher.saveState()
+  - every 3 seconds
+  - on exit (called from main)
 
 bug: rename window -> hide -> show again -> we load the old name
 because switcher loads the file on start and then sends it to JS
