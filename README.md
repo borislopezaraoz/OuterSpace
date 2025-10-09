@@ -39,10 +39,6 @@ let x = {
   - every 3 seconds
   - on exit (called from main)
 
-bug: rename window -> hide -> show again -> we load the old name
-because switcher loads the file on start and then sends it to JS
-review and redesign the whole state.json life cycle
-
 convention: each page has a state saved and loaded automatically
 - Web/Switcher/default.json <- default initial state in repo
 - Web/Switcher/state.json <- current state saved/loaded by the app

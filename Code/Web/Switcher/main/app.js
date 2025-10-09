@@ -17,12 +17,12 @@ function receiveMessageFromSwift(msg) {
 
 const mru = MRU();
 
-function handleMessageWindows({ windows, focusedWindowId, start, data: payload }) {
+function handleMessageWindows({ windows, focusedWindowId, start, state: payload }) {
   if (payload) {
-    data = payload;
-    log("previous data loaded");
+    state = payload;
+    log("previous state loaded");
   } else {
-    log("previous data not found");
+    log("previous state not found");
   }
 
   const { root, cursor } = buildRoot(windows, focusedWindowId);
@@ -75,7 +75,7 @@ function renderNode(node) {
 }
 
 function getTitle(value) {
-  return data?.titleOverrides?.[value.key] || value.title;
+  return state?.titleOverrides?.[value.key] || value.title;
 }
 
 function renderTitle(text) {

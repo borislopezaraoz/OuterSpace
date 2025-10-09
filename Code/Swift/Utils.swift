@@ -1,5 +1,7 @@
 import Foundation
 
+private let log = PublicLogger(subsystem: OUTERSPACE, category: "Utils")
+
 struct Utils {
 
     /// Convert a JSON string to a dictionary
@@ -61,6 +63,20 @@ struct Utils {
     static func loadJSON(from url: URL) throws -> Any {
         let jsonData = try Data(contentsOf: url)
         return try JSONSerialization.jsonObject(with: jsonData)
+    }
+
+    /// Attempts to load JSON from URLs in order, returning the first successful load
+    static func loadJSONWithFallback(_ urls: URL...) -> Any? {
+        for url in urls {
+            if let data = try? loadJSON(from: url) {
+                return data
+            }
+        }
+        return nil
+    }
+
+    static func append(_ base: URL, _ path: String) -> URL {
+        return base.appendingPathComponent(path)
     }
 
 }

@@ -7,8 +7,8 @@ const keyBindings = expandToMap([
   [['ArrowDown', 'k', 'KeyK'], (tree) => tree?.next()],
   [['ArrowLeft', 'j', 'KeyJ'], (tree) => tree?.parent() || hide()],
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into() || focusCursor(tree)],
-  [[' ', 'Enter'], (tree) => focusCursor(tree)],
-  [['n', 'KeyN'], (tree) => renameCursor(tree)],
+  [[' '], (tree) => focusCursor(tree)],
+  [['Enter'], (tree) => renameCursor(tree)],
 ]);
 
 // KEYBOARD LISTENERS
@@ -70,7 +70,7 @@ function renameCursor(tree) {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
     if (text) {
-      data.titleOverrides[tree.cursor.value.key] = text;
+      state.titleOverrides[tree.cursor.value.key] = text;
       save();
     }
   });

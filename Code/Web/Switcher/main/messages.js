@@ -1,4 +1,4 @@
-let data = {
+let state = {
    titleOverrides: {},
 };
 
@@ -25,7 +25,7 @@ function focus(value) {
 }
 
 function save() {
-   send({ action: 'save', data });
+   send({ action: 'save', state });
 }
 
 // HELPERS

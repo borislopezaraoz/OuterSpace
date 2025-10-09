@@ -7,38 +7,39 @@ private let log = PublicLogger(subsystem: OUTERSPACE, category: SWITCHER)
 public class Switcher {
 
     private let webPath: URL
+    private let basePath: URL
     private let html: URL
-    private let dataURL: URL
-    private let data: Any?
-
+    private let state: URL
+    private let defaultState: URL
     private var hud: HUD!
 
     public init(_ webPath: URL) throws {
         self.webPath = webPath
-        self.html = webPath.appendingPathComponent("\(SWITCHER)/main/app.html")
+        self.basePath = Utils.append(webPath, SWITCHER)
+        self.html = Utils.append(basePath, "main/app.html")
+        self.state = Utils.append(basePath, "state.json")
+        self.defaultState = Utils.append(basePath, "defaultState.json")
         try Utils.ensureFileExists(self.html)
-        self.dataURL = webPath.appendingPathComponent("\(SWITCHER)/data.json")
-        do {
-            self.data = try Utils.loadJSON(from: dataURL)
-        } catch {
-            self.data = nil
-            log.info("no previous data loaded")
-        }
     }
 
     public func start() {
         self.hud = HUD(html: html, allowingReadAccessTo: webPath, callback: receiveMessageFromHUD)
     }
 
-    public func activate(start: Int) {
+    public func activate(start: Int, firstActivation: Bool = false) {
         Task {
-            let msg = await Utils.concurrentDict([
+            var msgDict: [String: () -> Any] = [
                 "action": { "windows" },
                 "windows": { AeroSpace.listWindows() },
                 "focusedWindowId": { AeroSpace.getFocusedWindowId() },
-                "start": { start },
-                "data": { self.data as Any }
-            ])
+                "start": { start }
+            ]
+
+            if firstActivation {
+                msgDict["state"] = { Utils.loadJSONWithFallback(self.state, self.defaultState) as Any }
+            }
+
+            let msg = await Utils.concurrentDict(msgDict)
             printLatency(from: start, "Data fetch")
             await self.hud.sendMessageToJS(msg)
         }
@@ -65,7 +66,7 @@ public class Switcher {
         case "hide": hud.hide()
         case "focus": focus(msg)
         case "save": save(msg)
-        case "ready": activate(start: 0) // TODO measure time to start correctly
+        case "ready": activate(start: 0, firstActivation: true) // TODO measure time to start correctly
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
     }
@@ -94,12 +95,12 @@ public class Switcher {
     }
 
     private func save(_ msg: [String: Any]) {
-        guard let data = msg["data"] else { return }
+        guard let data = msg["state"] else { return }
         do {
-            try Utils.saveJSON(to: self.dataURL, data: data)
-            log.info("Data saved to \(self.dataURL.path)")
+            try Utils.saveJSON(to: state, data: data)
+            log.info("State saved to \(state.path)")
         } catch {
-            log.error("❌ Failed to save data to \(self.dataURL.path): \(error)")
+            log.error("❌ Failed to save state to \(state.path): \(error)")
         }
     }
 
