@@ -30,10 +30,8 @@ final class Main: NSObject, NSApplicationDelegate {
             exit(1)
         }
 
-        AppIconExtractor.startExtraction(
-            appListProvider: AeroSpace.listApps, to: iconsPath)
+        AppIconExtractor.startExtraction(appListProvider: AeroSpace.listApps, to: iconsPath)
 
-        // register SIGTERM handler
         signal(SIGTERM, sigtermHandler)
 
         let app = NSApplication.shared
@@ -66,7 +64,7 @@ final class Main: NSObject, NSApplicationDelegate {
     }
 }
 
-// --- global C-compatible SIGTERM handler ---
+// global C-compatible SIGTERM handler
 let sigtermHandler: @convention(c) (Int32) -> Void = { _ in
     Main.cleanupAndExit()
     exit(0)
