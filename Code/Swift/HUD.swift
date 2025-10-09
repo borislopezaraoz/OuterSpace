@@ -24,12 +24,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
         super.init()
         panel.delegate = self
         webView.configuration.userContentController.add(self, name: "sendMessageToSwift")
-
-        // --- Prime HUD to avoid first-call delay ---
-        panel.alphaValue = 0.0
-        show(nil)
-        hide()
-        panel.alphaValue = Self.defaultAlpha
     }
 
     /// Show the HUD panel with optional height adjustment
