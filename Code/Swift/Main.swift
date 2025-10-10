@@ -17,7 +17,7 @@ final class Main: NSObject, NSApplicationDelegate {
     private static var isShuttingDown = false
 
     static func main() {
-        log.info("===== \(OUTERSPACE) starting...")
+        log.info("\(OUTERSPACE) starting...")
 
         do {
             try Utils.ensureFolder(osHome)
@@ -25,7 +25,6 @@ final class Main: NSObject, NSApplicationDelegate {
             try Utils.ensureFolder(iconsPath)
             switcher = try Switcher(webPath)
         } catch {
-            print("\(OUTERSPACE) failed to start: \(error)")
             log.error("\(OUTERSPACE) failed to start: \(error)")
             exit(1)
         }
@@ -42,7 +41,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.switcher.start()
-        log.info("===== \(OUTERSPACE) is ready!")
+        log.info("\(OUTERSPACE) is ready!")
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
