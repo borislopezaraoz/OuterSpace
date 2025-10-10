@@ -7,8 +7,7 @@ public enum AeroSpace {
     public static func listWindows() -> [[String: Any]] {
         let format = "%{workspace}%{app-name}%{window-id}%{window-title}"
         let cmd = "list-windows --monitor focused --json --format \(format)"
-        let windows: [[String: Any]]? = run(cmd).flatMap { try? Utils.parseJSON($0) }
-        return windows ?? []
+        return run(cmd).flatMap { try? Utils.parseJSON($0) } ?? []
     }
 
     public static func getFocusedWindowId() -> String {
@@ -25,8 +24,7 @@ public enum AeroSpace {
 
     public static func listApps() -> [[String: Any]] {
         let cmd = "list-apps --format %{app-name}%{app-bundle-path} --json"
-        let apps: [[String: Any]]? = run(cmd).flatMap { try? Utils.parseJSON($0) }
-        return apps ?? []
+        return run(cmd).flatMap { try? Utils.parseJSON($0) } ?? []
     }
 
     public static func closeWindow(_ windowId: Int) {
