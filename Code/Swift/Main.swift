@@ -58,8 +58,8 @@ final class Main: NSObject, NSApplicationDelegate {
         guard !isShuttingDown else { return }
         isShuttingDown = true
         log.info("\(OUTERSPACE) exiting...")
-        // TODO switcher needs a public method saveState
-        // switcher?.saveState()
+        // TODO schedule save every 5 seconds
+        switcher?.save()
     }
 }
 

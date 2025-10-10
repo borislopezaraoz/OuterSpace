@@ -64,7 +64,7 @@ public class Switcher {
         case "log": log.info("JS: \(msg["text"] as? String ?? "<empty>")")
         case "hide": hud.hide()
         case "focus": focus(msg)
-        case "save": save(msg)
+        case "state": state(msg)
         case "ready": activate(start: 0, firstActivation: true) // TODO measure time to start correctly
         default: log.error("Unknown action: \(msg["action"] as? String ?? "<nil>")")
         }
@@ -93,10 +93,15 @@ public class Switcher {
         }
     }
 
-    private func save(_ msg: [String: Any]) {
-        guard let data = msg["state"] else { return }
+    private func state(_ msg: [String: Any]) {
+        log.info("updating state...")
+        if let s = msg["state"] as? [String: Any] { self.state = s }
+    }
+
+    public func save() {
+        log.info("saving state...")
         do {
-            try saveJSON(data: data, to: statePath)
+            try saveJSON(data: self.state, to: statePath)
             log.info("State saved to \(statePath.path)")
         } catch {
             log.error("❌ Failed to save state to \(statePath.path): \(error)")

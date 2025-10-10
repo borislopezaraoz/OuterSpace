@@ -25,7 +25,7 @@ function focus(value) {
 }
 
 function save() {
-   send({ action: 'save', state });
+   send({ action: 'state', state });
 }
 
 // HELPERS
