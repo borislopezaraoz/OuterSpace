@@ -4,14 +4,39 @@ private let log = PublicLogger(subsystem: OUTERSPACE, category: "Utils")
 
 struct Utils {
 
-    /// Convert a JSON string to a dictionary
-    static func jsonStringToDictionary(_ json: String) -> [String: Any]? {
-        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any]
+    static func append(_ base: URL, _ path: String) -> URL {
+        return base.appendingPathComponent(path)
     }
 
-    /// Convert a JSON string to an array
-    static func jsonStringToArray(_ json: String) -> [[String: Any]]? {
-        (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [[String: Any]]
+    static func parseJSON<T>(_ data: Data) throws -> T {
+        try JSONSerialization.jsonObject(with: data) as! T
+    }
+
+    static func parseJSON<T>(_ string: String) throws -> T {
+        try parseJSON(Data(string.utf8))
+    }
+
+    static func loadJSON<T>(from url: URL) throws -> T {
+        try parseJSON(Data(contentsOf: url))
+    }
+
+    static func saveJSON(data: Any, to url: URL) throws {
+        let jsonData = try JSONSerialization.data(withJSONObject: data, options: [.prettyPrinted])
+        try jsonData.write(to: url, options: .atomic)
+    }
+
+    /// Attempts to load JSON from URLs in order, returning the first successful load
+    static func loadJSONWithFallback<T>(_ urls: URL...) throws -> T {
+        var lastError: Error?
+        for url in urls {
+            do {
+                return try loadJSON(from: url)
+            } catch {
+                lastError = error
+                log.error("Failed to load JSON from \(url): \(error)")
+            }
+        }
+        throw lastError!
     }
 
     /// Ensures a folder exists at the given path, creating it if necessary.
@@ -53,30 +78,6 @@ struct Utils {
             for await (key, value) in group { result[key] = value }
             return result
         }
-    }
-
-    static func saveJSON(to url: URL, data: Any) throws {
-        let jsonData = try JSONSerialization.data(withJSONObject: data, options: [.prettyPrinted])
-        try jsonData.write(to: url, options: .atomic)
-    }
-
-    static func loadJSON(from url: URL) throws -> Any {
-        let jsonData = try Data(contentsOf: url)
-        return try JSONSerialization.jsonObject(with: jsonData)
-    }
-
-    /// Attempts to load JSON from URLs in order, returning the first successful load
-    static func loadJSONWithFallback(_ urls: URL...) -> Any? {
-        for url in urls {
-            if let data = try? loadJSON(from: url) {
-                return data
-            }
-        }
-        return nil
-    }
-
-    static func append(_ base: URL, _ path: String) -> URL {
-        return base.appendingPathComponent(path)
     }
 
 }

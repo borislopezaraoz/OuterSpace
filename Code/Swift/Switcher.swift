@@ -36,8 +36,16 @@ public class Switcher {
                 "start": { start }
             ]
 
+            // TODO move this to init -> fail if no valid initial state
             if firstActivation {
-                msgDict["state"] = { Utils.loadJSONWithFallback(self.state, self.defaultState) as Any }
+                msgDict["state"] = {
+                    do {
+                        return try Utils.loadJSONWithFallback(self.state, self.defaultState)
+                    } catch {
+                        log.error("Failed to load state: \(error)")
+                        return [:]
+                    }
+                }
             }
 
             let msg = await Utils.concurrentDict(msgDict)
@@ -49,12 +57,8 @@ public class Switcher {
     // MARK: - Message Handling
 
     private func sendMessageToHUD(_ rawMsg: String?) {
-        guard let rawMsg else {
-            log.error("No message to send")
-            return
-        }
-        guard let msg = Utils.jsonStringToDictionary(rawMsg) else {
-            log.error("Invalid JSON string: \(rawMsg)")
+        guard let msg: [String: Any] = rawMsg.flatMap({ try? Utils.parseJSON($0) }) else {
+            log.error("Invalid or missing JSON message: \(rawMsg ?? "nil")")
             return
         }
         Task { await self.hud.sendMessageToJS(msg) }
@@ -98,7 +102,7 @@ public class Switcher {
     private func save(_ msg: [String: Any]) {
         guard let data = msg["state"] else { return }
         do {
-            try Utils.saveJSON(to: state, data: data)
+            try Utils.saveJSON(data: data, to: state)
             log.info("State saved to \(state.path)")
         } catch {
             log.error("❌ Failed to save state to \(state.path): \(error)")

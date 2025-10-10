@@ -7,12 +7,12 @@ public enum AeroSpace {
     public static func listWindows() -> [[String: Any]] {
         let format = "%{workspace}%{app-name}%{window-id}%{window-title}"
         let cmd = "list-windows --monitor focused --json --format \(format)"
-        return run(cmd).flatMap(Utils.jsonStringToArray) ?? []
+        let windows: [[String: Any]]? = run(cmd).flatMap { try? Utils.parseJSON($0) }
+        return windows ?? []
     }
 
     public static func getFocusedWindowId() -> String {
-        let cmd = "list-windows --focused --format %{window-id}"
-        return run(cmd) ?? ""
+        return run("list-windows --focused --format %{window-id}") ?? ""
     }
 
     public static func focusWindow(_ windowId: String) {
@@ -25,12 +25,12 @@ public enum AeroSpace {
 
     public static func listApps() -> [[String: Any]] {
         let cmd = "list-apps --format %{app-name}%{app-bundle-path} --json"
-        return run(cmd).flatMap(Utils.jsonStringToArray) ?? []
+        let apps: [[String: Any]]? = run(cmd).flatMap { try? Utils.parseJSON($0) }
+        return apps ?? []
     }
 
     public static func closeWindow(_ windowId: Int) {
-        let cmd = "close --quit-if-last-window --window-id \(windowId)"
-        _ = run(cmd)
+        _ = run("close --quit-if-last-window --window-id \(windowId)")
     }
 
     public static func modeMain() {
