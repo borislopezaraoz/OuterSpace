@@ -6,8 +6,13 @@ func append(_ base: URL, _ path: String) -> URL {
     return base.appendingPathComponent(path)
 }
 
+enum JSONParsingError: Error {
+    case invalidType
+}
+
 func parseJSON<T>(_ data: Data) throws -> T {
-    try JSONSerialization.jsonObject(with: data) as! T
+    try JSONSerialization.jsonObject(with: data) as? T
+        ?? { throw JSONParsingError.invalidType }()
 }
 
 func parseJSON<T>(_ string: String) throws -> T {
