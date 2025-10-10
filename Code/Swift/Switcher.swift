@@ -9,7 +9,7 @@ public class Switcher {
     private let webPath: URL
     private let basePath: URL
     private let html: URL
-    private let state: URL
+    private let statePath: URL
     private let defaultState: URL
     private var hud: HUD!
 
@@ -20,7 +20,7 @@ public class Switcher {
         try ensureFileExists(self.html)
         self.defaultState = append(basePath, "default.json")
         try ensureFileExists(self.defaultState)
-        self.state = append(basePath, "state.json")
+        self.statePath = append(basePath, "state.json")
     }
 
     public func start() {
@@ -40,7 +40,7 @@ public class Switcher {
             if firstActivation {
                 msgDict["state"] = {
                     do {
-                        return try loadJSONWithFallback(self.state, self.defaultState)
+                        return try loadJSONWithFallback(self.statePath, self.defaultState)
                     } catch {
                         log.error("Failed to load state: \(error)")
                         return [:]
@@ -102,10 +102,10 @@ public class Switcher {
     private func save(_ msg: [String: Any]) {
         guard let data = msg["state"] else { return }
         do {
-            try saveJSON(data: data, to: state)
-            log.info("State saved to \(state.path)")
+            try saveJSON(data: data, to: statePath)
+            log.info("State saved to \(statePath.path)")
         } catch {
-            log.error("❌ Failed to save state to \(state.path): \(error)")
+            log.error("❌ Failed to save state to \(statePath.path): \(error)")
         }
     }
 
