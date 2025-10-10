@@ -21,6 +21,12 @@ use miller columns for everything:
 
 # TODO
 
+F -> vimium mode? focus quickly any node
+show yellow letters/numbers
+how to choose: user hints when renaming? uppercase?
+
+show how many windows in a workspace: number, dots, little squares?
+
 use the new command runner with pool of processes
 combine with Utils.concurrentDict
 
@@ -158,10 +164,6 @@ fix logs: strings or objects? list? pretty print anything in swift
 alt J -> focus workspaces level, release alt -> focus
 alt K -> focus windows level, release alt -> focus
 alt L -> Lead key -> pinned mode -> release alt -> nothing
-
-show how many windos in a workspace: number, dots, little squares?
-vimium mode? focus quickly any node
-
 
 keep 10 fixed workspaces: 12345 67890 || qwert yuiop
 rename workspaces and show them like:
