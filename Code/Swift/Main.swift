@@ -20,9 +20,9 @@ final class Main: NSObject, NSApplicationDelegate {
         log.info("\(OUTERSPACE) starting...")
 
         do {
-            try Utils.ensureFolder(osHome)
-            try Utils.ensureFolder(webPath)
-            try Utils.ensureFolder(iconsPath)
+            try ensureFolder(osHome)
+            try ensureFolder(webPath)
+            try ensureFolder(iconsPath)
             switcher = try Switcher(webPath)
         } catch {
             log.error("\(OUTERSPACE) failed to start: \(error)")
@@ -46,7 +46,7 @@ final class Main: NSObject, NSApplicationDelegate {
 
     func applicationShouldHandleReopen(_ sender: NSApplication,
                                        hasVisibleWindows flag: Bool) -> Bool {
-        Self.switcher.activate(start: Utils.timestamp())
+        Self.switcher.activate(start: timestamp())
         return true
     }
 

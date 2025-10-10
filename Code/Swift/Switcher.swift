@@ -15,12 +15,12 @@ public class Switcher {
 
     public init(_ webPath: URL) throws {
         self.webPath = webPath
-        self.basePath = Utils.append(webPath, SWITCHER)
-        self.html = Utils.append(basePath, "main/app.html")
-        try Utils.ensureFileExists(self.html)
-        self.defaultState = Utils.append(basePath, "default.json")
-        try Utils.ensureFileExists(self.defaultState)
-        self.state = Utils.append(basePath, "state.json")
+        self.basePath = append(webPath, SWITCHER)
+        self.html = append(basePath, "main/app.html")
+        try ensureFileExists(self.html)
+        self.defaultState = append(basePath, "default.json")
+        try ensureFileExists(self.defaultState)
+        self.state = append(basePath, "state.json")
     }
 
     public func start() {
@@ -40,7 +40,7 @@ public class Switcher {
             if firstActivation {
                 msgDict["state"] = {
                     do {
-                        return try Utils.loadJSONWithFallback(self.state, self.defaultState)
+                        return try loadJSONWithFallback(self.state, self.defaultState)
                     } catch {
                         log.error("Failed to load state: \(error)")
                         return [:]
@@ -48,7 +48,7 @@ public class Switcher {
                 }
             }
 
-            let msg = await Utils.concurrentDict(msgDict)
+            let msg = await concurrentDict(msgDict)
             printLatency(from: start, "Data fetch")
             await self.hud.sendMessageToJS(msg)
         }
@@ -57,7 +57,7 @@ public class Switcher {
     // MARK: - Message Handling
 
     private func sendMessageToHUD(_ rawMsg: String?) {
-        guard let msg: [String: Any] = rawMsg.flatMap({ try? Utils.parseJSON($0) }) else {
+        guard let msg: [String: Any] = rawMsg.flatMap({ try? parseJSON($0) }) else {
             log.error("Invalid or missing JSON message: \(rawMsg ?? "nil")")
             return
         }
@@ -84,7 +84,7 @@ public class Switcher {
     }
 
     private func printLatency(from start: Int, _ label: String) {
-        let now = Utils.timestamp()
+        let now = timestamp()
         log.info("\(label): \(now - start) ms")
     }
 
@@ -102,7 +102,7 @@ public class Switcher {
     private func save(_ msg: [String: Any]) {
         guard let data = msg["state"] else { return }
         do {
-            try Utils.saveJSON(data: data, to: state)
+            try saveJSON(data: data, to: state)
             log.info("State saved to \(state.path)")
         } catch {
             log.error("❌ Failed to save state to \(state.path): \(error)")
