@@ -17,9 +17,10 @@ public class Switcher {
         self.webPath = webPath
         self.basePath = Utils.append(webPath, SWITCHER)
         self.html = Utils.append(basePath, "main/app.html")
-        self.state = Utils.append(basePath, "state.json")
-        self.defaultState = Utils.append(basePath, "defaultState.json")
         try Utils.ensureFileExists(self.html)
+        self.defaultState = Utils.append(basePath, "default.json")
+        try Utils.ensureFileExists(self.defaultState)
+        self.state = Utils.append(basePath, "state.json")
     }
 
     public func start() {
