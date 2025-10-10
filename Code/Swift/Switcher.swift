@@ -10,7 +10,8 @@ public class Switcher {
     private let basePath: URL
     private let html: URL
     private let statePath: URL
-    private let defaultState: URL
+
+    private var state: [String: Any]
     private var hud: HUD!
 
     public init(_ webPath: URL) throws {
@@ -18,9 +19,14 @@ public class Switcher {
         self.basePath = append(webPath, SWITCHER)
         self.html = append(basePath, "main/app.html")
         try ensureFileExists(self.html)
-        self.defaultState = append(basePath, "default.json")
-        try ensureFileExists(self.defaultState)
         self.statePath = append(basePath, "state.json")
+
+        do {
+            self.state = try loadJSONWithFallback(self.statePath, append(basePath, "default.json"))
+        } catch {
+            log.error("Failed to load state: \(error)")
+            self.state = [:]
+        }
     }
 
     public func start() {
@@ -29,25 +35,13 @@ public class Switcher {
 
     public func activate(start: Int, firstActivation: Bool = false) {
         Task {
-            var msgDict: [String: () -> Any] = [
+            let msgDict: [String: () -> Any] = [
                 "action": { "windows" },
                 "windows": { AeroSpace.listWindows() },
                 "focusedWindowId": { AeroSpace.getFocusedWindowId() },
-                "start": { start }
+                "start": { start },
+                "state": { self.state }
             ]
-
-            // TODO move this to init -> fail if no valid initial state
-            if firstActivation {
-                msgDict["state"] = {
-                    do {
-                        return try loadJSONWithFallback(self.statePath, self.defaultState)
-                    } catch {
-                        log.error("Failed to load state: \(error)")
-                        return [:]
-                    }
-                }
-            }
-
             let msg = await concurrentDict(msgDict)
             printLatency(from: start, "Data fetch")
             await self.hud.sendMessageToJS(msg)
