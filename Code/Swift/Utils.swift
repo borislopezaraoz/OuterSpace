@@ -71,12 +71,12 @@ func timestamp() -> Int {
 
 /// Resolves a dictionary of closures concurrently and returns the result.
 /// Synchronous closures run in parallel on background threads.
-func concurrentDict(_ dictionary: [String: () -> Any]) async -> [String: Any] {
-    await withTaskGroup(of: (String, Any).self) { group in
+func concurrentDict(_ dictionary: [String: () -> Any?]) async -> [String: Any?] {
+    await withTaskGroup(of: (String, Any?).self) { group in
         for (key, closure) in dictionary {
             group.addTask { (key, closure()) }
         }
-        var result = [String: Any]()
+        var result = [String: Any?]()
         for await (key, value) in group { result[key] = value }
         return result
     }

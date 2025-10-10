@@ -35,12 +35,12 @@ public class Switcher {
 
     public func activate(start: Int, firstActivation: Bool = false) {
         Task {
-            let msgDict: [String: () -> Any] = [
+            let msgDict: [String: () -> Any?] = [
                 "action": { "windows" },
                 "windows": { AeroSpace.listWindows() },
                 "focusedWindowId": { AeroSpace.getFocusedWindowId() },
                 "start": { start },
-                "state": { self.state }
+                "state": { firstActivation ? self.state : nil }
             ]
             let msg = await concurrentDict(msgDict)
             printLatency(from: start, "Data fetch")
