@@ -11,8 +11,7 @@ enum JSONParsingError: Error {
 }
 
 func parseJSON<T>(_ data: Data) throws -> T {
-    try JSONSerialization.jsonObject(with: data) as? T
-        ?? { throw JSONParsingError.invalidType }()
+    try JSONSerialization.jsonObject(with: data) as? T ?? { throw JSONParsingError.invalidType }()
 }
 
 func parseJSON<T>(_ string: String) throws -> T {
