@@ -34,7 +34,7 @@ format_logs() {
         match($0, /\[OuterSpace:[^]]+\]/)
         category = substr($0, RSTART+1, RLENGTH-2)
         sub(/^[^:]+:/, "", category)
-        maxlen = 10
+        maxlen = 15
         if(length(category) > maxlen) category = substr(category,1,maxlen)
         else category = sprintf("%-*s", maxlen, category)
 
