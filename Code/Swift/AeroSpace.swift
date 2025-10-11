@@ -11,7 +11,7 @@ public enum AeroSpace {
     }
 
     public static func getFocusedWindowId() -> String {
-        return run("list-windows --focused --format %{window-id}") ?? ""
+        run("list-windows --focused --format %{window-id}") ?? ""
     }
 
     public static func focusWindow(_ windowId: String) {
@@ -44,6 +44,6 @@ public enum AeroSpace {
     }
 
     private static func run(_ cmd: String) -> String? {
-        return CommandRunner.run("\(aerospace) \(cmd)")
+        CommandRunner.run("\(aerospace) \(cmd)")
     }
 }
