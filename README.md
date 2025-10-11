@@ -35,14 +35,9 @@ let x = {
   bar: { lambda calling command runner or anything }
 }
 
-- only send state to JS when opening for the first time (ready)
-  - read state.json if none or error read default.json
-- when activating (not first time) -> don't send any state
-  - JS owns the state after first load
-- create centralized State in JS
-- every time state is updated send from JS to Swift
+- create centralized State in JS: including overriden titles, MRU, etc.
 - swift Switcher.saveState()
-  - every 3 seconds
+  - every 3 seconds from JS -> save state
   - on exit (called from main)
 
 convention: each page has a state saved and loaded automatically
