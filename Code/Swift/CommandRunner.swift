@@ -17,24 +17,16 @@ public struct CommandRunner {
             let error = readAndTrim(errorPipe)
 
             if process.terminationStatus != 0 || !error.isEmpty {
-                log.error("""
-                CommandRunner Error
-                  Command : \(command)
-                  Stderr  : \(error.isEmpty ? "<none>" : error)
-                  ExitCode: \(process.terminationStatus)
-
-                """)
+                log.error("Command : \(command)")
+                log.error("Stderr  : \(error)")
+                log.error("ExitCode: \(process.terminationStatus)")
                 return nil
             }
 
             return output
         } catch {
-            log.error("""
-            CommandRunner Exception
-              Command : \(command)
-              Error   : \(error.localizedDescription)
-
-            """)
+            log.error("Command : \(command)")
+            log.error("Error  : \(error.localizedDescription)")
             return nil
         }
     }
