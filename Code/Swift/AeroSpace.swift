@@ -5,8 +5,10 @@ public enum AeroSpace {
     private static let aerospace = "/opt/homebrew/bin/aerospace"
 
     public static func listWindows() -> [[String: Any]] {
-        let format = "%{workspace}%{app-name}%{window-id}%{window-title}"
-        let cmd = "list-windows --monitor focused --json --format \(format)"
+        let cmd = """
+            list-windows --monitor focused --json \
+            --format %{workspace}%{app-name}%{window-id}%{window-title}
+            """
         return run(cmd).flatMap { try? parseJSON($0) } ?? []
     }
 
