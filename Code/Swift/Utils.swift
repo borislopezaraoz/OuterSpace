@@ -30,14 +30,17 @@ func saveJSON(data: Any, to url: URL) throws {
 /// Attempts to load JSON from URLs in order, returning the first successful load
 func loadJSONWithFallback<T>(_ urls: URL...) throws -> T {
     var lastError: Error?
+    var lastErrorMessage: String?
     for url in urls {
         do {
             return try loadJSON(from: url)
         } catch {
+            log.warn("Failed to load JSON from \(url)")
             lastError = error
-            log.error("Failed to load JSON from \(url): \(error)")
+            lastErrorMessage = "Failed to load JSON from \(url): \(error)"
         }
     }
+    log.error(lastErrorMessage!)
     throw lastError!
 }
 
