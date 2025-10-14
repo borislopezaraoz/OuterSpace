@@ -20,12 +20,14 @@ function focus(value) {
    send({ action: 'focus', value });
 }
 
-function save() {
-   const state = {
-      titleOverrides,
-      mru: mru.toJSON(),
-   };
-   send({ action: 'state', state });
+function state() {
+   send({
+      action: 'state',
+      state: {
+         titleOverrides,
+         mru: mru.toJSON(),
+      },
+   });
 }
 
 // HELPERS

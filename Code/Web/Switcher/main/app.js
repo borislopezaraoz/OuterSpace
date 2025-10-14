@@ -1,10 +1,10 @@
 window.addEventListener('load', () => ready() );
 
-setInterval(() => { save() }, 5000);
+setInterval(() => { state() }, 5000);
 
 // GLOBAL STATE
 let titleOverrides = {};
-const mru = MRU();
+let mru = MRU();
 
 // RECEIVE MESSAGES
 function receiveMessageFromSwift(msg) {
@@ -24,7 +24,8 @@ function receiveMessageFromSwift(msg) {
 function handleMessageWindows({ windows, focusedWindowId, start, state }) {
   // TODO delete old windows
   if (state) {
-    titleOverrides = state.titleOverrides ?? {};    
+    titleOverrides = state.titleOverrides ?? {};
+    mru = MRU(state.mru);
   }
 
   const { root, cursor } = buildRoot(windows, focusedWindowId);
