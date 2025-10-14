@@ -1,28 +1,18 @@
 /**
- * Build a Tree: root -> workspaces -> windows
+ * Builds the root of the tree: root -> workspaces -> windows
  * @param {Array} items - list of window objects
  * @param {String|null} focusedWindowID - optional focused window id
- * @param most recently used algoo impl
- * @returns {Tree} tree with cursor in focused window
+ * @returns { root, cursor} root and cursor nodes
  */
 function buildRoot(items, focusedWindowID) {
   const root = new Node({ kind: 'root' });
-  const workspaceMap = new Map();
+  const workspaces = {};
   let cursor = null;
-
   for (const item of items) {
-    const { workspace: wsID, 'window-id': winID } = item;
-
-    // Workspace node
-    let wsNode = workspaceMap.get(wsID);
-    if (!wsNode) {
-      wsNode = root.addChild(createWorkspace(wsID));
-      workspaceMap.set(wsID, wsNode);
-    }
-
-    // Window node
-    const winNode = wsNode.addChild(createWindow(item));
-    if (String(winID) === focusedWindowID) cursor = winNode;
+    const { workspace: wsId, 'window-id': windowId } = item;
+    const workspace = workspaces[wsId] ??= root.addChild(createWorkspace(wsId));
+    const winNode = workspace.addChild(createWindow(item));
+    if (String(windowId) === focusedWindowID) cursor = winNode;
   }
   return { root, cursor };
 }
