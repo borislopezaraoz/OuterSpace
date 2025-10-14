@@ -18,29 +18,23 @@ func parseJSON<T>(_ string: String) throws -> T {
     try parseJSON(Data(string.utf8))
 }
 
-func loadJSON<T>(from url: URL) throws -> T {
-    try parseJSON(Data(contentsOf: url))
-}
-
 func saveJSON(data: Any, to url: URL) throws {
     let jsonData = try JSONSerialization.data(withJSONObject: data, options: [.prettyPrinted])
     try jsonData.write(to: url, options: .atomic)
 }
 
 /// Attempts to load JSON from URLs in order, returning the first successful load
-func loadJSONWithFallback<T>(_ urls: URL...) throws -> T {
+func loadJSON<T>(_ urls: URL...) throws -> T {
     var lastError: Error?
-    var lastErrorMessage: String?
     for url in urls {
         do {
-            return try loadJSON(from: url)
+            let data = try Data(contentsOf: url)
+            return try parseJSON(data)
         } catch {
-            log.warn("Failed to load JSON from \(url)")
+            log.warn("Failed to load JSON from \(url): \(error)")
             lastError = error
-            lastErrorMessage = "Failed to load JSON from \(url): \(error)"
         }
     }
-    log.error(lastErrorMessage!)
     throw lastError!
 }
 

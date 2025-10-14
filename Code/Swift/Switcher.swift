@@ -22,7 +22,7 @@ public class Switcher {
         self.statePath = append(basePath, "state.json")
 
         do {
-            self.state = try loadJSONWithFallback(self.statePath, append(basePath, "default.json"))
+            self.state = try loadJSON(self.statePath, append(basePath, "default.json"))
         } catch {
             log.error("Failed to load state: \(error)")
             self.state = [:]
