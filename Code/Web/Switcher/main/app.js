@@ -21,13 +21,11 @@ function receiveMessageFromSwift(msg) {
 
 function handleMessageWindows({ windows, focusedWindowId, start, state }) {
   if (state) {
-    log("state received")
     // TODO delete old windows
     titleOverrides = state.titleOverrides ?? {};
     // TODO delete old windows
     mru = MRU(state.mru);
-    log("setInterval")
-    setInterval(window.state, 5000);
+    setInterval(saveState, 5000);
   }
 
   const { root, cursor } = buildRoot(windows, focusedWindowId);

@@ -20,7 +20,7 @@ function focus(value) {
    send({ action: 'focus', value });
 }
 
-function state() {
+function saveState() {
    send({
       action: 'state',
       state: {
