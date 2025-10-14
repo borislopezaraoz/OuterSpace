@@ -1,5 +1,9 @@
 window.addEventListener('load', () => ready() );
 
+// GLOBAL STATE
+let titleOverrides = {};
+const mru = MRU();
+
 // RECEIVE MESSAGES
 function receiveMessageFromSwift(msg) {
   try {
@@ -15,14 +19,10 @@ function receiveMessageFromSwift(msg) {
   }
 };
 
-const mru = MRU();
-
-function handleMessageWindows({ windows, focusedWindowId, start, state: payload }) {
-  if (payload) {
-    state = payload;
-    log("previous state loaded");
-  } else {
-    log("previous state not found");
+function handleMessageWindows({ windows, focusedWindowId, start, state }) {
+  // TODO delete old windows
+  if (state) {
+    titleOverrides = state.titleOverrides ?? {};    
   }
 
   const { root, cursor } = buildRoot(windows, focusedWindowId);
@@ -75,7 +75,7 @@ function renderNode(node) {
 }
 
 function getTitle(value) {
-  return state?.titleOverrides?.[value.key] || value.title;
+  return titleOverrides?.[value.key] || value.title;
 }
 
 function renderTitle(text) {
