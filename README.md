@@ -40,8 +40,9 @@ convention: each page has a state saved and loaded automatically
 - Web/Switcher/state.json <- current state saved/loaded by the app
 // TODO merge states?
 
-exit hook -> save state: title overrides, mru, settings, etc. ex. toggle alt behaviour -> part of state
-also save every 3 seconds (extract generic task scheduler from app icon extractor)
+alt-p -> toggle alt behaviour -> part of state
+
+extract generic task scheduler from app icon extractor
 
 whole refactor again? or only replace Aerospace.swift?
 generalize running any command from JS
