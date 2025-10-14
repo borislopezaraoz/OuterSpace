@@ -49,7 +49,6 @@ public class Switcher {
     }
 
     public func save() {
-        // TODO this is called on exit. also call every 5 seconds?
         log.info("saving state...")
         do {
             try saveJSON(data: self.state, to: statePath)
@@ -107,6 +106,7 @@ public class Switcher {
     private func state(_ msg: [String: Any]) {
         log.info("updating state...")
         if let s = msg["state"] as? [String: Any] { self.state = s }
+        save()
     }
 
 }
