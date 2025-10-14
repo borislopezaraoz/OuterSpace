@@ -3,7 +3,7 @@ import Foundation
 private let log = PublicLogger(subsystem: OUTERSPACE, category: "Utils")
 
 func append(_ base: URL, _ path: String) -> URL {
-    return base.appendingPathComponent(path)
+    base.appendingPathComponent(path)
 }
 
 enum JSONParsingError: Error {
@@ -69,7 +69,7 @@ func ensureFileExists(_ url: URL) throws {
 }
 
 func timestamp() -> Int {
-    return Int(Date().timeIntervalSince1970 * 1000)
+    Int(Date().timeIntervalSince1970 * 1000)
 }
 
 /// Resolves a dictionary of closures concurrently and returns the result.

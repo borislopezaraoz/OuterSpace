@@ -135,7 +135,7 @@ public struct AppIconExtractor {
     }
 
     private static func makeIconURL(in dir: String, for appName: String) -> URL {
-        return URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
+        URL(fileURLWithPath: dir).appendingPathComponent("\(appName).png")
     }
 
     private static func fail(_ path: String, _ message: String) {

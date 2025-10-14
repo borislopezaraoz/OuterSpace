@@ -42,7 +42,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     }
 
     public func isVisible() -> Bool {
-        return visible
+        visible
     }
 
     /// Send message to JS
