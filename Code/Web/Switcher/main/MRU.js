@@ -1,15 +1,18 @@
-
-function MRU() {
-
-  const ranks = new Map();
-  let tick = 0;
+function MRU(state = { ranks: {}, tick: 0 }) {
+  // Defensive fallback in case state is invalid or partial
+  const ranks = { ...(state?.ranks ?? {}) };
+  let tick = Number(state?.tick) || 0;
 
   return {
     // Record usage (newest = highest rank)
-    use: key => key && ranks.set(key, tick++),
+    use: key => {
+      if (key) ranks[key] = tick++;
+    },
 
-    // Comparator by MRU (newest first), 0 if undecided
-    comparator: (a, b) => (ranks.get(b) ?? -1) - (ranks.get(a) ?? -1)
+    // Comparator by MRU (newest first)
+    comparator: (a, b) => (ranks[b] ?? -1) - (ranks[a] ?? -1),
+
+    // Serialize to plain object (ready for JSON)
+    toJSON: () => ({ ranks: { ...ranks }, tick }),
   };
-
-};
+}
