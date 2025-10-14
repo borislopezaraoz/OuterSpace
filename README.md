@@ -21,11 +21,25 @@ use miller columns for everything:
 
 # TODO
 
+## UI improvements
+
+shortcut to show only windows of the current app (current workspace)
+
+show build timestamp in HUD, debug mode?
+show other metrics? render time?
+
+alt-p -> toggle alt behaviour -> part of state
+
 F -> vimium mode? focus quickly any node
 show yellow letters/numbers
 how to choose: user hints when renaming? uppercase?
 
 show how many windows in a workspace: number, dots, little squares?
+little app icons!
+
+## Design improvements
+
+extract generic task scheduler from app icon extractor
 
 use the new command runner with pool of processes
 combine with Utils.concurrentDict
@@ -40,9 +54,6 @@ convention: each page has a state saved and loaded automatically
 - Web/Switcher/state.json <- current state saved/loaded by the app
 // TODO merge states?
 
-alt-p -> toggle alt behaviour -> part of state
-
-extract generic task scheduler from app icon extractor
 
 whole refactor again? or only replace Aerospace.swift?
 generalize running any command from JS
@@ -108,11 +119,6 @@ HOW?
 
 Makefile nuke target?
 
-shortcut to show only windows of the current app (current workspace)
-
-show build timestamp in HUD, debug mode?
-show other metrics? render time?
-
 cmd-comma -> settings tree
 
 swift reloads html when changed no need to restart swift
@@ -162,24 +168,16 @@ another shortcut -> focus level 0 workspaces?
 
 check activity monitor. are we leaving processes open?
 
-persist tree of workspaces and windows (both with custom names) when?
-on startup restore, how?
-also save/restore MRU
-
+workspace aware app launchers:
 alt-b -> go to mru browser window in focused workspace (first window? or show HUD with only browser windows)
 if none open new browser window in current workspace
 alt-t -> same for terminal & others...?s
 
-MRU knows too much?
-receive makeKey & fallbackSortKey from app.js
-MRU just returns a compare function -> Tree should do the actual sorting
-
 scroll bars: one or per level?
 
-show how many windows next to workspace name
-
 bug: when workspace is empty -> shows another workspace focused
-outerspace pull in parallel: workspaces & windows
+what to do? not show anything?
+outerspace pull in parallel: workspaces & windows??
 
 
 new UI:
@@ -210,9 +208,7 @@ make OuterSpace a macos service (?), keep alive, autorestart on crash
 manage apps??? how?
 - meta key
 - app shortcuts that respect workspaces?
-
 - make default browser, copy URL to clipboard and open HUD
-
 - productionize: install with homebrew
 
 brew uninstall alt-tab
