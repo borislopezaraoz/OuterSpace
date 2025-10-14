@@ -65,7 +65,6 @@ const rowHTML = (win, selected) => {
 const icon = (name) => `<img src="../AppIcons/${encodeURIComponent(name)}.png" class="app-icon">`;
 
 // KEYBOARD
-// TODO fix repetition
 const keyBindings = {
   KeyJ: () => move(1),
   KeyK: () => move(-1),
