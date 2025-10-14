@@ -25,7 +25,7 @@ function saveState() {
       action: 'state',
       state: {
          titleOverrides,
-         mru: mru.toJSON(),
+         mru: mru.toObject(),
       },
    });
 }
