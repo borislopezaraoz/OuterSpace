@@ -1,7 +1,3 @@
-let state = {
-   titleOverrides: {},
-};
-
 // MESSAGES TO SWIFT
 
 function ready() {
@@ -25,6 +21,9 @@ function focus(value) {
 }
 
 function save() {
+   const state = {
+      titleOverrides
+   };
    send({ action: 'state', state });
 }
 

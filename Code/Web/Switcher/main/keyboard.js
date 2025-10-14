@@ -70,7 +70,7 @@ function renameCursor(tree) {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
     if (text) {
-      state.titleOverrides[tree.cursor.value.key] = text;
+      titleOverrides[tree.cursor.value.key] = text;
       save();
     }
   });
