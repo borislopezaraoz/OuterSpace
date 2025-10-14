@@ -35,24 +35,13 @@ let x = {
   bar: { lambda calling command runner or anything }
 }
 
-- create centralized State in JS: including overriden titles, MRU, etc.
-- swift Switcher.saveState()
-  - every 3 seconds from JS -> save state
-  - on exit (called from main)
-
 convention: each page has a state saved and loaded automatically
 - Web/Switcher/default.json <- default initial state in repo
 - Web/Switcher/state.json <- current state saved/loaded by the app
+// TODO merge states?
 
 exit hook -> save state: title overrides, mru, settings, etc. ex. toggle alt behaviour -> part of state
 also save every 3 seconds (extract generic task scheduler from app icon extractor)
-
-applicationDidFinishLaunching -> switcher.start -> load state -> send to JS
-JS does cleanup: delete window ids that don't exist, etc.
-
-open first time -> html loaded -> JS activate -> JS list windows
-open again -> activate -> JS activate
-
 
 whole refactor again? or only replace Aerospace.swift?
 generalize running any command from JS
@@ -108,13 +97,6 @@ save state
 }
 
 
-
-prioritize backlog according to impact
-
-save/load is done but not very pretty
-improve design / generalize saving/loading state
-include save/load MRU and other things?
-
 use this pattern more: function instead of class (like MRU)
 
 organize JS better again
@@ -123,7 +105,7 @@ it should be more clear what are independent "functions container modules"
 and what are interdependent modules and how they are connected
 HOW?
 
-make file nuke target
+Makefile nuke target?
 
 shortcut to show only windows of the current app (current workspace)
 
@@ -133,8 +115,6 @@ show other metrics? render time?
 cmd-comma -> settings tree
 
 swift reloads html when changed no need to restart swift
-
-fast feedback -> always activate after rebuilding, why not working sometimes?
 
 disable MRU, user reorders windows with drag & drop
 or alt-arrows
