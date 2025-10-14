@@ -69,10 +69,8 @@ function renameCursor(tree) {
   editElement(title).then((text) => {
     // TODO aerospace mode OuterSpace
     enableKeyboardListeners(tree);
-    if (text) {
-      titleOverrides[tree.cursor.value.key] = text;
-      save();
-    }
+    // TODO save only if text changed?
+    if (text) titleOverrides[tree.cursor.value.key] = text;
   });
 }
 

@@ -1,5 +1,7 @@
 window.addEventListener('load', () => ready() );
 
+setInterval(() => { save() }, 5000);
+
 // GLOBAL STATE
 let titleOverrides = {};
 const mru = MRU();
