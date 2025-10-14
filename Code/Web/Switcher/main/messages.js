@@ -22,7 +22,8 @@ function focus(value) {
 
 function save() {
    const state = {
-      titleOverrides
+      titleOverrides,
+      mru: mru.toJSON(),
    };
    send({ action: 'state', state });
 }
