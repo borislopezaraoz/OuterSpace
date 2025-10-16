@@ -9,23 +9,23 @@
   --tree-font-family: "Share Tech Mono", monospace;
 
   /* Font & spacing */
-  --tree-font-size: 3vh;
-  --tree-gap: 1vh;
+  --tree-font-size: clamp(20px, 3vh, 40px);
+  --tree-gap: clamp(5px, 1vh, 10px);
 
   /* Node dimensions */
-  --tree-node-min-height: 8vh;
-  --tree-node-padding-vertical: 1vh;
-  --tree-node-padding-horizontal: 1.5vh;
-  --tree-node-border-thickness: 0.1vh;
+  --tree-node-min-height: clamp(64px, 8vh, 80px);
+  --tree-node-padding-vertical: clamp(8px, 1vh, 12px);
+  --tree-node-padding-horizontal: clamp(8px, 1vh, 12px);
+  --tree-node-border-thickness: clamp(1px, 0.1vh, 2px);
 
   /* Level border */
-  --tree-level-border-thickness: 0.3vh;
+  --tree-level-border-thickness: clamp(2px, 0.3vh, 4px);
 
   /* Icon size */
-  --tree-icon-size: 4.5vh;
+  --tree-icon-size: clamp(32px, 4.5vh, 48px);
 
   /* Tree padding */
-  --tree-padding: 2vh;
+  --tree-padding: clamp(8px, 2vh, 24px);
 }
 
 body {

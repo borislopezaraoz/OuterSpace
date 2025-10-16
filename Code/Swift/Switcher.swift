@@ -81,7 +81,8 @@ public class Switcher {
     }
 
     private func show(_ msg: [String: Any]) {
-        hud.show(msg["height"] as? Int)
+        log.info("msg = \(msg)")
+        hud.show(msg["height"] as? CGFloat)
         if let start = msg["start"] as? Int {
             printLatency(from: start, "HUD display")
         }

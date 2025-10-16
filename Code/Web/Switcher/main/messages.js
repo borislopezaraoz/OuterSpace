@@ -5,7 +5,7 @@ function ready() {
 }
 
 function show(start) {
-   send({ action: 'show', start });
+   send({ action: 'show', start, height: getContentHeight() });
 }
 
 function log(value) {
@@ -57,3 +57,9 @@ function toLogString(value) {
       return String(value);
    }
 }
+
+function getContentHeight() {
+  const element = document.getElementById("tree");
+  const paddingBottom = parseFloat(getComputedStyle(element).paddingBottom);
+  return element.offsetTop + element.scrollHeight + paddingBottom;
+};
