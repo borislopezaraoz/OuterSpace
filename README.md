@@ -30,7 +30,7 @@ can we build apps declaratively on top of this framework?
 
 ## UI improvements
 
-shortcut to show only windows of the current app (current workspace)
+alt-l -> show only windows of the current app?
 
 show build timestamp in HUD, debug mode?
 show other metrics? render time?
@@ -123,6 +123,7 @@ globalState.js ?
 it should be more clear what are independent "functions container modules"
 and what are interdependent modules and how they are connected
 HOW?
+only app.js has global vars, all other files only declare functions
 
 Makefile nuke target?
 
