@@ -21,6 +21,13 @@ use miller columns for everything:
 
 # TODO
 
+swift <-> unix socket <-> python web server <-> web sockets <-> web app
+swift only cares about showing/hiding HUD, size, transparency, etc.
+  also receives event from user: keyboard shortcut -> open OuterSpace.app
+python: web server, runs commands, coordinates swift HUD & webapp
+
+can we build apps declaratively on top of this framework?
+
 ## UI improvements
 
 shortcut to show only windows of the current app (current workspace)
