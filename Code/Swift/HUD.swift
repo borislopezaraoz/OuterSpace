@@ -67,6 +67,8 @@ public class HUD: NSObject, WKScriptMessageHandler {
         var frame = panel.frame
         let topMargin = screen.frame.height - frame.maxY
         let height = min(newHeight, screen.frame.height - 2 * topMargin)
+        log.info("newHeight=\(newHeight)")
+        log.info("height=\(height)")
         frame.origin.y -= height - frame.height // keep top fixed
         frame.size.height = height
         panel.setFrame(frame, display: true, animate: false)
@@ -74,13 +76,11 @@ public class HUD: NSObject, WKScriptMessageHandler {
 
     private static func createPanel() -> NSPanel {
         let screen = NSScreen.main!.frame
-        let ratio: CGFloat = 1.618
-        let size = screen.width / ratio
         let frame = NSRect(
-            x: (screen.width - size) / 2,
-            y: (screen.height - (size / ratio)) / 2,
-            width: size,
-            height: size / ratio
+            x: screen.width / 4,
+            y: screen.height / 4,
+            width: screen.width / 2,
+            height: screen.height / 2
         )
 
         let panel = KeyPanel(
