@@ -61,6 +61,7 @@ class Node {
     if (!p) return;
     // TODO this is inefficient? what if indexOf returns -1?
     p.#selected = p.#children.indexOf(this);
+    this._element?.scrollIntoView({ block: 'nearest' });
   }
 
   use(mru) {
