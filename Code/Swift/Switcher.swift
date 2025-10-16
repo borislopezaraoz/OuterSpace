@@ -49,10 +49,8 @@ public class Switcher {
     }
 
     public func save() {
-        log.info("saving state...")
         do {
             try saveJSON(data: self.state, to: statePath)
-            log.info("State saved to \(statePath.path)")
         } catch {
             log.error("❌ Failed to save state to \(statePath.path): \(error)")
         }
@@ -104,7 +102,6 @@ public class Switcher {
     }
 
     private func state(_ msg: [String: Any]) {
-        log.info("updating state...")
         if let s = msg["state"] as? [String: Any] { self.state = s }
         save()
     }
