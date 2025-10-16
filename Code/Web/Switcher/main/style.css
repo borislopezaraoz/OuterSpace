@@ -8,24 +8,19 @@
   --tree-cursor-text-color: #000000;
   --tree-font-family: "Share Tech Mono", monospace;
 
-  /* Font & spacing */
-  --tree-font-size: clamp(20px, 3vh, 40px);
-  --tree-gap: clamp(5px, 1vh, 10px);
+  /* Master scale variable — controls all sizes */
+  --scale: clamp(12px, 2vh, 24px);
 
-  /* Node dimensions */
-  --tree-node-min-height: clamp(64px, 8vh, 80px);
-  --tree-node-padding-vertical: clamp(8px, 1vh, 12px);
-  --tree-node-padding-horizontal: clamp(8px, 1vh, 12px);
-  --tree-node-border-thickness: clamp(1px, 0.1vh, 2px);
-
-  /* Level border */
-  --tree-level-border-thickness: clamp(2px, 0.3vh, 4px);
-
-  /* Icon size */
-  --tree-icon-size: clamp(32px, 4.5vh, 48px);
-
-  /* Tree padding */
-  --tree-padding: clamp(8px, 2vh, 24px);
+  /* Derived dimensions */
+  --tree-font-size: calc(var(--scale) * 1.5);
+  --tree-gap: calc(var(--scale) * 0.6);
+  --tree-node-min-height: calc(var(--scale) * 5);
+  --tree-node-padding-vertical: calc(var(--scale) * 0.8);
+  --tree-node-padding-horizontal: calc(var(--scale) * 1.5);
+  --tree-node-border-thickness: calc(var(--scale) * 0.1);
+  --tree-level-border-thickness: calc(var(--scale) * 0.25);
+  --tree-icon-size: calc(var(--scale) * 3.5);
+  --tree-padding: calc(var(--scale) * 1.5);
 }
 
 body {
