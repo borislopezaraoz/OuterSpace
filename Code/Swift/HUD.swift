@@ -67,8 +67,6 @@ public class HUD: NSObject, WKScriptMessageHandler {
         var frame = panel.frame
         let topMargin = screen.frame.height - frame.maxY
         let height = min(newHeight, screen.frame.height - 2 * topMargin)
-        log.info("newHeight=\(newHeight)")
-        log.info("height=\(height)")
         frame.origin.y -= height - frame.height // keep top fixed
         frame.size.height = height
         panel.setFrame(frame, display: true, animate: false)
