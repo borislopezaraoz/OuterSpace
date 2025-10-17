@@ -4,8 +4,8 @@
 
   /* Colors */
   --bg: black;
-  --green: #00BF00;
-  --cursor-color: #00FF00; /* brighter green for cursor */
+  --green: #009900;
+  --cursor-color: #00FF00;
 
   /* Layout + sizing */
   --font-family: "Share Tech Mono", monospace;
@@ -123,9 +123,9 @@ body {
   text-overflow: ellipsis;
 }
 
-.cursor {
+.tree .node.cursor {
   font-weight: bold;
-  color: #FFFFFF !important;
+  background: var(--cursor-color);
 }
 
 .prompt-input {
