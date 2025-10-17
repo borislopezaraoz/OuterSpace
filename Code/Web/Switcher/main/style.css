@@ -124,7 +124,7 @@ body {
 
 .cursor {
   font-weight: bold;
-  color: var(--cursor-color); /* more visible */
+  color: #FFFFFF !important;
 }
 
 .prompt-input {
