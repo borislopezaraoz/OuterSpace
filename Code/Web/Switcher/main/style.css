@@ -5,6 +5,7 @@
   /* Colors */
   --bg: black;
   --green: #00BF00;
+  --cursor-color: #00FF80; /* bright green for cursor */
 
   /* Layout + sizing */
   --font-family: "Share Tech Mono", monospace;
@@ -20,6 +21,13 @@
   --node-border: calc(var(--scale) * 0.1);
   --node-margin: calc(var(--scale) * 0.5);
   --icon-size: calc(var(--scale) * 3);
+
+  /* Rounded corners */
+  --level-radius: calc(var(--scale) * 0.5);
+  --node-radius: calc(var(--scale) * 0.3);
+
+  /* Node underline */
+  --node-underline: calc(var(--scale) * 0.05);
 }
 
 body {
@@ -53,6 +61,7 @@ body {
   flex: 0 0 auto;        /* width controlled by JS in % */
   box-sizing: border-box; /* width includes content + padding + border */
   border: var(--column-border) solid var(--green);
+  border-radius: var(--level-radius);
 
   /* real gap between columns */
   margin-right: var(--column-gap);
@@ -75,21 +84,34 @@ body {
   flex-shrink: 0;
   box-sizing: border-box;
   cursor: pointer;
+  border-radius: var(--node-radius);
+
+  /* underline for each node */
+  border-bottom: var(--node-underline) solid var(--green);
+
+  /* ensure cursor inside node is visible */
+  color: var(--green);
 }
 
-/* Selected node extends visually touching the next column */
 .node.selected {
   background: var(--green);
   color: var(--bg);
 }
 
-/* Selected node extends visually touching the next column */
+/* Selected node touches next column */
 .level:not(:last-child) .node.selected {
   position: relative;
   z-index: 1;
   width: calc(100% + var(--column-gap) + var(--column-border) - var(--node-margin));
   box-sizing: border-box;
-  border-radius: 4px 0 0 4px;
+  border-radius: var(--node-radius) 0 0 var(--node-radius);
+}
+
+/* Make cursor color always visible */
+.node .cursor,
+.node.selected .cursor {
+  color: var(--cursor-color);
+  font-weight: bold;
 }
 
 .node img {
@@ -107,10 +129,6 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.cursor {
-  font-weight: bold;
 }
 
 .prompt-input {
