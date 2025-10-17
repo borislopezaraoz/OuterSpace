@@ -86,9 +86,6 @@ body {
   box-sizing: border-box;
   cursor: pointer;
   border-radius: var(--node-radius);
-
-  /* underline for each node */
-  border-bottom: var(--node-underline) solid var(--green);
 }
 
 /* Selected node */
