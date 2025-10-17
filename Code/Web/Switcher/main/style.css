@@ -1,17 +1,12 @@
 :root {
-  /* 🎚️ Global scaling */
+  /* Global scaling */
   --scale: clamp(12px, 2vh, 24px);
 
-  /* 🎨 Colors */
-  --bg-color: black;
-  --text-color: #00BF00;
-  --border-color: #00BF00;
-  --selected-bg: #00BF00;
-  --selected-text: black;
-  --cursor-bg: #00BF00;
-  --cursor-text: black;
+  /* Colors */
+  --bg: black;
+  --green: #00BF00;
 
-  /* 🧱 Layout + sizing */
+  /* Layout + sizing */
   --font-family: "Share Tech Mono", monospace;
   --font-size: calc(var(--scale) * 1.5);
 
@@ -19,10 +14,9 @@
   --column-border: calc(var(--scale) * 0.3);
   --tree-padding: calc(var(--scale) * 1.5);
 
-  /* 🌿 Node sizing + spacing */
+  /* Node sizing + spacing */
   --node-min-height: calc(var(--scale) * 5);
-  --node-padding-y: calc(var(--scale) * 1);
-  --node-padding-x: calc(var(--scale) * 1.5);
+  --node-padding: calc(var(--scale) * 1);
   --node-border: calc(var(--scale) * 0.1);
   --node-margin: calc(var(--scale) * 0.5);
   --icon-size: calc(var(--scale) * 4);
@@ -30,8 +24,8 @@
 
 body {
   margin: 0;
-  background: var(--bg-color);
-  color: var(--text-color);
+  background: var(--bg);
+  color: var(--green);
   font-family: var(--font-family);
   font-size: var(--font-size);
   overflow: hidden;
@@ -60,15 +54,15 @@ body {
   flex: 0 0 auto;
   min-width: 0;
   box-sizing: border-box;
-  border: var(--column-border) solid var(--border-color);
-  overflow: visible;   /* allow selected node to overflow */
+  border: var(--column-border) solid var(--green);
+  overflow: visible;
 }
 
 .node {
   display: flex;
   align-items: center;
   gap: var(--column-gap);
-  padding: var(--node-padding-y) var(--node-padding-x);
+  padding: var(--node-padding);
   margin: var(--node-margin);
   min-height: var(--node-min-height);
   height: var(--node-min-height);
@@ -86,6 +80,8 @@ body {
   width: calc(100% + var(--column-gap) + var(--column-border) - var(--node-margin));
   box-sizing: border-box;
   border-radius: 4px 0 0 4px;
+  background: var(--green);
+  color: var(--bg);
 }
 
 .node img {
@@ -105,14 +101,9 @@ body {
   text-overflow: ellipsis;
 }
 
-.selected {
-  color: var(--selected-text);
-  background: var(--selected-bg);
-}
-
 .cursor {
-  background: var(--cursor-bg);
-  color: var(--cursor-text);
+  background: var(--green);
+  color: var(--bg);
   font-weight: bold;
 }
 
@@ -121,9 +112,9 @@ body {
   box-sizing: border-box;
   font-family: var(--font-family);
   font-size: var(--font-size);
-  color: var(--text-color);
-  background: var(--bg-color);
-  border: var(--node-border) solid var(--border-color);
-  padding: var(--node-padding-y) var(--node-padding-x);
-  caret-color: var(--text-color);
+  color: var(--green);
+  background: var(--bg);
+  border: var(--node-border) solid var(--green);
+  padding: var(--node-padding);
+  caret-color: var(--green);
 }
