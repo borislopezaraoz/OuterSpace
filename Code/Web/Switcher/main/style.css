@@ -10,16 +10,16 @@
   --font-family: "Share Tech Mono", monospace;
   --font-size: calc(var(--scale) * 1.5);
 
-  --column-gap: calc(var(--scale) * 1);
+  --column-gap: calc(var(--scale) * 0.5);
   --column-border: calc(var(--scale) * 0.3);
-  --tree-padding: calc(var(--scale) * 1.5);
+  --tree-padding: calc(var(--scale) * 1);
 
   /* Node sizing + spacing */
-  --node-min-height: calc(var(--scale) * 5);
-  --node-padding: calc(var(--scale) * 1);
+  --node-min-height: calc(var(--scale) * 4);
+  --node-padding: calc(var(--scale) * 0.5);
   --node-border: calc(var(--scale) * 0.1);
   --node-margin: calc(var(--scale) * 0.5);
-  --icon-size: calc(var(--scale) * 4);
+  --icon-size: calc(var(--scale) * 3);
 }
 
 body {
@@ -39,7 +39,6 @@ body {
   width: 100%;
   height: 100%;
   padding: var(--tree-padding);
-  gap: var(--column-gap);
   box-sizing: border-box;
   flex-direction: row;
   overflow: hidden;
@@ -51,17 +50,22 @@ body {
 .level {
   display: flex;
   flex-direction: column;
-  flex: 0 0 auto;
-  min-width: 0;
-  box-sizing: border-box;
+  flex: 0 0 auto;        /* width controlled by JS in % */
+  box-sizing: border-box; /* width includes content + padding + border */
   border: var(--column-border) solid var(--green);
-  overflow: visible;
+
+  /* real gap between columns */
+  margin-right: var(--column-gap);
+}
+
+.level:last-child {
+  margin-right: 0;        /* no extra space after last column */
 }
 
 .node {
   display: flex;
   align-items: center;
-  gap: var(--column-gap);
+  gap: var(--column-gap);  /* spacing inside node */
   padding: var(--node-padding);
   margin: var(--node-margin);
   min-height: var(--node-min-height);
@@ -73,15 +77,19 @@ body {
   cursor: pointer;
 }
 
-/* Selected node extends visually toward the next column */
+/* Selected node extends visually touching the next column */
+.node.selected {
+  background: var(--green);
+  color: var(--bg);
+}
+
+/* Selected node extends visually touching the next column */
 .level:not(:last-child) .node.selected {
   position: relative;
   z-index: 1;
   width: calc(100% + var(--column-gap) + var(--column-border) - var(--node-margin));
   box-sizing: border-box;
   border-radius: 4px 0 0 4px;
-  background: var(--green);
-  color: var(--bg);
 }
 
 .node img {
@@ -102,8 +110,6 @@ body {
 }
 
 .cursor {
-  background: var(--green);
-  color: var(--bg);
   font-weight: bold;
 }
 
