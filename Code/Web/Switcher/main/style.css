@@ -4,11 +4,11 @@
 
   /* Colors */
   --bg: black;
-  --green: #008F11;
+  --green: #008f11;
   --cursor-color: var(--green);
 
   /* Layout + sizing */
-  --font-family: "Share Tech Mono", monospace;
+  --font-family: 'Share Tech Mono', monospace;
   --font-size: calc(var(--scale) * 1.5);
 
   --column-gap: calc(var(--scale) * 1);
@@ -60,7 +60,7 @@ body {
 .level {
   display: flex;
   flex-direction: column;
-  flex: 0 1 auto;        /* width controlled by JS but can shrink to fit */
+  flex: 0 1 auto; /* width controlled by JS but can shrink to fit */
   min-width: 0;
   box-sizing: border-box; /* width includes content + padding + border */
   border: var(--column-border) solid var(--green);
@@ -71,13 +71,13 @@ body {
 }
 
 .level:last-child {
-  margin-right: 0;        /* no extra space after last column */
+  margin-right: 0; /* no extra space after last column */
 }
 
 .node {
   display: flex;
   align-items: center;
-  gap: var(--column-gap);  /* spacing inside node */
+  gap: var(--column-gap); /* spacing inside node */
   padding: var(--node-padding);
   padding-left: calc(var(--node-padding) + var(--node-gutter));
   margin: var(--node-margin);
