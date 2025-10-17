@@ -5,7 +5,7 @@
   /* Colors */
   --bg: black;
   --green: #00BF00;
-  --cursor-color: #00FF80; /* bright green for cursor */
+  --cursor-color: #00FF00; /* brighter green for cursor */
 
   /* Layout + sizing */
   --font-family: "Share Tech Mono", monospace;
@@ -88,11 +88,9 @@ body {
 
   /* underline for each node */
   border-bottom: var(--node-underline) solid var(--green);
-
-  /* ensure cursor inside node is visible */
-  color: var(--green);
 }
 
+/* Selected node */
 .node.selected {
   background: var(--green);
   color: var(--bg);
@@ -105,13 +103,6 @@ body {
   width: calc(100% + var(--column-gap) + var(--column-border) - var(--node-margin));
   box-sizing: border-box;
   border-radius: var(--node-radius) 0 0 var(--node-radius);
-}
-
-/* Make cursor color always visible */
-.node .cursor,
-.node.selected .cursor {
-  color: var(--cursor-color);
-  font-weight: bold;
 }
 
 .node img {
@@ -129,6 +120,11 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.cursor {
+  font-weight: bold;
+  color: var(--cursor-color); /* more visible */
 }
 
 .prompt-input {
