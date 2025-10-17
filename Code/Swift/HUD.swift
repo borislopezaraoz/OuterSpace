@@ -13,7 +13,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
     private var visible = false
     private let processMessageFromJS: ([String: Any]) -> Void
 
-    private static let defaultAlpha: CGFloat = 0.8
+    private static let defaultAlpha: CGFloat = 0.85
 
     // MARK: - Public API
 
