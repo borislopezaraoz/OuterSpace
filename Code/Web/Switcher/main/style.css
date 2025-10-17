@@ -11,7 +11,7 @@
   --font-family: "Share Tech Mono", monospace;
   --font-size: calc(var(--scale) * 1.5);
 
-  --column-gap: calc(var(--scale) * 0.5);
+  --column-gap: calc(var(--scale) * 1);
   --column-border: calc(var(--scale) * 0.3);
   --tree-padding: calc(var(--scale) * 1);
 
@@ -58,7 +58,8 @@ body {
 .level {
   display: flex;
   flex-direction: column;
-  flex: 0 0 auto;        /* width controlled by JS in % */
+  flex: 0 1 auto;        /* width controlled by JS but can shrink to fit */
+  min-width: 0;
   box-sizing: border-box; /* width includes content + padding + border */
   border: var(--column-border) solid var(--green);
   border-radius: var(--level-radius);
