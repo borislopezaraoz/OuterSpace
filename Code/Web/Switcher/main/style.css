@@ -1,11 +1,11 @@
 :root {
-  --tree-bg-color: #0b0b0b;
-  --tree-text-color: #00ff00;
-  --tree-border-color: #008800;
-  --tree-selected-bg-color: rgba(0,255,0,0.2);
-  --tree-selected-text-color: #ffffff;
+  --tree-bg-color: black;
+  --tree-text-color: green;
+  --tree-border-color: green;
+  --tree-selected-bg-color: green;
+  --tree-selected-text-color: black;
   --tree-cursor-bg-color: #00ff00;
-  --tree-cursor-text-color: #000000;
+  --tree-cursor-text-color: black;
   --tree-font-family: "Share Tech Mono", monospace;
 
   /* Master scale variable — controls all sizes */
@@ -18,9 +18,10 @@
   --tree-node-padding-vertical: calc(var(--scale) * 1);
   --tree-node-padding-horizontal: calc(var(--scale) * 1.5);
   --tree-node-border-thickness: calc(var(--scale) * 0.1);
-  --tree-level-border-thickness: calc(var(--scale) * 0.1);
+  --tree-level-border-thickness: calc(var(--scale) * 0.3);
   --tree-icon-size: calc(var(--scale) * 4);
   --tree-padding: calc(var(--scale) * 1.5);
+  --node-margin: calc(var(--scale) * 0.5);
 }
 
 body {
@@ -57,6 +58,7 @@ body {
   min-width: 0;
   box-sizing: border-box;
   border: var(--tree-level-border-thickness) solid var(--tree-border-color);
+  overflow: visible;
 }
 
 .node {
@@ -64,14 +66,22 @@ body {
   align-items: center;
   gap: var(--tree-gap);
   padding: var(--tree-node-padding-vertical) var(--tree-node-padding-horizontal);
+  margin: var(--node-margin);
   min-height: var(--tree-node-min-height);
   height: var(--tree-node-min-height);
   white-space: nowrap;
   overflow: hidden;
-  border: var(--tree-node-border-thickness) solid var(--tree-border-color);
   flex-shrink: 0;
   box-sizing: border-box;
   cursor: pointer;
+}
+
+.level:not(:last-child) .node.selected {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + var(--tree-gap) + var(--tree-level-border-thickness) - var(--node-margin));
+  box-sizing: border-box; /* ensure borders/padding are accounted for */
+  border-radius: 4px 0 0 4px; /* optional: make the right edge rounded nicely */
 }
 
 .node img {
