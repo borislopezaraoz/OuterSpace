@@ -4,7 +4,7 @@
 
   /* Colors */
   --bg: black;
-  --green: #00FF00;
+  --green: #008F11;
   --cursor-color: var(--green);
 
   /* Layout + sizing */
@@ -21,8 +21,8 @@
   --node-border: calc(var(--scale) * 0.1);
   --node-margin: calc(var(--scale) * 0.5);
   --icon-size: calc(var(--scale) * 3);
-  --node-gutter: calc(var(--scale) * 1.5);
-  --cursor-width: calc(var(--scale) * 0.9);
+  --node-gutter: calc(var(--scale) * 2);
+  --cursor-width: calc(var(--scale) * 1.5);
 
   /* Rounded corners */
   --level-radius: calc(var(--scale) * 0.5);
