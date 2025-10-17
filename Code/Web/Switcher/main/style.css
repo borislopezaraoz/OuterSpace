@@ -4,8 +4,8 @@
 
   /* Colors */
   --bg: black;
-  --green: #009900;
-  --cursor-color: #00FF00;
+  --green: #00FF00;
+  --cursor-color: var(--green);
 
   /* Layout + sizing */
   --font-family: "Share Tech Mono", monospace;
@@ -22,6 +22,7 @@
   --node-margin: calc(var(--scale) * 0.5);
   --icon-size: calc(var(--scale) * 3);
   --node-gutter: calc(var(--scale) * 1.5);
+  --cursor-width: calc(var(--scale) * 0.9);
 
   /* Rounded corners */
   --level-radius: calc(var(--scale) * 0.5);
@@ -120,6 +121,20 @@ body {
   background: var(--cursor-color);
 }
 
+.tree .node.cursor::after {
+  content: '';
+  position: absolute;
+  top: var(--node-padding);
+  bottom: var(--node-padding);
+  left: calc(var(--node-padding) * 0.2);
+  width: var(--cursor-width);
+  border-radius: calc(var(--cursor-width) * 0.25);
+  background: var(--cursor-color);
+  box-shadow: 0 0 calc(var(--scale) * 0.8) var(--cursor-color);
+  animation: matrix-cursor 0.65s steps(2, end) infinite;
+  pointer-events: none;
+}
+
 /* Selected node touches next column */
 .level:not(:last-child) .node.selected {
   position: relative;
@@ -165,4 +180,15 @@ body {
   border: var(--node-border) solid var(--green);
   padding: var(--node-padding);
   caret-color: var(--green);
+}
+
+@keyframes matrix-cursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.1;
+  }
 }
