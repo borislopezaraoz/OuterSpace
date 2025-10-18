@@ -1,4 +1,4 @@
-window.addEventListener('load', () => ready() );
+window.addEventListener('load', () => ready());
 
 // GLOBAL STATE
 let titleOverrides = {};
@@ -17,7 +17,7 @@ function receiveMessageFromSwift(msg) {
   } catch (e) {
     log(e);
   }
-};
+}
 
 function handleMessageWindows({ windows, focusedWindowId, start, state }) {
   if (state) {
@@ -57,30 +57,26 @@ function sortByMRU(node, mru) {
 // TODO instead this should be Node -> Element
 // and include mouse events
 function renderNode(node) {
-  if (!node) return renderTitle('<node is null>');
-  const value = node.value;
-  if (!value) return renderTitle('<value is null>');
+  if (!node) return `NODE IS NULL`;
+  const v = node.value;
+  if (!v) return `VALUE IS NULL`;
 
-  const title = getTitle(value);
-  switch (value.kind) {
+  switch (v.kind) {
     case 'workspace':
-      return renderTitle(title);
-
+      return getTitleSpan(v);
     case 'window':
       return `
-        <img src="../../AppIcons/${encodeURIComponent(value.appName)}.png">
-        ${renderTitle(title)}
+        <img src="../../AppIcons/${encodeURIComponent(v.appName)}.png">
+        ${getTitleSpan(v)}
       `;
-
     default:
-      return renderTitle(`<wrong kind: ${value.kind}>`);
+      return `UNKNOWN KIND ${v.kind}`;
   }
 }
 
-function getTitle(value) {
-  return titleOverrides?.[value.key] || value.title;
-}
-
-function renderTitle(text) {
-  return `<span class="title">${text}</span>`;
+function getTitleSpan(value) {
+  const override = titleOverrides?.[value.key];
+  const title = override || value.title;
+  const cls = `title${override ? ' overridden' : ''}`;
+  return `<span class="${cls}">${title}</span>`;
 }

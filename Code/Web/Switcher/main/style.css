@@ -184,6 +184,10 @@ body {
   text-overflow: ellipsis;
 }
 
+.node .title.overridden {
+  font-style: italic;
+}
+
 /* Cursor styles */
 .tree .node.cursor {
   font-weight: bold;
