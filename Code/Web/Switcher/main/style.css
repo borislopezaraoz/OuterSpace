@@ -5,7 +5,7 @@
   /* Colors */
   --bg: black;
   --green: #008f11;
-  --cursor-color: var(--green);
+  --cursor-color: #00ff00;
 
   /* Layout + sizing */
   --font-family: 'Share Tech Mono', monospace;
@@ -25,11 +25,8 @@
   --cursor-width: calc(var(--scale) * 1.5);
 
   /* Rounded corners */
-  --level-radius: calc(var(--scale) * 0.5);
-  --node-radius: calc(var(--scale) * 0.3);
-
-  /* Node underline */
-  --node-underline: calc(var(--scale) * 0.05);
+  --level-radius: calc(var(--scale) * 1);
+  --node-radius: calc(var(--scale) * 0.5);
 }
 
 body {
@@ -114,11 +111,11 @@ body {
 }
 
 .tree .node.cursor::before {
-  background: var(--cursor-color);
+  background: var(--green);
 }
 
 .node.selected.cursor::before {
-  background: var(--cursor-color);
+  background: var(--green);
 }
 
 .tree .node.cursor::after {

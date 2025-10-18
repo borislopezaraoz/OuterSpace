@@ -91,7 +91,7 @@ public class HUD: NSObject, WKScriptMessageHandler {
         panel.backgroundColor = .clear
         panel.alphaValue = Self.defaultAlpha
         panel.contentView?.wantsLayer = true
-        panel.contentView?.layer?.cornerRadius = 8
+        panel.contentView?.layer?.cornerRadius = screen.height / 64
         return panel
     }
 
