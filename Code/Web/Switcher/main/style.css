@@ -1,6 +1,6 @@
 :root {
   /* Global scaling */
-  --scale: clamp(12px, 2vh, 24px);
+  --scale: clamp(12px, 3vh, 24px);
 
   /* Colors */
   --bg: black;
@@ -20,7 +20,7 @@
   --node-padding: calc(var(--scale) * 0.5);
   --node-border: calc(var(--scale) * 0.1);
   --node-margin: calc(var(--scale) * 0.5);
-  --icon-size: calc(var(--scale) * 3);
+  --icon-size: calc(var(--scale) * 3.5);
   --node-gutter: calc(var(--scale) * 2);
   --cursor-width: calc(var(--scale) * 1.5);
 
