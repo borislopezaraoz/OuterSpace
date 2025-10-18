@@ -43,8 +43,7 @@ F -> vimium mode? focus quickly any node
 show yellow letters/numbers
 how to choose: user hints when renaming? uppercase?
 
-show how many windows in a workspace: number, dots, little squares?
-little app icons!
+show how many windows in a workspace: number, dots, little squares, little app icons!
 
 ## Design improvements
 
