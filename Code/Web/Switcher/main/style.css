@@ -1,21 +1,22 @@
 :root {
-  /* Global scaling */
+  /* Global scale */
   --scale: clamp(12px, 3vh, 24px);
 
   /* Colors */
-  --bg: black;
-  --green: #008f11;
-  --cursor-color: #00ff00;
+  --tree-bg-color: black; /* main background */
+  --accent-color: #008f11; /* node highlight and borders */
+  --cursor-color: #00ff00; /* cursor color */
 
-  /* Layout + sizing */
+  /* Fonts */
   --font-family: 'VT323', 'Share Tech Mono', monospace;
   --font-size: calc(var(--scale) * 1.5);
 
+  /* Layout */
   --column-gap: calc(var(--scale) * 1);
   --column-border: calc(var(--scale) * 0.3);
   --tree-padding: calc(var(--scale) * 1);
 
-  /* Node sizing + spacing */
+  /* Node sizing */
   --node-min-height: calc(var(--scale) * 4);
   --node-padding: calc(var(--scale) * 0.5);
   --node-border: calc(var(--scale) * 0.1);
@@ -29,11 +30,11 @@
   --node-radius: calc(var(--scale) * 0.5);
 }
 
-/* Body and tree */
+/* Body setup */
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--green);
+  background: var(--tree-bg-color);
+  color: var(--accent-color);
   font-family: var(--font-family);
   font-size: var(--font-size);
   overflow: hidden;
@@ -42,6 +43,7 @@ body {
   align-items: center;
 }
 
+/* Tree container */
 .tree {
   display: flex;
   width: 100%;
@@ -54,32 +56,29 @@ body {
   user-select: none;
   -webkit-user-select: none;
   position: relative;
-
-  /* CRT scanlines effect */
 }
+
+/* CRT scanline overlay */
 .tree::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: repeating-linear-gradient(
-    rgba(0,0,0,0.05) 0 1px,
-    transparent 1px 2px
-  );
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 2px);
   pointer-events: none;
   z-index: 10;
 }
 
-/* Levels */
+/* Level columns */
 .level {
   display: flex;
   flex-direction: column;
-  flex: 0 1 auto;
+  flex: 0 1 auto; /* JS width, shrink if needed */
   min-width: 0;
   box-sizing: border-box;
-  border: var(--column-border) solid var(--green);
+  border: var(--column-border) solid var(--accent-color);
   border-radius: var(--level-radius);
   margin-right: var(--column-gap);
 }
@@ -106,17 +105,16 @@ body {
   border-radius: var(--node-radius);
   position: relative;
   z-index: 0;
-
-  /* Matrix neon glow */
-  text-shadow: 0 0 calc(var(--scale) * 0.5) var(--green);
+  text-shadow: 0 0 calc(var(--scale) * 0.5) var(--accent-color);
 }
 
 /* Selected node */
 .node.selected {
   background: transparent;
-  color: var(--bg);
+  color: var(--tree-bg-color);
 }
 
+/* Selected node background */
 .node.selected::before,
 .tree .node.cursor::before {
   content: '';
@@ -126,23 +124,20 @@ body {
   left: var(--node-gutter);
   right: 0;
   border-radius: var(--node-radius);
-  background: var(--green);
+  background: var(--accent-color);
   pointer-events: none;
   z-index: -1;
-
-  /* Glow for selected node */
-  box-shadow: 0 0 calc(var(--scale) * 0.8) var(--green);
+  box-shadow: 0 0 calc(var(--scale) * 0.8) var(--accent-color);
 }
 
 .tree .node.cursor::before {
-  background: var(--green);
+  background: var(--accent-color);
 }
-
 .node.selected.cursor::before {
-  background: var(--green);
+  background: var(--accent-color);
 }
 
-/* Cursor */
+/* Cursor element */
 .tree .node.cursor::after {
   content: '';
   position: absolute;
@@ -157,7 +152,7 @@ body {
   pointer-events: none;
 }
 
-/* Selected node touches next column */
+/* Selected node width touches next column */
 .level:not(:last-child) .node.selected {
   position: relative;
   z-index: 1;
@@ -170,7 +165,7 @@ body {
   border-radius: var(--node-radius) 0 0 var(--node-radius);
 }
 
-/* Images */
+/* Images inside nodes */
 .node img {
   width: var(--icon-size);
   height: var(--icon-size);
@@ -180,6 +175,7 @@ body {
   background: transparent;
 }
 
+/* Node title */
 .node .title {
   flex: 1 1 0;
   min-width: 0;
@@ -188,9 +184,10 @@ body {
   text-overflow: ellipsis;
 }
 
+/* Cursor styles */
 .tree .node.cursor {
   font-weight: bold;
-  color: var(--bg);
+  color: var(--tree-bg-color);
   text-shadow: 0 0 calc(var(--scale) * 0.5) var(--cursor-color);
 }
 
@@ -200,15 +197,21 @@ body {
   box-sizing: border-box;
   font-family: var(--font-family);
   font-size: var(--font-size);
-  color: var(--green);
-  background: var(--bg);
-  border: var(--node-border) solid var(--green);
+  color: var(--accent-color);
+  background: var(--tree-bg-color);
+  border: var(--node-border) solid var(--accent-color);
   padding: var(--node-padding);
-  caret-color: var(--green);
+  caret-color: var(--accent-color);
 }
 
-/* Cursor animation */
+/* Cursor blinking */
 @keyframes matrix-cursor {
-  0%, 45% { opacity: 1; }
-  55%, 100% { opacity: 0.1; }
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.1;
+  }
 }
