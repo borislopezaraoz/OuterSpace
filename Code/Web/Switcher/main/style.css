@@ -8,7 +8,7 @@
   --cursor-color: #00ff00;
 
   /* Layout + sizing */
-  --font-family: 'Share Tech Mono', monospace;
+  --font-family: 'VT323', 'Share Tech Mono', monospace;
   --font-size: calc(var(--scale) * 1.5);
 
   --column-gap: calc(var(--scale) * 1);
@@ -29,6 +29,7 @@
   --node-radius: calc(var(--scale) * 0.5);
 }
 
+/* Body and tree */
 body {
   margin: 0;
   background: var(--bg);
@@ -52,29 +53,46 @@ body {
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
+  position: relative;
+
+  /* CRT scanlines effect */
+}
+.tree::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    rgba(0,0,0,0.05) 0 1px,
+    transparent 1px 2px
+  );
+  pointer-events: none;
+  z-index: 10;
 }
 
+/* Levels */
 .level {
   display: flex;
   flex-direction: column;
-  flex: 0 1 auto; /* width controlled by JS but can shrink to fit */
+  flex: 0 1 auto;
   min-width: 0;
-  box-sizing: border-box; /* width includes content + padding + border */
+  box-sizing: border-box;
   border: var(--column-border) solid var(--green);
   border-radius: var(--level-radius);
-
-  /* real gap between columns */
   margin-right: var(--column-gap);
 }
 
 .level:last-child {
-  margin-right: 0; /* no extra space after last column */
+  margin-right: 0;
 }
 
+/* Nodes */
 .node {
   display: flex;
   align-items: center;
-  gap: var(--column-gap); /* spacing inside node */
+  gap: var(--column-gap);
   padding: var(--node-padding);
   padding-left: calc(var(--node-padding) + var(--node-gutter));
   margin: var(--node-margin);
@@ -88,6 +106,9 @@ body {
   border-radius: var(--node-radius);
   position: relative;
   z-index: 0;
+
+  /* Matrix neon glow */
+  text-shadow: 0 0 calc(var(--scale) * 0.5) var(--green);
 }
 
 /* Selected node */
@@ -108,6 +129,9 @@ body {
   background: var(--green);
   pointer-events: none;
   z-index: -1;
+
+  /* Glow for selected node */
+  box-shadow: 0 0 calc(var(--scale) * 0.8) var(--green);
 }
 
 .tree .node.cursor::before {
@@ -118,6 +142,7 @@ body {
   background: var(--green);
 }
 
+/* Cursor */
 .tree .node.cursor::after {
   content: '';
   position: absolute;
@@ -145,6 +170,7 @@ body {
   border-radius: var(--node-radius) 0 0 var(--node-radius);
 }
 
+/* Images */
 .node img {
   width: var(--icon-size);
   height: var(--icon-size);
@@ -165,8 +191,10 @@ body {
 .tree .node.cursor {
   font-weight: bold;
   color: var(--bg);
+  text-shadow: 0 0 calc(var(--scale) * 0.5) var(--cursor-color);
 }
 
+/* Prompt input */
 .prompt-input {
   width: 100%;
   box-sizing: border-box;
@@ -179,13 +207,8 @@ body {
   caret-color: var(--green);
 }
 
+/* Cursor animation */
 @keyframes matrix-cursor {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  55%,
-  100% {
-    opacity: 0.1;
-  }
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0.1; }
 }

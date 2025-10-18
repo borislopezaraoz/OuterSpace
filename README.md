@@ -21,10 +21,7 @@ use miller columns for everything:
 
 # TODO
 
-CSS has bugs
-- increase gap between columns -> causes cut on the right
-- cursor is not very visible/ugly
-- use of important! also ugly
+settings: transparency
 
 swift <-> unix socket <-> python web server <-> web sockets <-> web app
 swift only cares about showing/hiding HUD, size, transparency, etc.
