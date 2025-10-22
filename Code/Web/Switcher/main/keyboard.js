@@ -9,6 +9,7 @@ const keyBindings = expandToMap([
   [['ArrowRight', 'l', 'KeyL'], (tree) => tree?.into() || focusCursor(tree)],
   [[' '], (tree) => focusCursor(tree)],
   [['Enter'], (tree) => renameCursor(tree)],
+  [['r', 'KeyR'], (tree) => resetTitleOverride(tree)],
 ]);
 
 // KEYBOARD LISTENERS
@@ -59,6 +60,14 @@ function keyUpHandler(tree) {
 function focusCursor(tree) {
   const value = tree?.useCursor()?.value;
   if (value) focus(value);
+}
+
+function resetTitleOverride(tree) {
+  const key = tree?.cursor?.value?.key;
+  delete titleOverrides[key];
+  const cursor = tree?.cursor;
+  cursor._element = null;
+  tree?.render();
 }
 
 function renameCursor(tree) {
